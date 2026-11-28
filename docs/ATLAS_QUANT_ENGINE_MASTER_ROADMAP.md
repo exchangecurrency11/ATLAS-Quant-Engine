@@ -743,3 +743,17 @@ M1: sequential retry upper budget 558 s exceeds 540 s workflow deadline; require
 ### 8.37 P0 R3 bounded remediation authorized (2026-11-28)
 
 Human directed continuation after R2 source ACCEPT. Preserve exact R2 seven-file baseline. New isolated R3 candidate limited to M1 aggregate monotonic download deadline (300 seconds, reserve for Git/build), M2 production Python 3.12 pin aligned with test workflow, M3 reject prices not preserved by Decimal(repr(float(value))) before analysis while retaining exact Decimal OHLCV gate and existing documented heuristic rounding. Add focused regressions for those changes and directly relevant L6 gaps; keep all prior tests and fixture-only network/Git constraints. Do not claim that caller timeout cancels underlying HTTP requests; no broad architecture expansion or changes to producer/consumer contracts. Windows full regression and Linux/Python 3.12 runtime validation plus static review required; production numeric representation, workflow trigger and push compatibility remain deployment gates. No live code, main, workflow triggers, permissions or credentials changes. Documentation only.
+
+
+### 8.38 P0 R3 Windows regression checkpoint (2026-11-28)
+
+User supplied complete R3 transcript. Five modified and two unchanged files; normal Windows Python 3.13 full offline discovery 60/60 OK in 58.226 seconds, exit 0; wrapper reports unchanged seven hashes across tests and R2 baseline preserved. Codex sandbox 45/60 passed (all 13 new regressions), 15 fixture setup errors due to dubious ownership at symbolic-ref after removal of the fixture-local safe.directory exception. Normal Windows run passed without that exception. Temporary Git pushes/rejections are fixture activity. Final raw SHA256 pins from wrapper (use these rather than the malformed publisher hash in Codex prose):
+- .github/workflows/publish-market-structure.yml: faccf16ac97398afd30328ab03444c9f5d09ad7778a1f027686344b68c567cb9
+- .github/workflows/test-market-structure.yml: ec219c85b531229c5ab71d1998300bfd8f69029d28050bdffb3b6351fd6566e4
+- build_market_structure.py: e531c68261f547b892d5c0e0743eaed57333de8e2cfa6a7da093e424d83742a6
+- market_structure.py: 5749c87651befd5123768bbffa379db1751983ed609842464c3d476fb84bd454
+- scripts/market_structure_publish.py: fb59942f0e5967c9902d25127635e5cf3aead20718c22e6e8a08c4a04a15762b
+- tests/test_market_structure.py: 0438ccfb9d90e82b1e2798029a7fee30837533d45619f785b2a6352d380b8c1a
+- tests/test_market_structure_publish.py: 45defd8edb2ff9344e629047f40cfba3055852ec77d2dcba2013d3d8bb2cb489
+
+Observed patches implement shared 300-second monotonic download budget, min(60,remaining) wait, Python 3.12 publish workflow, Decimal shortest-roundtrip price check before heuristic float analysis; exact OHLCV gate retained. The price check does not mean binary float arithmetic is exact. Underlying daemon requests may outlive caller timeout; file writes are checked before each, not atomic batch or hard wall-clock cancellation. Need independent R3 source review of actual pinned files, Linux Python 3.12 runtime and current-base full tests, verified producer representation and read-only parity evidence, production trigger and push compatibility before release. No deployment approval or live changes. Documentation only.
