@@ -27,6 +27,25 @@ def fixture():
 
 
 class TestClosedBarMarketStructure(unittest.TestCase):
+    def test_rejects_high_precision_in_each_analysis_price(self):
+        for key, price in zip(("o", "h", "l", "c"), (
+            "100.00000000000000001", "101.00000000000000001",
+            "99.00000000000000001", "100.00000000000000001",
+        )):
+            row = dict(t=START, o=100, h=101, l=99, c=100, v=1)
+            row[key] = price
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, f"precision.*for {key}"):
+                candles_from_history([row], "1hour", START + HOUR)
+
+    def test_ordinary_btc_and_sol_decimal_prices_are_accepted(self):
+        for prices in (("97435.10", "97436.23", "97430.01", "97433.75"),
+                       ("162.115", "162.125", "162.101", "162.110")):
+            fields = ("o", "h", "l", "c")
+            row = dict(zip(fields, prices), t=START, v="1.234567890123456789")
+            with self.subTest(prices=prices):
+                bar, = candles_from_history([row], "1hour", START + HOUR)
+                self.assertEqual(tuple(bar[key] for key in fields), tuple(map(float, prices)))
+
     def test_rejects_current_open_candle(self):
         rows = fixture()
         close_of_last = rows[-1]["t"] + HOUR
@@ -79,6 +98,32 @@ class TestClosedBarMarketStructure(unittest.TestCase):
         bad[3]["h"] = float("nan")
         with self.assertRaises(ValueError):
             candles_from_history(bad, "1hour", rows[-1]["t"] + HOUR)
+
+    def test_missing_closed_bar_and_misaligned_timestamp_fail(self):
+        rows = fixture()
+        as_of = rows[-1]["t"] + HOUR
+        with self.assertRaisesRegex(ValueError, "Missing closed"):
+            candles_from_history(rows[:3] + rows[4:], "1hour", as_of)
+        rows[3]["t"] += 1
+        with self.assertRaisesRegex(ValueError, "Misaligned"):
+            candles_from_history(rows, "1hour", as_of)
+
+    def test_duplicate_open_bar_fails_but_open_bars_do_not_extend_history(self):
+        rows = fixture()
+        as_of = rows[-2]["t"] + HOUR
+        self.assertEqual(len(candles_from_history(rows, "1hour", as_of)), 79)
+        with self.assertRaisesRegex(ValueError, "Duplicate OHLCV"):
+            candles_from_history(rows + [rows[-1]], "1hour", as_of)
+
+    def test_malformed_candle_numbers_fail(self):
+        for field, values in {
+            "t": (True, START + 0.1, f"{START}.00000000000001", float("inf"), -3600),
+            "o": (True, None, [], " 100 ", "1_00", "NaN", float("inf"), "1e400"),
+            "l": (0, -1), "v": (False, -1, "1e-400"),
+        }.items():
+            for value in values:
+                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                    candles_from_history([{**fixture()[0], field: value}], "1hour", START + HOUR)
 
 
 if __name__ == "__main__":

@@ -6,13 +6,16 @@ verifies every symbol/timeframe against existing market_data.json. This is an
 additional analysis artifact: publishing market_data.json never depends on it.
 """
 from datetime import datetime, timezone
+from decimal import Decimal
 import json
 import time
 
-from market_structure import analyze, SECONDS
+from market_structure import (
+    ALLOWED, OHLCV, SECONDS, analysis_bars, analyze_closed_bars,
+    exact_closed_candles, normalize_ohlcv, unique_json_object,
+)
 
-SYMBOLS = {"BTCUSDT_PERP.A", "SOLUSDT_PERP.A"}
-INTERVALS = ("1hour", "4hour", "daily")
+MARKET_FIELDS = ("open", "high", "low", "close", "volume")
 
 
 def iso(unix_seconds):
@@ -22,40 +25,52 @@ def iso(unix_seconds):
 def main():
     now = int(time.time())
     with open("market_data.json", encoding="utf-8") as f:
-        published = json.load(f)
-    expected = {
-        (r["symbol"], r["interval"]): r
-        for r in published.get("results", [])
-    }
-    if published.get("ok") is not True or len(expected) != 6:
+        published = json.load(f, parse_float=Decimal, object_pairs_hook=unique_json_object)
+    results = published.get("results")
+    if published.get("ok") is not True or not isinstance(results, list) or len(results) < 6:
         raise ValueError("Existing market_data.json does not contain all six READY groups")
+    expected = {}
+    for row in results:
+        pair = (row["symbol"], row["interval"])
+        if pair[0] not in ALLOWED or pair[1] not in SECONDS or pair in expected or row["status"] != "READY":
+            raise ValueError("Existing market snapshot has an unexpected, duplicate or non-READY group")
+        expected[pair] = row
 
     summaries = []
-    for interval in INTERVALS:
+    for interval, seconds in SECONDS.items():
         with open(f"history_{interval}.json", encoding="utf-8") as f:
-            payload = json.load(f)
+            payload = json.load(f, parse_float=Decimal, object_pairs_hook=unique_json_object)
         if not isinstance(payload, list) or len(payload) != 2:
             raise ValueError(f"Unexpected {interval} history shape")
-        if {item.get("symbol") for item in payload} != SYMBOLS:
+        if {item.get("symbol") for item in payload} != ALLOWED:
             raise ValueError(f"Unexpected {interval} symbols")
         for item in payload:
             symbol = item["symbol"]
-            a = analyze(item.get("history", []), interval, as_of=now)
-            expected_close = now // SECONDS[interval] * SECONDS[interval]
-            if a["status"] != "READY" or a["closedCandles"] < 250:
+            bars = exact_closed_candles(item.get("history"), interval, as_of=now)
+            expected_close = now // seconds * seconds
+            if len(bars) < 250:
                 raise ValueError(f"Insufficient closed history for {symbol} {interval}")
-            if a["lastCloseTimeUTC"] != expected_close:
+            latest = bars[-1]
+            if latest["t"] + seconds != expected_close:
                 raise ValueError(f"STALE HISTORY {symbol} {interval}")
 
-            existing = expected.get((symbol, interval))
-            if not existing or existing.get("status") != "READY":
-                raise ValueError(f"Existing market snapshot not READY for {symbol} {interval}")
+            existing = expected[symbol, interval]
             last_close = datetime.fromisoformat(
                 existing["closeTimeUTC"].replace("Z", "+00:00")
-            ).timestamp()
-            if int(last_close) != expected_close:
+            )
+            if last_close.utcoffset() != timezone.utc.utcoffset(None):
+                raise ValueError("Market snapshot closure must use UTC")
+            if last_close != datetime.fromtimestamp(expected_close, timezone.utc):
                 raise ValueError(f"History differs from published market snapshot for {symbol} {interval}")
+            candle = existing.get("candle")
+            if not isinstance(candle, dict):
+                raise ValueError(f"Malformed OHLCV candle for {symbol} {interval}")
+            market_values = normalize_ohlcv(candle, MARKET_FIELDS)
+            for key, field, value in zip(OHLCV, MARKET_FIELDS, market_values):
+                if latest[key] != value:
+                    raise ValueError(f"OHLCV mismatch for {symbol} {interval}: {field}")
 
+            a = analyze_closed_bars(analysis_bars(bars), interval)
             active_obs = [ob for ob in a["orderBlocks"] if ob["state"] != "invalidated"]
             open_fvgs = [gap for gap in a["fvg"] if gap["state"] == "open"]
             summaries.append({
@@ -87,9 +102,9 @@ def main():
         "results": summaries,
     }
     # No current timestamp: an unchanged structure analysis won't create a new commit.
+    serialized = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
     with open("market_structure_data.json", "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+        f.write(serialized + "\n")
 
 
 if __name__ == "__main__":
