@@ -6,98 +6,39 @@ Timestamps 't' are treated as UTC bar OPEN times; only finished candles are used
 These are heuristic chart-structure zones, not evidence of institutional orders.
 """
 import argparse
-from decimal import Decimal, InvalidOperation
 import json
 import math
-import re
 import time
 
 SECONDS = {"1hour": 3600, "4hour": 14400, "daily": 86400}
 ALLOWED = {"BTCUSDT_PERP.A", "SOLUSDT_PERP.A"}
-OHLCV = ("o", "h", "l", "c", "v")
-NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 
 
-def unique_json_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"Duplicate JSON key: {key}")
-        result[key] = value
-    return result
-
-
-def decimal_number(value):
-    if type(value) not in (str, int, float, Decimal) or not NUMBER.fullmatch(str(value)):
-        raise ValueError("Malformed numeric value")
-    try:
-        number = Decimal(str(value))
-    except InvalidOperation as exc:
-        raise ValueError("Malformed numeric value") from exc
-    if not number.is_finite():
-        raise ValueError("Non-finite numeric value")
-    return number
-
-
-def normalize_ohlcv(record, fields=OHLCV):
-    try:
-        o, h, l, c, v = (decimal_number(record[key]) for key in fields)
-    except (KeyError, TypeError, ValueError) as exc:
-        raise ValueError("Malformed OHLCV record") from exc
-    if l <= 0 or h < max(o, c) or l > min(o, c) or v < 0:
-        raise ValueError("Invalid candle ranges or volume")
-    return o, h, l, c, v
-
-
-def exact_closed_candles(records, interval, as_of=None):
+def candles_from_history(records, interval, as_of=None):
     if interval not in SECONDS:
         raise ValueError("Unsupported timeframe")
     if as_of is None:
         as_of = int(time.time())
     seconds = SECONDS[interval]
-    if not isinstance(records, list):
-        raise ValueError("Expected a list of OHLCV records")
     rows = []
-    seen = set()
     for p in records:
         try:
-            timestamp = decimal_number(p["t"])
+            t = int(p["t"])
+            o, h, l, c, v = (float(p[k]) for k in ("o", "h", "l", "c", "v"))
         except (KeyError, ValueError, TypeError) as exc:
-            raise ValueError("Malformed bar open timestamp") from exc
-        if timestamp < 0 or timestamp > 253402300799 or timestamp != timestamp.to_integral_value():
-            raise ValueError("Invalid bar open timestamp")
-        t = int(timestamp)
+            raise ValueError("Malformed OHLCV record") from exc
+        if not all(math.isfinite(x) for x in (o, h, l, c, v)):
+            raise ValueError("Non-finite OHLCV value")
+        if l <= 0 or h < max(o, c) or l > min(o, c) or v < 0:
+            raise ValueError("Invalid candle ranges or volume")
         if t % seconds:
             raise ValueError("Misaligned bar open timestamp")
-        if t in seen:
-            raise ValueError("Duplicate OHLCV timestamps")
-        seen.add(t)
-        values = normalize_ohlcv(p)
         if t + seconds <= as_of:
-            rows.append({"t": t, **dict(zip(OHLCV, values))})
+            rows.append({"t": t, "o": o, "h": h, "l": l, "c": c, "v": v})
     rows.sort(key=lambda p: p["t"])
-    if any(current["t"] - previous["t"] != seconds
-           for previous, current in zip(rows, rows[1:])):
-        raise ValueError("Missing closed OHLCV candle")
+    if len(set(p["t"] for p in rows)) != len(rows):
+        raise ValueError("Duplicate OHLCV timestamps")
     return rows
-
-
-def analysis_bars(rows):
-    bars = []
-    for row in rows:
-        values = tuple(float(row[key]) for key in OHLCV)
-        if any(not math.isfinite(value) or (value == 0 and row[key] != 0)
-               for key, value in zip(OHLCV, values)):
-            raise ValueError("OHLCV value outside analysis float range")
-        for key, value in zip(OHLCV[:4], values):
-            if Decimal(repr(value)) != row[key]:
-                raise ValueError(f"Price precision would be lost in analysis for {key}")
-        bars.append({"t": row["t"], **dict(zip(OHLCV, values))})
-    return bars
-
-
-def candles_from_history(records, interval, as_of=None):
-    return analysis_bars(exact_closed_candles(records, interval, as_of))
 
 
 def average_true_range(bars, end, count=14):
@@ -130,12 +71,9 @@ def _zone_status(zone, bars, start):
 
 
 def analyze(history, interval, as_of=None, pivot_span=3):
-    return analyze_closed_bars(candles_from_history(history, interval, as_of), interval, pivot_span)
-
-
-def analyze_closed_bars(bars, interval, pivot_span=3):
     if pivot_span < 2 or pivot_span > 10:
         raise ValueError("pivot_span must be from 2 to 10")
+    bars = candles_from_history(history, interval, as_of)
     output = {"interval": interval, "closedCandles": len(bars),
               "lastCloseTimeUTC": bars[-1]["t"] + SECONDS[interval] if bars else None,
               "fvg": [], "structure": [], "orderBlocks": [], "liquidity": []}
@@ -263,21 +201,21 @@ def main():
     cli.add_argument("--output", help="Output JSON path; defaults to stdout")
     args = cli.parse_args()
     with open(args.input, encoding="utf-8") as handle:
-        data = json.load(handle, parse_float=Decimal, object_pairs_hook=unique_json_object)
+        data = json.load(handle)
     if not isinstance(data, list):
         raise ValueError("Expected Coinalyze list [{symbol, history}, ...]")
     results = []
     for item in data:
         if item.get("symbol") not in ALLOWED:
             raise ValueError("Unexpected symbol")
-        result = analyze(item.get("history"), args.interval, args.as_of)
+        result = analyze(item.get("history", []), args.interval, args.as_of)
         result["symbol"] = item["symbol"]
         results.append(result)
     if len({r["symbol"] for r in results}) != len(results):
         raise ValueError("Duplicate symbol")
     payload = {"engine": "market_structure_v1", "source": "Coinalyze (third-party Binance perpetual)",
                "results": results}
-    serialized = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False)
+    serialized = json.dumps(payload, indent=2, ensure_ascii=False)
     if args.output:
         with open(args.output, "w", encoding="utf-8") as handle:
             handle.write(serialized + "\n")
