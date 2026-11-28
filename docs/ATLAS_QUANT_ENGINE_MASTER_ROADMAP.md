@@ -717,3 +717,17 @@ Human approved bounded implementation of the three remaining P0 gaps in 8.32: pr
 ### 8.34 P0 Data Integrity first candidate — revision required (2026-11-28)
 
 Codex implemented changes to six files in an isolated candidate; test workflow unchanged from the original backup. Final full discovery 40 tests, 15 errors at temporary fixture initial Git push (Git for Windows sh.exe NtCreateDirectoryObject access denied 0xC0000022); focused 25/25 passed in 0.775s. Python 3.12 grammar check passed for five Python files, not runtime compatibility. No production action reported. Concrete blocker: builder and tests incorrectly place OHLCV directly on market row; pinned production market_data.json has nested candle.open/high/low/close/volume. Reject this candidate for release. Restore bounded download retry behavior removed by replacing curl with urlopen, without undoing pre-download pin. Require production-shaped synthetic fixtures, reject flat-only rows, missing/invalid candle object and conflicting duplicate JSON keys, preserve exact numeric parity, no schema change. Preserve original candidate and backup; revise a new isolated copy. Run full offline tests outside the Codex sandbox under the user's existing Windows execution context with file-only Git transport, not relaxed trust settings; Linux/Python 3.12 and independent Claude source review remain required. Full common history identity stays P0.2. No live code/workflow changes. Documentation only.
+
+
+### 8.35 P0 Data Integrity R2 — Windows offline regression checkpoint (2026-11-28)
+
+R2 corrects nested candle OHLCV schema, duplicate JSON keys, and bounded transient HTTP retries. Codex sandbox run: 32/47 passed, 15 Git fixture setup errors (sh.exe NtCreateDirectoryObject 0xC0000022); independent normal Windows PowerShell full discovery: 47/47 OK in 58.502s, exit 0, including all 15 Git integration tests. No production deployment reported. Final seven raw SHA256 pins:
+- .github/workflows/publish-market-structure.yml: 4d22b7554cebe7cc90e3adc7dbc687e64bafec467642f225427b6de6738eddc3
+- .github/workflows/test-market-structure.yml: ec219c85b531229c5ab71d1998300bfd8f69029d28050bdffb3b6351fd6566e4
+- build_market_structure.py: e531c68261f547b892d5c0e0743eaed57333de8e2cfa6a7da093e424d83742a6
+- market_structure.py: f601b9879baa5b1ab325f8db4f33b6cadd6c05376a706bdb5b4e944d86ad9bf1
+- scripts/market_structure_publish.py: d9f031c5c5804bb61f522c826ae10773f50e24f5d2634db0dd9761e19362d2ec
+- tests/test_market_structure.py: 75db709cf39dec5a963b41e47180cc53cfaae999f64ddb8c5ea3ffe10faad21f
+- tests/test_market_structure_publish.py: b411533aa3476a2675699a2068f3af18de01ec26816c277ed884cb9379801e5d
+
+Checkpoint is not release acceptance. Obtain complete seven-file packet with pinned hashes for independent Claude review and Linux/Python 3.12 validation. Review observed R2 downloader daemon-thread timeout (caller wait bounded, underlying request not cancelled), aggregate retry budget versus nine-minute job deadline, production numeric representation contract especially volume, pre-download/final ref boundaries and test completeness. Do not silently relax exact parity; full canonical history identity and lane recovery remain P0.2. No changes to live system or workflow triggers authorized. Documentation only.
