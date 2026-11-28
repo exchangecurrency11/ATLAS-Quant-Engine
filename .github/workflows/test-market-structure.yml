@@ -4,8 +4,14 @@ on:
   push:
     paths:
       - "market_structure.py"
+      - "build_market_structure.py"
+      - ".github/workflows/publish-market-structure.yml"
+      - "scripts/market_structure_publish.py"
+      - "tests/test_market_structure_publish.py"
       - "tests/test_market_structure.py"
       - ".github/workflows/test-market-structure.yml"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
