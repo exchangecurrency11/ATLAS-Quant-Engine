@@ -1,0 +1,149 @@
+{
+  "mode": "ETH_V7_INDEPENDENT_PAPER_FORWARD_NO_ORDERS",
+  "symbol": "ETHUSDT_PERP.A",
+  "exchange": "Binance",
+  "observedAtUTC": "2026-11-29T06:15:10Z",
+  "targetClosed1HUTC": "2026-11-29T06:00:00Z",
+  "status": "VERIFIED_PAPER_OBSERVATION",
+  "brokerOrders": false,
+  "productionSystemModified": false,
+  "paperForwardObservation": true,
+  "marketContext": {
+    "ETHUSDT_PERP.A": {
+      "checkedClosed1HUTC": "2026-11-29T06:00:00Z",
+      "timeframes": {
+        "1hour": {
+          "closeTimeUTC": "2026-11-29T06:00:00Z",
+          "candle": {
+            "open": 1642.52,
+            "high": 1653.37,
+            "low": 1642.22,
+            "close": 1651.13,
+            "volume": 68913.81700000004,
+            "volumeChangePct": 156.80863684835512
+          },
+          "indicators": {
+            "RSI14": 49.3417,
+            "EMA20": 1648.5154,
+            "EMA50": 1661.5883,
+            "EMA200": 1691.9989,
+            "MACDHistogram": 1.687947
+          },
+          "directionVotes": {
+            "label": "mixed",
+            "score": 0
+          }
+        },
+        "4hour": {
+          "closeTimeUTC": "2026-11-29T04:00:00Z",
+          "candle": {
+            "open": 1646.66,
+            "high": 1647.87,
+            "low": 1637.08,
+            "close": 1642.86,
+            "volume": 175947.85300000277,
+            "volumeChangePct": 14.163913765542912
+          },
+          "indicators": {
+            "RSI14": 38.5995,
+            "EMA20": 1670.3084,
+            "EMA50": 1700.7632,
+            "EMA200": 1942.9385,
+            "MACDHistogram": -4.160441
+          },
+          "directionVotes": {
+            "label": "bearish",
+            "score": -4
+          }
+        },
+        "daily": {
+          "closeTimeUTC": "2026-11-29T00:00:00Z",
+          "candle": {
+            "open": 1661.54,
+            "high": 1672.24,
+            "low": 1633.38,
+            "close": 1646.66,
+            "volume": 1843038.6170000369,
+            "volumeChangePct": -62.038220725563
+          },
+          "indicators": {
+            "RSI14": 27.0565,
+            "EMA20": 1814.814,
+            "EMA50": 2046.4689,
+            "EMA200": 2168.0161,
+            "MACDHistogram": 6.215416
+          },
+          "directionVotes": {
+            "label": "mixed",
+            "score": -2
+          }
+        }
+      },
+      "newStructureEventsAtClose": [
+        {
+          "event": "CHoCH",
+          "direction": "bullish",
+          "at": 1795928400,
+          "confirmedAt": 1795932000,
+          "brokenSwingAt": 1795906800,
+          "brokenLevel": 1649.44,
+          "knownAtUTC": "2026-11-29T06:00:00Z"
+        }
+      ],
+      "newBOSCount": 0,
+      "bosQualityBreakdown": [],
+      "higherTimeframesAgree": false,
+      "atr14_1H": 7.87642857,
+      "relativeVolume20_1H": 1.10552,
+      "noSignalExplanation": "NO_NEW_1H_BOS",
+      "caution": "BOS is not an entry; retest and next-open are required."
+    }
+  },
+  "results": {
+    "ETHUSDT_PERP.A": {
+      "V4_baseline": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 0,
+        "diagnosticTotalRollingWindowClosedTrades": 0
+      },
+      "V7_signal_filter": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 0,
+        "diagnosticTotalRollingWindowClosedTrades": 0
+      },
+      "V7_signal_plus_retest": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 0,
+        "diagnosticTotalRollingWindowClosedTrades": 0
+      }
+    }
+  },
+  "dataSource": "Coinalyze ETHUSDT_PERP.A / Binance perpetual read-only API",
+  "sourceSHA256": {
+    "1hour": "ecd4d5ce584a18b0ecb0655ceeb739d894162440834a73e91c9a584ab12be161",
+    "4hour": "f981212ca51043515ba5a75fd302c6ae6ea99e4a928fc6d532f331b668af95f8",
+    "daily": "be5aa2c70bc85e8475f3ba52cfff185bba36f0a34436bab91e03060142250052"
+  },
+  "crossTimeframeOHLCVVerifiedLast5": {
+    "1H_matches_4H": 5,
+    "1H_matches_daily": 5
+  }
+}
