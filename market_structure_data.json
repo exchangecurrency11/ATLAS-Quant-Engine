@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-01T11:00:00Z",
+      "lastCloseTimeUTC": "2026-12-01T12:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -320,7 +320,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-01T11:00:00Z",
+      "lastCloseTimeUTC": "2026-12-01T12:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -604,13 +604,6 @@
         },
         {
           "kind": "equal_lows",
-          "level": 69.8,
-          "firstPivotAt": 1795352400,
-          "secondPivotAt": 1795377600,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
-        {
-          "kind": "equal_lows",
           "level": 69.85,
           "firstPivotAt": 1795377600,
           "secondPivotAt": 1795399200,
@@ -655,16 +648,9 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-01T08:00:00Z",
+      "lastCloseTimeUTC": "2026-12-01T12:00:00Z",
       "closedCandles": 299,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bearish",
-          "at": 1793937600,
-          "brokenSwingAt": 1793750400,
-          "brokenLevel": 75690.2
-        },
         {
           "event": "BOS",
           "direction": "bearish",
@@ -741,6 +727,13 @@
           "at": 1796054400,
           "brokenSwingAt": 1795939200,
           "brokenLevel": 58200.1
+        },
+        {
+          "event": "CHoCH",
+          "direction": "bullish",
+          "at": 1796112000,
+          "brokenSwingAt": 1795968000,
+          "brokenLevel": 60985.0
         }
       ],
       "candidateOrderBlocks": [
@@ -897,6 +890,28 @@
           "state": "retested",
           "retests": 1,
           "invalidatedAt": null
+        },
+        {
+          "side": "bullish",
+          "event": "CHoCH",
+          "originAt": 1796054400,
+          "confirmedAt": 1796126400,
+          "breakAt": 1796112000,
+          "brokenLevel": 60985.0,
+          "body": {
+            "low": 58071.4,
+            "high": 58872.3
+          },
+          "wick": {
+            "low": 58020.1,
+            "high": 59435.0
+          },
+          "volumeRatio": 1.291,
+          "fvgConfluence": true,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
@@ -1017,14 +1032,6 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bearish",
-          "formedAt": 1795795200,
-          "low": 60537.0,
-          "high": 61412.5,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
           "side": "bullish",
           "formedAt": 1796097600,
           "low": 59790.3,
@@ -1113,16 +1120,16 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 7,
-        "openFVG": 8,
-        "structureEventsInLookback": 19
+        "activeCandidateOB": 8,
+        "openFVG": 7,
+        "structureEventsInLookback": 20
       }
     },
     {
       "symbol": "SOLUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-01T08:00:00Z",
+      "lastCloseTimeUTC": "2026-12-01T12:00:00Z",
       "closedCandles": 299,
       "structure": [
         {
