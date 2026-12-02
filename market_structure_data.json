@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-02T22:00:00Z",
+      "lastCloseTimeUTC": "2026-12-02T23:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -202,8 +202,8 @@
           "volumeRatio": 1.48,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "fresh",
-          "retests": 0,
+          "state": "retested",
+          "retests": 1,
           "invalidatedAt": null
         }
       ],
@@ -283,6 +283,14 @@
           "high": 58766.8,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1796248800,
+          "low": 59422.0,
+          "high": 59619.8,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
@@ -331,7 +339,7 @@
       ],
       "counts": {
         "activeCandidateOB": 5,
-        "openFVG": 1,
+        "openFVG": 2,
         "structureEventsInLookback": 20
       }
     },
@@ -339,7 +347,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-02T22:00:00Z",
+      "lastCloseTimeUTC": "2026-12-02T23:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -639,16 +647,17 @@
           "high": 71.4,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1796248800,
+          "low": 71.76,
+          "high": 72.42,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
-        {
-          "kind": "equal_highs",
-          "level": 71.015,
-          "firstPivotAt": 1795269600,
-          "secondPivotAt": 1795287600,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
         {
           "kind": "equal_lows",
           "level": 69.85,
@@ -687,7 +696,7 @@
       ],
       "counts": {
         "activeCandidateOB": 5,
-        "openFVG": 4,
+        "openFVG": 5,
         "structureEventsInLookback": 18
       }
     },
