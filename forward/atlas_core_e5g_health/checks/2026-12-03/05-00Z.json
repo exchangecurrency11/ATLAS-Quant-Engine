@@ -1,0 +1,1743 @@
+{
+  "allSevenSourcesFilePresentHours": 11,
+  "auditedAtUTC": "2026-12-03T05:20:24Z",
+  "e5dJournalPresentHours": 11,
+  "existingProductionForwardSpecsOrAutomationsChanged": false,
+  "githubRunId": "47041823402",
+  "graceMinutesAfterClose": 75,
+  "greenWorkflowWithoutSourceFileCount": 0,
+  "historicalE5FRecoveryCountedAsTimely": false,
+  "hourlyMatrix": [
+    {
+      "allSevenSourceFilesPresent": false,
+      "closedHourUTC": "2026-12-02T17:00:00Z",
+      "e5dJournalFilePresent": false,
+      "missingDependencies": {
+        "E5D": [
+          "V92_BTC_SOL",
+          "V92_ETH"
+        ],
+        "V7_BTC_SOL": [],
+        "V7_ETH": [],
+        "V91_BTC_SOL": [
+          "V7_BTC_SOL"
+        ],
+        "V91_ETH": [
+          "V7_ETH"
+        ],
+        "V92_BTC_SOL": [
+          "V7_BTC_SOL",
+          "V91_BTC_SOL"
+        ],
+        "V92_ETH": [
+          "V7_ETH",
+          "V91_ETH"
+        ]
+      },
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T17:28:54Z",
+            "event": "workflow_dispatch",
+            "id": 46933452956,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [],
+        "V7_ETH": [],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T17:04:18Z",
+            "event": "schedule",
+            "id": 46931241080,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T17:09:30Z",
+            "event": "workflow_run",
+            "id": 46932009452,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T17:28:43Z",
+            "event": "schedule",
+            "id": 46933441845,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "UPSTREAM_SAME_HOUR_SOURCE_ABSENT",
+        "V7_BTC_SOL": "NO_WORKFLOW_RUN_SEEN_IN_HOUR",
+        "V7_ETH": "NO_WORKFLOW_RUN_SEEN_IN_HOUR",
+        "V91_BTC_SOL": "UPSTREAM_SAME_HOUR_SOURCE_ABSENT",
+        "V91_ETH": "UPSTREAM_SAME_HOUR_SOURCE_ABSENT",
+        "V92_BTC_SOL": "UPSTREAM_SAME_HOUR_SOURCE_ABSENT",
+        "V92_ETH": "UPSTREAM_SAME_HOUR_SOURCE_ABSENT",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-02T18:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:18:29Z",
+            "event": "workflow_dispatch",
+            "id": 46938281979,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:17:50Z",
+            "event": "workflow_dispatch",
+            "id": 46938118935,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T18:16:34Z",
+            "event": "workflow_dispatch",
+            "id": 46937798478,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:19:46Z",
+            "event": "workflow_run",
+            "id": 46938591743,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:16:26Z",
+            "event": "workflow_dispatch",
+            "id": 46937768113,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:21:39Z",
+            "event": "workflow_run",
+            "id": 46939034868,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:16:29Z",
+            "event": "workflow_dispatch",
+            "id": 46937780087,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:21:39Z",
+            "event": "workflow_run",
+            "id": 46939035011,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:17:01Z",
+            "event": "workflow_dispatch",
+            "id": 46937912045,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:17:04Z",
+            "event": "workflow_dispatch",
+            "id": 46937925023,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:17:28Z",
+            "event": "workflow_dispatch",
+            "id": 46938030055,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:17:26Z",
+            "event": "workflow_dispatch",
+            "id": 46938018929,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:16:24Z",
+            "event": "workflow_dispatch",
+            "id": 46937758053,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T18:16:16Z",
+            "event": "workflow_run",
+            "id": 46937727117,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-02T19:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:20:50Z",
+            "event": "workflow_dispatch",
+            "id": 46950744802,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:20:25Z",
+            "event": "workflow_dispatch",
+            "id": 46950660771,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T19:19:18Z",
+            "event": "workflow_dispatch",
+            "id": 46950414063,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:46Z",
+            "event": "workflow_run",
+            "id": 46950516538,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:08Z",
+            "event": "workflow_dispatch",
+            "id": 46950377474,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:20:48Z",
+            "event": "workflow_run",
+            "id": 46950739605,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:10Z",
+            "event": "workflow_dispatch",
+            "id": 46950385542,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:20:47Z",
+            "event": "workflow_run",
+            "id": 46950737744,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:40Z",
+            "event": "workflow_dispatch",
+            "id": 46950494418,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:42Z",
+            "event": "workflow_dispatch",
+            "id": 46950502446,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:20:04Z",
+            "event": "workflow_dispatch",
+            "id": 46950580907,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:58Z",
+            "event": "workflow_dispatch",
+            "id": 46950557713,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:19:06Z",
+            "event": "workflow_dispatch",
+            "id": 46950368262,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T19:18:56Z",
+            "event": "workflow_run",
+            "id": 46950329654,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-02T20:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:17:28Z",
+            "event": "workflow_dispatch",
+            "id": 46961649477,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:17:02Z",
+            "event": "workflow_dispatch",
+            "id": 46961567541,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T20:15:17Z",
+            "event": "workflow_dispatch",
+            "id": 46961239658,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:15:04Z",
+            "event": "workflow_dispatch",
+            "id": 46961190675,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:04:52Z",
+            "event": "workflow_run",
+            "id": 46959269806,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:15:06Z",
+            "event": "workflow_dispatch",
+            "id": 46961198141,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:05:06Z",
+            "event": "workflow_run",
+            "id": 46959315528,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:16:16Z",
+            "event": "workflow_dispatch",
+            "id": 46961424590,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:05:06Z",
+            "event": "workflow_run",
+            "id": 46959315467,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:16:18Z",
+            "event": "workflow_dispatch",
+            "id": 46961429141,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:16:39Z",
+            "event": "workflow_dispatch",
+            "id": 46961492710,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:16:38Z",
+            "event": "workflow_dispatch",
+            "id": 46961489515,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 46961184302,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T20:04:34Z",
+            "event": "workflow_run",
+            "id": 46959213251,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-02T21:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:17:23Z",
+            "event": "workflow_dispatch",
+            "id": 46972706329,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:16:53Z",
+            "event": "workflow_dispatch",
+            "id": 46972614924,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T21:15:17Z",
+            "event": "workflow_dispatch",
+            "id": 46972318402,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:57:41Z",
+            "event": "schedule",
+            "id": 46979940466,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:55:56Z",
+            "event": "workflow_run",
+            "id": 46979640892,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 46972276806,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:04:51Z",
+            "event": "workflow_run",
+            "id": 46970405133,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:57:56Z",
+            "event": "workflow_run",
+            "id": 46979983973,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:56:19Z",
+            "event": "workflow_run",
+            "id": 46979707899,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:15:05Z",
+            "event": "workflow_dispatch",
+            "id": 46972283150,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:05:02Z",
+            "event": "workflow_run",
+            "id": 46970437691,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:57:57Z",
+            "event": "workflow_run",
+            "id": 46979984106,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:56:19Z",
+            "event": "workflow_run",
+            "id": 46979708038,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:16:15Z",
+            "event": "workflow_dispatch",
+            "id": 46972500156,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:05:02Z",
+            "event": "workflow_run",
+            "id": 46970437646,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:58:13Z",
+            "event": "workflow_run",
+            "id": 46980031526,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:56:36Z",
+            "event": "workflow_run",
+            "id": 46979754622,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:16:17Z",
+            "event": "workflow_dispatch",
+            "id": 46972507147,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:58:15Z",
+            "event": "workflow_run",
+            "id": 46980038176,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:56:38Z",
+            "event": "workflow_run",
+            "id": 46979762259,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:16:37Z",
+            "event": "workflow_dispatch",
+            "id": 46972566539,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:16:35Z",
+            "event": "workflow_dispatch",
+            "id": 46972562449,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:55:42Z",
+            "event": "schedule",
+            "id": 46979598954,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 46972269333,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T21:04:35Z",
+            "event": "workflow_run",
+            "id": 46970356284,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-02T22:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:17:22Z",
+            "event": "workflow_dispatch",
+            "id": 46983416040,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:16:56Z",
+            "event": "workflow_dispatch",
+            "id": 46983340391,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T22:15:15Z",
+            "event": "workflow_dispatch",
+            "id": 46983037971,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:15:04Z",
+            "event": "workflow_dispatch",
+            "id": 46983003560,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:04:49Z",
+            "event": "workflow_run",
+            "id": 46981206866,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:02:46Z",
+            "event": "workflow_run",
+            "id": 46980846482,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:15:07Z",
+            "event": "workflow_dispatch",
+            "id": 46983012004,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:05:04Z",
+            "event": "workflow_run",
+            "id": 46981247246,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:03:00Z",
+            "event": "workflow_run",
+            "id": 46980885609,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:16:18Z",
+            "event": "workflow_dispatch",
+            "id": 46983227758,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:05:04Z",
+            "event": "workflow_run",
+            "id": 46981247504,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:03:00Z",
+            "event": "workflow_run",
+            "id": 46980885680,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:16:20Z",
+            "event": "workflow_dispatch",
+            "id": 46983235214,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:03:15Z",
+            "event": "workflow_run",
+            "id": 46980927902,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:16:37Z",
+            "event": "workflow_dispatch",
+            "id": 46983285300,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:03:21Z",
+            "event": "workflow_run",
+            "id": 46980946667,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:16:44Z",
+            "event": "workflow_dispatch",
+            "id": 46983306740,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:15:02Z",
+            "event": "workflow_dispatch",
+            "id": 46982995656,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:04:35Z",
+            "event": "workflow_run",
+            "id": 46981165197,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T22:02:31Z",
+            "event": "schedule",
+            "id": 46980801788,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-02T23:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:17:10Z",
+            "event": "workflow_dispatch",
+            "id": 46993176654,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:16:49Z",
+            "event": "workflow_dispatch",
+            "id": 46993118011,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-02T23:15:13Z",
+            "event": "workflow_dispatch",
+            "id": 46992865600,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 46992835004,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:04:47Z",
+            "event": "workflow_run",
+            "id": 46991224916,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:15:04Z",
+            "event": "workflow_dispatch",
+            "id": 46992839583,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:04:57Z",
+            "event": "workflow_run",
+            "id": 46991252663,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:16:12Z",
+            "event": "workflow_dispatch",
+            "id": 46993024311,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:04:57Z",
+            "event": "workflow_run",
+            "id": 46991252686,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:16:15Z",
+            "event": "workflow_dispatch",
+            "id": 46993029781,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:16:35Z",
+            "event": "workflow_dispatch",
+            "id": 46993081428,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:16:33Z",
+            "event": "workflow_dispatch",
+            "id": 46993076325,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 46992829775,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-02T23:04:34Z",
+            "event": "workflow_run",
+            "id": 46991190524,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-03T00:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:17:17Z",
+            "event": "workflow_dispatch",
+            "id": 47002013436,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:16:48Z",
+            "event": "workflow_dispatch",
+            "id": 47001942793,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-03T00:15:16Z",
+            "event": "workflow_dispatch",
+            "id": 47001725836,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 47001693373,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:04:57Z",
+            "event": "workflow_run",
+            "id": 47000261229,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:15:05Z",
+            "event": "workflow_dispatch",
+            "id": 47001698046,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:05:10Z",
+            "event": "workflow_run",
+            "id": 47000292172,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:16:12Z",
+            "event": "workflow_dispatch",
+            "id": 47001860665,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:05:10Z",
+            "event": "workflow_run",
+            "id": 47000291763,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:16:14Z",
+            "event": "workflow_dispatch",
+            "id": 47001864459,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:16:37Z",
+            "event": "workflow_dispatch",
+            "id": 47001916665,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:16:26Z",
+            "event": "workflow_dispatch",
+            "id": 47001892503,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 47001688511,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T00:04:34Z",
+            "event": "workflow_run",
+            "id": 47000205047,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-03T01:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:17:29Z",
+            "event": "workflow_dispatch",
+            "id": 47010320932,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:16:54Z",
+            "event": "workflow_dispatch",
+            "id": 47010240430,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-03T01:15:12Z",
+            "event": "workflow_dispatch",
+            "id": 47009997805,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 47009973589,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:04:44Z",
+            "event": "workflow_run",
+            "id": 47008511213,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:15:04Z",
+            "event": "workflow_dispatch",
+            "id": 47009978769,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:04:52Z",
+            "event": "workflow_run",
+            "id": 47008529066,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:16:14Z",
+            "event": "workflow_dispatch",
+            "id": 47010148306,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:04:52Z",
+            "event": "workflow_run",
+            "id": 47008528925,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:16:16Z",
+            "event": "workflow_dispatch",
+            "id": 47010152930,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:16:47Z",
+            "event": "workflow_dispatch",
+            "id": 47010224240,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:16:32Z",
+            "event": "workflow_dispatch",
+            "id": 47010188455,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 47009968780,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T01:04:31Z",
+            "event": "workflow_run",
+            "id": 47008483014,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-03T02:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:17:11Z",
+            "event": "workflow_dispatch",
+            "id": 47018465138,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:16:51Z",
+            "event": "workflow_dispatch",
+            "id": 47018418677,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-03T02:15:18Z",
+            "event": "workflow_dispatch",
+            "id": 47018211229,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 47018176851,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:04:47Z",
+            "event": "workflow_run",
+            "id": 47016802673,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:15:06Z",
+            "event": "workflow_dispatch",
+            "id": 47018181882,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:04:58Z",
+            "event": "workflow_run",
+            "id": 47016825235,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:16:16Z",
+            "event": "workflow_dispatch",
+            "id": 47018342641,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:04:58Z",
+            "event": "workflow_run",
+            "id": 47016825287,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:16:18Z",
+            "event": "workflow_dispatch",
+            "id": 47018347035,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:16:44Z",
+            "event": "workflow_dispatch",
+            "id": 47018404442,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:16:30Z",
+            "event": "workflow_dispatch",
+            "id": 47018375235,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 47018171662,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T02:04:36Z",
+            "event": "workflow_run",
+            "id": 47016778206,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-03T03:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:17:11Z",
+            "event": "workflow_dispatch",
+            "id": 47026460558,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:16:52Z",
+            "event": "workflow_dispatch",
+            "id": 47026420776,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-03T03:15:18Z",
+            "event": "workflow_dispatch",
+            "id": 47026213148,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 47026176683,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:04:48Z",
+            "event": "workflow_run",
+            "id": 47024827485,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:15:04Z",
+            "event": "workflow_dispatch",
+            "id": 47026180800,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:04:58Z",
+            "event": "workflow_run",
+            "id": 47024850714,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:16:12Z",
+            "event": "workflow_dispatch",
+            "id": 47026334730,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:04:58Z",
+            "event": "workflow_run",
+            "id": 47024850598,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:16:13Z",
+            "event": "workflow_dispatch",
+            "id": 47026337939,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:16:34Z",
+            "event": "workflow_dispatch",
+            "id": 47026381191,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:16:37Z",
+            "event": "workflow_dispatch",
+            "id": 47026387161,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 47026172056,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T03:04:34Z",
+            "event": "workflow_run",
+            "id": 47024796572,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    },
+    {
+      "allSevenSourceFilesPresent": true,
+      "closedHourUTC": "2026-12-03T04:00:00Z",
+      "e5dJournalFilePresent": true,
+      "missingDependencies": {},
+      "sameHourWorkflowRuns": {
+        "E5D": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:17:13Z",
+            "event": "workflow_dispatch",
+            "id": 47034099479,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:16:48Z",
+            "event": "workflow_dispatch",
+            "id": 47034044530,
+            "status": "completed"
+          },
+          {
+            "conclusion": "failure",
+            "createdAtUTC": "2026-12-03T04:15:18Z",
+            "event": "workflow_dispatch",
+            "id": 47033853621,
+            "status": "completed"
+          }
+        ],
+        "V7_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:15:03Z",
+            "event": "workflow_dispatch",
+            "id": 47033816321,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:04:47Z",
+            "event": "workflow_run",
+            "id": 47032517141,
+            "status": "completed"
+          }
+        ],
+        "V7_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:15:05Z",
+            "event": "workflow_dispatch",
+            "id": 47033820639,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:04:56Z",
+            "event": "workflow_run",
+            "id": 47032536146,
+            "status": "completed"
+          }
+        ],
+        "V91_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:16:14Z",
+            "event": "workflow_dispatch",
+            "id": 47033975041,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:04:56Z",
+            "event": "workflow_run",
+            "id": 47032536115,
+            "status": "completed"
+          }
+        ],
+        "V91_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:16:17Z",
+            "event": "workflow_dispatch",
+            "id": 47033979760,
+            "status": "completed"
+          }
+        ],
+        "V92_BTC_SOL": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:16:48Z",
+            "event": "workflow_dispatch",
+            "id": 47034046157,
+            "status": "completed"
+          }
+        ],
+        "V92_ETH": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:16:32Z",
+            "event": "workflow_dispatch",
+            "id": 47034010663,
+            "status": "completed"
+          }
+        ],
+        "V9_THREE_ASSET": [
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:15:01Z",
+            "event": "workflow_dispatch",
+            "id": 47033812109,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "createdAtUTC": "2026-12-03T04:04:34Z",
+            "event": "workflow_run",
+            "id": 47032491589,
+            "status": "completed"
+          }
+        ]
+      },
+      "statuses": {
+        "E5D": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V7_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V91_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_BTC_SOL": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V92_ETH": "SNAPSHOT_PRESENT_METADATA_ONLY",
+        "V9_THREE_ASSET": "SNAPSHOT_PRESENT_METADATA_ONLY"
+      }
+    }
+  ],
+  "independentlyExchangeVerifiedOHLCV": false,
+  "interpretation": "GitHub immutable tree file-presence + workflow metadata only; a successful Actions run may skip source capture. Missing runs are not proof Github scheduled a trigger then dropped it.",
+  "latestSourceClosedHourUTCByStage": {
+    "E5D": "2026-12-03T05:00:00Z",
+    "V7_BTC_SOL": "2026-12-03T05:00:00Z",
+    "V7_ETH": "2026-12-03T05:00:00Z",
+    "V91_BTC_SOL": "2026-12-03T05:00:00Z",
+    "V91_ETH": "2026-12-03T05:00:00Z",
+    "V92_BTC_SOL": "2026-12-03T05:00:00Z",
+    "V92_ETH": "2026-12-03T05:00:00Z",
+    "V9_THREE_ASSET": "2026-12-03T05:00:00Z"
+  },
+  "liveEntrySignalValid": false,
+  "lookbackClosedHours": 12,
+  "missingSourceHoursByStage": {
+    "E5D": 1,
+    "V7_BTC_SOL": 1,
+    "V7_ETH": 1,
+    "V91_BTC_SOL": 1,
+    "V91_ETH": 1,
+    "V92_BTC_SOL": 1,
+    "V92_ETH": 1,
+    "V9_THREE_ASSET": 0
+  },
+  "mode": "ATLAS_E5G_SOURCE_HEALTH_GITHUB_METADATA_ONLY_RESEARCH",
+  "prospectivePerformanceOrTradeCredited": false,
+  "realOrdersOrAlertsEmitted": false,
+  "sourceCommitPins": {
+    "experiment/v7-signal-quality-20261103": "06a57a1d67cba097b748251a42be63b9e9a6bbad",
+    "research/atlas-core-v8b-journal-audit-20261115": "9261a10d744da15bb0c8bc381b7b05857d667ecd",
+    "research/v9-prestart-live-data-compatibility-20261111": "300dda437ff6ad7ca8be68505212cd8a698ed78f",
+    "research/v92-bull-bear-candle-invalidation-20261112": "33b762c99f4b01d859e1a076e5353be0ab46e007"
+  },
+  "sourceFilePayloadContentValidated": false,
+  "sourceHealthStatusCounts": {
+    "E5D": {
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11,
+      "UPSTREAM_SAME_HOUR_SOURCE_ABSENT": 1
+    },
+    "V7_BTC_SOL": {
+      "NO_WORKFLOW_RUN_SEEN_IN_HOUR": 1,
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11
+    },
+    "V7_ETH": {
+      "NO_WORKFLOW_RUN_SEEN_IN_HOUR": 1,
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11
+    },
+    "V91_BTC_SOL": {
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11,
+      "UPSTREAM_SAME_HOUR_SOURCE_ABSENT": 1
+    },
+    "V91_ETH": {
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11,
+      "UPSTREAM_SAME_HOUR_SOURCE_ABSENT": 1
+    },
+    "V92_BTC_SOL": {
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11,
+      "UPSTREAM_SAME_HOUR_SOURCE_ABSENT": 1
+    },
+    "V92_ETH": {
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 11,
+      "UPSTREAM_SAME_HOUR_SOURCE_ABSENT": 1
+    },
+    "V9_THREE_ASSET": {
+      "SNAPSHOT_PRESENT_METADATA_ONLY": 12
+    }
+  },
+  "sourceTreeSHA1": {
+    "E5D": "56d9b7784fc8c9cbefd697261200fcea1be4bdf2",
+    "V7_BTC_SOL": "dc79e22757219b5eac98c18c8935db6bb4e35393",
+    "V7_ETH": "be2c725b9de2e2b0f8d35167882c4630aece28f5",
+    "V91_BTC_SOL": "457d2d581e30ecf1cddfa4fef2294fdf5e5dc01e",
+    "V91_ETH": "d5566bc5ab7ad141eb9ae7b8f594d3d06503f571",
+    "V92_BTC_SOL": "917f704b6e6231ad7c69014b854d0e9d3da23685",
+    "V92_ETH": "b665732d703f3f538aed6fe0993684f9e156886d",
+    "V9_THREE_ASSET": "b8b0de0613a678b8958593ee6f506bfa854b8ce9"
+  },
+  "stage": "RESEARCH_ONLY_NO_LIVE_OR_FORWARD_CREDIT",
+  "status": "INCOMPLETE_12_HOUR_SOURCE_PRESENCE",
+  "windowFirstClosedHourUTC": "2026-12-02T17:00:00Z",
+  "windowLastClosedHourUTC": "2026-12-03T04:00:00Z"
+}
