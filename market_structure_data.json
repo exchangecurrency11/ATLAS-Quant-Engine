@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-04T19:00:00Z",
+      "lastCloseTimeUTC": "2026-12-04T20:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -337,6 +337,14 @@
           "high": 50520.0,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1796410800,
+          "low": 49706.3,
+          "high": 50044.0,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
@@ -427,7 +435,7 @@
       ],
       "counts": {
         "activeCandidateOB": 6,
-        "openFVG": 5,
+        "openFVG": 6,
         "structureEventsInLookback": 20
       }
     },
@@ -435,7 +443,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-04T19:00:00Z",
+      "lastCloseTimeUTC": "2026-12-04T20:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -683,9 +691,24 @@
           "high": 65.19,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1796410800,
+          "low": 63.29,
+          "high": 63.79,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
+        {
+          "kind": "equal_highs",
+          "level": 71.67,
+          "firstPivotAt": 1795701600,
+          "secondPivotAt": 1795726800,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
         {
           "kind": "equal_highs",
           "level": 74.16,
@@ -766,7 +789,7 @@
       ],
       "counts": {
         "activeCandidateOB": 3,
-        "openFVG": 3,
+        "openFVG": 4,
         "structureEventsInLookback": 19
       }
     },
@@ -774,7 +797,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-04T16:00:00Z",
+      "lastCloseTimeUTC": "2026-12-04T20:00:00Z",
       "closedCandles": 299,
       "structure": [
         {
@@ -1292,16 +1315,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-04T16:00:00Z",
+      "lastCloseTimeUTC": "2026-12-04T20:00:00Z",
       "closedCandles": 299,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bearish",
-          "at": 1793908800,
-          "brokenSwingAt": 1793750400,
-          "brokenLevel": 89.8
-        },
         {
           "event": "BOS",
           "direction": "bearish",
@@ -1378,6 +1394,13 @@
           "at": 1796270400,
           "brokenSwingAt": 1796040000,
           "brokenLevel": 70.11
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1796400000,
+          "brokenSwingAt": 1796299200,
+          "brokenLevel": 62.29
         }
       ],
       "candidateOrderBlocks": [
@@ -1534,6 +1557,28 @@
           "state": "retested",
           "retests": 1,
           "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1796328000,
+          "confirmedAt": 1796414400,
+          "breakAt": 1796400000,
+          "brokenLevel": 62.29,
+          "body": {
+            "low": 66.46,
+            "high": 68.74
+          },
+          "wick": {
+            "low": 66.22,
+            "high": 70.87
+          },
+          "volumeRatio": 1.609,
+          "fvgConfluence": true,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
@@ -1644,6 +1689,14 @@
           "high": 71.76,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1796400000,
+          "low": 64.81,
+          "high": 66.08,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
@@ -1726,8 +1779,8 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 7,
-        "openFVG": 5,
+        "activeCandidateOB": 8,
+        "openFVG": 6,
         "structureEventsInLookback": 20
       }
     },
