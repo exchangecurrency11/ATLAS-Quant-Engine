@@ -7,16 +7,9 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-04T18:00:00Z",
+      "lastCloseTimeUTC": "2026-12-04T19:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "BOS",
-          "direction": "bullish",
-          "at": 1795744800,
-          "brokenSwingAt": 1795726800,
-          "brokenLevel": 60979.0
-        },
         {
           "event": "CHoCH",
           "direction": "bearish",
@@ -93,6 +86,13 @@
           "at": 1796367600,
           "brokenSwingAt": 1796328000,
           "brokenLevel": 51134.4
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1796407200,
+          "brokenSwingAt": 1796371200,
+          "brokenLevel": 50078.3
         }
       ],
       "candidateOrderBlocks": [
@@ -205,6 +205,28 @@
           "state": "retested",
           "retests": 1,
           "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1796385600,
+          "confirmedAt": 1796410800,
+          "breakAt": 1796407200,
+          "brokenLevel": 50078.3,
+          "body": {
+            "low": 51100.4,
+            "high": 51961.1
+          },
+          "wick": {
+            "low": 51043.3,
+            "high": 52547.7
+          },
+          "volumeRatio": 2.633,
+          "fvgConfluence": true,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
@@ -307,16 +329,17 @@
           "high": 55877.9,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1796407200,
+          "low": 50266.8,
+          "high": 50520.0,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
-        {
-          "kind": "equal_highs",
-          "level": 61922.25,
-          "firstPivotAt": 1795402800,
-          "secondPivotAt": 1795424400,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
         {
           "kind": "equal_highs",
           "level": 61050.35,
@@ -336,6 +359,13 @@
           "level": 60158.6,
           "firstPivotAt": 1796212800,
           "secondPivotAt": 1796227200,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_highs",
+          "level": 59730.85,
+          "firstPivotAt": 1796241600,
+          "secondPivotAt": 1796263200,
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
@@ -368,6 +398,13 @@
         },
         {
           "kind": "equal_lows",
+          "level": 59010.65,
+          "firstPivotAt": 1795870800,
+          "secondPivotAt": 1795899600,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
           "level": 59113.3,
           "firstPivotAt": 1795899600,
           "secondPivotAt": 1795914000,
@@ -389,16 +426,16 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 5,
-        "openFVG": 4,
-        "structureEventsInLookback": 19
+        "activeCandidateOB": 6,
+        "openFVG": 5,
+        "structureEventsInLookback": 20
       }
     },
     {
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-04T18:00:00Z",
+      "lastCloseTimeUTC": "2026-12-04T19:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -654,6 +691,13 @@
           "level": 74.16,
           "firstPivotAt": 1796090400,
           "secondPivotAt": 1796126400,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_highs",
+          "level": 74.105,
+          "firstPivotAt": 1796126400,
+          "secondPivotAt": 1796148000,
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
