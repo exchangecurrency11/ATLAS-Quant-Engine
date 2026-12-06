@@ -1,12 +1,12 @@
 # V9 SAATLİK BTC → ETH → SOL (paper gözlem)
 
-**Doğrulanmış 1H kapanışı:** 2026-12-06 11:00 TSİ. Her satır gerçek tamamlanmış mumdur. **Resmî V9 4H tahmini yalnız mum açılmadan kaydedilmişse geçerlidir.**
+**Doğrulanmış 1H kapanışı:** 2026-12-06 12:00 TSİ. Her satır gerçek tamamlanmış mumdur. **Resmî V9 4H tahmini yalnız mum açılmadan kaydedilmişse geçerlidir.**
 
 | Varlık | 1H kapanış | 1H rengi | 1H RSI | 4H yön bağlamı | Daily yön bağlamı |
 |---|---:|---|---:|---|---|
-| BTCUSDT | 43,992.1000 | GREEN | 47.81 | BEARISH | BEARISH |
-| ETHUSDT | 1,401.2300 | GREEN | 56.02 | BEARISH | BEARISH |
-| SOLUSDT | 59.2500 | GREEN | 56.80 | BEARISH | BEARISH |
+| BTCUSDT | 43,945.4000 | RED | 47.44 | BEARISH | BEARISH |
+| ETHUSDT | 1,397.0000 | RED | 54.84 | BEARISH | BEARISH |
+| SOLUSDT | 58.9300 | RED | 54.72 | BEARISH | BEARISH |
 
 ## Önceden kaydedilmiş 4H yön tahmini
 - **Aktif 4H** (2026-12-06T08:00:00Z): **ÖNCEDEN KAYIT YOK — sinyal yok.**
