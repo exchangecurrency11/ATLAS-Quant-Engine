@@ -1,5 +1,5 @@
 {
-  "status": "V92_STABLE_SHADOW_AUDIT_READY_FOR_NEW_ADMISSION_REVIEW",
+  "status": "V92_STABLE_SHADOW_AUDIT_FAIL_CLOSED",
   "mode": "V92_STABLE_SHADOW_HARDENING_ONLY",
   "sharedVirtualInitialUSDT": 1000,
   "policy": {
@@ -19,8 +19,8 @@
   "noRetroactiveTradesOrRewrittenCandles": true,
   "coverage": {
     "BTC_SOL": {
-      "expected": 606,
-      "saved": 535,
+      "expected": 611,
+      "saved": 539,
       "missingHoursUTC": [
         "2026-11-12T14:00:00Z",
         "2026-11-13T02:00:00Z",
@@ -92,14 +92,15 @@
         "2026-11-19T06:00:00Z",
         "2026-11-19T07:00:00Z",
         "2026-11-25T16:00:00Z",
-        "2026-12-02T17:00:00Z"
+        "2026-12-02T17:00:00Z",
+        "2026-12-07T19:00:00Z"
       ],
-      "latestUTC": "2026-12-07T16:00:00Z",
-      "consecutiveRecentHours": 119
+      "latestUTC": "2026-12-07T21:00:00Z",
+      "consecutiveRecentHours": 2
     },
     "ETH": {
-      "expected": 605,
-      "saved": 541,
+      "expected": 610,
+      "saved": 545,
       "missingHoursUTC": [
         "2026-11-12T13:00:00Z",
         "2026-11-12T14:00:00Z",
@@ -164,15 +165,16 @@
         "2026-11-19T05:00:00Z",
         "2026-11-19T13:00:00Z",
         "2026-11-25T16:00:00Z",
-        "2026-12-02T17:00:00Z"
+        "2026-12-02T17:00:00Z",
+        "2026-12-07T19:00:00Z"
       ],
-      "latestUTC": "2026-12-07T16:00:00Z",
-      "consecutiveRecentHours": 119
+      "latestUTC": "2026-12-07T21:00:00Z",
+      "consecutiveRecentHours": 2
     }
   },
-  "latestCommonHourUTC": "2026-12-07T16:00:00Z",
-  "matchedVerifiedHours": 525,
-  "matchedAssetChecks": 1575,
+  "latestCommonHourUTC": "2026-12-07T21:00:00Z",
+  "matchedVerifiedHours": 529,
+  "matchedAssetChecks": 1587,
   "actualObservedOpenPositionSnapshots": 14,
   "actualObservedRetestPendingSnapshots": 3,
   "actualObservedExitEvents": 3,
@@ -186,7 +188,7 @@
   "crossAssetLastClosed1H4HDailyAlignmentChecked": true,
   "missingHourNotBackfilled": true,
   "parityErrors": [],
-  "newEntryAdmissionReadiness": true,
+  "newEntryAdmissionReadiness": false,
   "latestShadowEntryDecisions": [
     {
       "symbol": "BTCUSDT",
