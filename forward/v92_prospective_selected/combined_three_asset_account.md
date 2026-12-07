@@ -13,8 +13,8 @@
 
 | Kaynak | Kaydedilen / beklenen | Eksik saat | Son doğrulanmış saat | Gecikme |
 |---|---:|---:|---|---:|
-| BTC_SOL | 530/601 | 71 | 2026-12-07T11:00:00Z | 0 saat |
-| ETH | 536/600 | 64 | 2026-12-07T11:00:00Z | 0 saat |
+| BTC_SOL | 530/602 | 72 | 2026-12-07T11:00:00Z | 1 saat |
+| ETH | 537/601 | 64 | 2026-12-07T12:00:00Z | 0 saat |
 
 | Toplam | İşlem | Win % | Net R | Sanal PnL | Sanal bakiye |
 |---|---:|---:|---:|---:|---:|
