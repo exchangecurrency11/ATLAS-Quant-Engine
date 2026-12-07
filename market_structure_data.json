@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-07T13:00:00Z",
+      "lastCloseTimeUTC": "2026-12-07T14:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -268,8 +268,8 @@
           "volumeRatio": 1.15,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "fresh",
-          "retests": 0,
+          "state": "retested",
+          "retests": 1,
           "invalidatedAt": null
         }
       ],
@@ -415,18 +415,18 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bullish",
-          "formedAt": 1796612400,
-          "low": 46630.0,
-          "high": 46724.7,
+          "side": "bearish",
+          "formedAt": 1796641200,
+          "low": 47820.0,
+          "high": 48044.8,
           "state": "open",
           "fullyFilledAt": null
         },
         {
           "side": "bearish",
-          "formedAt": 1796641200,
-          "low": 47820.0,
-          "high": 48044.8,
+          "formedAt": 1796648400,
+          "low": 46960.0,
+          "high": 47225.0,
           "state": "open",
           "fullyFilledAt": null
         }
@@ -485,7 +485,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-07T13:00:00Z",
+      "lastCloseTimeUTC": "2026-12-07T14:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -705,53 +705,9 @@
           "state": "retested",
           "retests": 2,
           "invalidatedAt": null
-        },
-        {
-          "side": "bullish",
-          "event": "BOS",
-          "originAt": 1796626800,
-          "confirmedAt": 1796634000,
-          "breakAt": 1796630400,
-          "brokenLevel": 62.49,
-          "body": {
-            "low": 61.68,
-            "high": 61.74
-          },
-          "wick": {
-            "low": 61.45,
-            "high": 62.17
-          },
-          "volumeRatio": 1.347,
-          "fvgConfluence": false,
-          "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "retested",
-          "retests": 1,
-          "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
-        {
-          "side": "bullish",
-          "event": "CHoCH",
-          "originAt": 1795946400,
-          "confirmedAt": 1795960800,
-          "breakAt": 1795957200,
-          "brokenLevel": 71.19,
-          "body": {
-            "low": 69.4,
-            "high": 69.57
-          },
-          "wick": {
-            "low": 69.04,
-            "high": 69.61
-          },
-          "volumeRatio": 3.597,
-          "fvgConfluence": true,
-          "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "invalidated",
-          "retests": 0,
-          "invalidatedAt": 1796274000
-        },
         {
           "side": "bullish",
           "event": "BOS",
@@ -795,6 +751,28 @@
           "state": "invalidated",
           "retests": 2,
           "invalidatedAt": 1796274000
+        },
+        {
+          "side": "bullish",
+          "event": "BOS",
+          "originAt": 1796626800,
+          "confirmedAt": 1796634000,
+          "breakAt": 1796630400,
+          "brokenLevel": 62.49,
+          "body": {
+            "low": 61.68,
+            "high": 61.74
+          },
+          "wick": {
+            "low": 61.45,
+            "high": 62.17
+          },
+          "volumeRatio": 1.347,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "invalidated",
+          "retests": 1,
+          "invalidatedAt": 1796648400
         }
       ],
       "openFVG": [
@@ -907,7 +885,7 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 7,
+        "activeCandidateOB": 6,
         "openFVG": 7,
         "structureEventsInLookback": 18
       }
