@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-08T17:00:00Z",
+      "lastCloseTimeUTC": "2026-12-08T18:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -499,7 +499,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-08T17:00:00Z",
+      "lastCloseTimeUTC": "2026-12-08T18:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -716,8 +716,8 @@
           "volumeRatio": 2.247,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "fresh",
-          "retests": 0,
+          "state": "retested",
+          "retests": 1,
           "invalidatedAt": null
         }
       ],
@@ -837,17 +837,16 @@
           "high": 58.55,
           "state": "open",
           "fullyFilledAt": null
-        },
-        {
-          "side": "bearish",
-          "formedAt": 1796742000,
-          "low": 59.21,
-          "high": 59.66,
-          "state": "open",
-          "fullyFilledAt": null
         }
       ],
       "liquidity": [
+        {
+          "kind": "equal_highs",
+          "level": 74.16,
+          "firstPivotAt": 1796090400,
+          "secondPivotAt": 1796126400,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
         {
           "kind": "equal_highs",
           "level": 72.9,
@@ -886,7 +885,7 @@
       ],
       "counts": {
         "activeCandidateOB": 6,
-        "openFVG": 7,
+        "openFVG": 6,
         "structureEventsInLookback": 20
       }
     },
