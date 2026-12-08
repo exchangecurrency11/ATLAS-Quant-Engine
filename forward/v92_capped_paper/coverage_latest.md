@@ -1,9 +1,9 @@
 # V9.2 capped paper — saatlik kayıt kapsaması (işlem değil)
 
-**Bitiş hariç UTC:** 2026-12-08T17:00:00Z
-**Beklenen kapanmış saat:** 614
+**Bitiş hariç UTC:** 2026-12-08T19:00:00Z
+**Beklenen kapanmış saat:** 616
 **Git'te doğrulanan paper saatleri:** 239
-**Eksik kayıt:** 375
+**Eksik kayıt:** 377
 
 Eksik saat sıfır sinyal değildir, geçmişe dönük işlem ya da PnL üretilmez.
 
@@ -383,3 +383,5 @@ Eksik saat sıfır sinyal değildir, geçmişe dönük işlem ya da PnL üretilm
 - 2026-12-08T12:00:00Z
 - 2026-12-08T14:00:00Z
 - 2026-12-08T16:00:00Z
+- 2026-12-08T17:00:00Z
+- 2026-12-08T18:00:00Z
