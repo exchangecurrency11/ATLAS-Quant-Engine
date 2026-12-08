@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-08T11:00:00Z",
+      "lastCloseTimeUTC": "2026-12-08T12:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -462,16 +462,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-08T11:00:00Z",
+      "lastCloseTimeUTC": "2026-12-08T12:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "BOS",
-          "direction": "bullish",
-          "at": 1795975200,
-          "brokenSwingAt": 1795960800,
-          "brokenLevel": 72.29
-        },
         {
           "event": "BOS",
           "direction": "bullish",
@@ -548,6 +541,13 @@
           "at": 1796659200,
           "brokenSwingAt": 1796605200,
           "brokenLevel": 60.27
+        },
+        {
+          "event": "CHoCH",
+          "direction": "bullish",
+          "at": 1796727600,
+          "brokenSwingAt": 1796706000,
+          "brokenLevel": 60.09
         }
       ],
       "candidateOrderBlocks": [
@@ -681,6 +681,28 @@
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "retested",
           "retests": 1,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bullish",
+          "event": "CHoCH",
+          "originAt": 1796713200,
+          "confirmedAt": 1796731200,
+          "breakAt": 1796727600,
+          "brokenLevel": 60.09,
+          "body": {
+            "low": 59.46,
+            "high": 59.83
+          },
+          "wick": {
+            "low": 59.04,
+            "high": 59.87
+          },
+          "volumeRatio": 0.738,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
           "invalidatedAt": null
         }
       ],
@@ -847,16 +869,16 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 6,
+        "activeCandidateOB": 7,
         "openFVG": 6,
-        "structureEventsInLookback": 18
+        "structureEventsInLookback": 19
       }
     },
     {
       "symbol": "BTCUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-08T08:00:00Z",
+      "lastCloseTimeUTC": "2026-12-08T12:00:00Z",
       "closedCandles": 299,
       "structure": [
         {
@@ -1333,13 +1355,6 @@
         },
         {
           "kind": "equal_lows",
-          "level": 81017.65,
-          "firstPivotAt": 1792454400,
-          "secondPivotAt": 1792684800,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
-        {
-          "kind": "equal_lows",
           "level": 79250.2,
           "firstPivotAt": 1792843200,
           "secondPivotAt": 1792972800,
@@ -1384,7 +1399,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-08T08:00:00Z",
+      "lastCloseTimeUTC": "2026-12-08T12:00:00Z",
       "closedCandles": 299,
       "structure": [
         {
@@ -1786,13 +1801,6 @@
         },
         {
           "kind": "equal_highs",
-          "level": 73.06,
-          "firstPivotAt": 1794744000,
-          "secondPivotAt": 1794830400,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
-        {
-          "kind": "equal_highs",
           "level": 75.685,
           "firstPivotAt": 1794945600,
           "secondPivotAt": 1795089600,
@@ -1810,13 +1818,6 @@
           "level": 99.135,
           "firstPivotAt": 1793088000,
           "secondPivotAt": 1793232000,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
-        {
-          "kind": "equal_lows",
-          "level": 69.89,
-          "firstPivotAt": 1795694400,
-          "secondPivotAt": 1795780800,
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
