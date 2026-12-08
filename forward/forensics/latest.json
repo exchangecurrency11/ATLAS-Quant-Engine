@@ -1,8 +1,8 @@
 {
   "mode": "V7_RETROSPECTIVE_REJECTED_BOS_PAPER_STUDY_NO_ORDERS",
-  "asOfClosed1HUTC": "2026-12-07T10:00:00Z",
-  "forwardSnapshotsVerified": 743,
-  "historicalRawCandlesSourceSHA256": "c995b9dfa2606fc14fb1554f2c5b82861d7831ac0dcc0a9d59630a60641e71ba",
+  "asOfClosed1HUTC": "2026-12-08T12:00:00Z",
+  "forwardSnapshotsVerified": 768,
+  "historicalRawCandlesSourceSHA256": "7bd7f9acc0430eea930c9286406609ee83b10676111ddd2b1cc15109cd017e0f",
   "historicalRawSourceNote": "Current Coinalyze historical 1H feed, checked against original BOS OHLC values",
   "method": "Frozen forward-observed BOS and filters at original close; later fully closed 1H candles for 1..6h retest, next-open simulated entry, 24h maximum hold, stop-first collision, TP1/TP2/TP3 thirds, 6bps fees + 3bps slippage per side. Diagnostic independent counterfactuals (not mutually exclusive positions).",
   "limitations": [
@@ -28,11 +28,10 @@
     "potentiallyMissedPositivePaper": 3,
     "rejectedWithoutCompletedActionableCounterfactual": 38,
     "rejectedCounterfactualStatuses": {
-      "HISTORY_COVERAGE_MISSING_BOS": 23,
-      "INSUFFICIENT_ATR_LOOKBACK": 3,
+      "HISTORY_COVERAGE_MISSING_BOS": 26,
+      "INSUFFICIENT_ATR_LOOKBACK": 1,
       "CLOSED_COUNTERFACTUAL_PAPER": 7,
-      "EXPIRED_WITHOUT_V4_RETEST": 11,
-      "AWAITING_CLOSED_ENTRY_BAR": 1
+      "EXPIRED_WITHOUT_V4_RETEST": 11
     },
     "overlappingRejectionFactors": {
       "4H_DAILY_ALIGNMENT_VETO": 35,
@@ -66,7 +65,7 @@
         "notActionableOrUnresolved": 15
       }
     },
-    "sumNetROfRejectedIndependentSetupsNotPortfolio": 0.80037
+    "sumNetROfRejectedIndependentSetupsNotPortfolio": 0.928196
   },
   "candidates": [
     {
@@ -1244,7 +1243,7 @@
       },
       "sourceSnapshot": "2026-11-25T02-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -1289,7 +1288,7 @@
       },
       "sourceSnapshot": "2026-11-25T03-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -1325,7 +1324,7 @@
       },
       "sourceSnapshot": "2026-11-25T08-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "ACCEPTED_BY_V7_NOT_A_REJECTED_SIGNAL"
     },
@@ -1363,7 +1362,7 @@
       },
       "sourceSnapshot": "2026-11-25T14-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -1407,26 +1406,9 @@
       },
       "sourceSnapshot": "2026-11-26T02-00Z.json",
       "counterfactual": {
-        "status": "CLOSED_COUNTERFACTUAL_PAPER",
-        "retestClosedUTC": "2026-11-26T03:00:00Z",
-        "entryOpenUTC": "2026-11-26T03:00:00Z",
-        "entry": 71.13,
-        "stop": 70.55514286,
-        "targets": [
-          71.70485714,
-          72.27971429,
-          72.85457143
-        ],
-        "exitClosedUTC": "2026-11-26T07:00:00Z",
-        "exitReason": "STOP_FIRST_OR_AFTER_TP",
-        "targetCount": 0,
-        "grossR": -1.0,
-        "assumedNetR": -1.222723,
-        "perSideCostBps": 9,
-        "outcome": "PAPER_NEGATIVE_OR_FLAT",
-        "notExecuted": true
+        "status": "INSUFFICIENT_ATR_LOOKBACK"
       },
-      "classification": "AVOIDED_NEGATIVE_OR_FLAT_PAPER"
+      "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
     {
       "pair": "SOLUSDT_PERP.A",
@@ -2274,10 +2256,26 @@
       },
       "sourceSnapshot": "2026-12-07T09-00Z.json",
       "counterfactual": {
-        "status": "AWAITING_CLOSED_ENTRY_BAR",
-        "retestClosedUTC": "2026-12-07T10:00:00Z"
+        "status": "CLOSED_COUNTERFACTUAL_PAPER",
+        "retestClosedUTC": "2026-12-07T10:00:00Z",
+        "entryOpenUTC": "2026-12-07T10:00:00Z",
+        "entry": 62.76,
+        "stop": 61.56957143,
+        "targets": [
+          63.95042857,
+          65.14085714,
+          66.33128571
+        ],
+        "exitClosedUTC": "2026-12-07T13:00:00Z",
+        "exitReason": "STOP_FIRST_OR_AFTER_TP",
+        "targetCount": 0,
+        "grossR": -1.0,
+        "assumedNetR": -1.094897,
+        "perSideCostBps": 9,
+        "outcome": "PAPER_NEGATIVE_OR_FLAT",
+        "notExecuted": true
       },
-      "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
+      "classification": "AVOIDED_NEGATIVE_OR_FLAT_PAPER"
     }
   ]
 }
