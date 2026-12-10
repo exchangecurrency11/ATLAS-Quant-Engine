@@ -1,0 +1,30 @@
+name: Binance source connectivity probe (research only)
+on:
+  push:
+    branches: [research/binance-source-probe-20261210]
+    paths: [.github/workflows/binance-source-probe-20261210.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: DNS and official archive checksum availability
+        shell: bash
+        run: |
+          set -uo pipefail
+          getent ahosts data.binance.vision || true
+          failed=0
+          for symbol in ETHUSDT BTCUSDT SOLUSDT; do
+            for period in monthly daily; do
+              stamp=2026-11
+              if [ "$period" = daily ]; then stamp=2026-12-09; fi
+              base="https://data.binance.vision/data/futures/um/$period/klines/$symbol/1h/$symbol-1h-$stamp.zip"
+              echo "::group::$symbol $period $stamp"
+              curl --fail --show-error --silent --location --retry 2 --connect-timeout 15 --max-time 45 "$base.CHECKSUM" || failed=1
+              curl --fail --show-error --silent --location --head --retry 2 --connect-timeout 15 --max-time 45 "$base" || failed=1
+              echo "::endgroup::"
+            done
+          done
+          exit "$failed"
