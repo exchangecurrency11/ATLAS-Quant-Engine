@@ -11,31 +11,31 @@
   "risk10PctVeryAggressiveNotAdvisedLive": true,
   "firstEligibleBTCandSOLUTC": "2026-11-12T11:00:00Z",
   "firstEligibleETHUTC": "2026-11-12T12:00:00Z",
-  "sourceBTCandSOLVerifiedClosedHours": 591,
+  "sourceBTCandSOLVerifiedClosedHours": 592,
   "sourceETHVerifiedClosedHours": 598,
   "sourceCoverageAudit": {
     "BTC_SOL": {
       "firstExpectedHourUTC": "2026-11-12T11:00:00Z",
-      "expectedThroughUTC": "2026-12-10T03:00:00Z",
-      "expectedHours": 665,
-      "savedVerifiedHours": 591,
+      "expectedThroughUTC": "2026-12-10T04:00:00Z",
+      "expectedHours": 666,
+      "savedVerifiedHours": 592,
       "missingHourCount": 74,
-      "lastVerifiedHourUTC": "2026-12-10T03:00:00Z",
+      "lastVerifiedHourUTC": "2026-12-10T04:00:00Z",
       "lagHours": 0,
       "noBackfill": true
     },
     "ETH": {
       "firstExpectedHourUTC": "2026-11-12T12:00:00Z",
-      "expectedThroughUTC": "2026-12-10T03:00:00Z",
-      "expectedHours": 664,
+      "expectedThroughUTC": "2026-12-10T04:00:00Z",
+      "expectedHours": 665,
       "savedVerifiedHours": 598,
-      "missingHourCount": 66,
+      "missingHourCount": 67,
       "lastVerifiedHourUTC": "2026-12-10T03:00:00Z",
-      "lagHours": 0,
+      "lagHours": 1,
       "noBackfill": true
     }
   },
-  "lastCapturedBTCandSOLHourUTC": "2026-12-10T03:00:00Z",
+  "lastCapturedBTCandSOLHourUTC": "2026-12-10T04:00:00Z",
   "lastCapturedETHHourUTC": "2026-12-10T03:00:00Z",
   "sharedSingleVirtualPortfolioNotThreeTimes1000": true,
   "virtualPaperEquityUSDT": 1414.64477,
@@ -66,19 +66,33 @@
   "perAssetLatestState": {
     "BTCUSDT": {
       "state": "FLAT_NO_ENTRY",
-      "lastClosedUTC": "2026-12-10T03:00:00Z",
+      "lastClosedUTC": "2026-12-10T04:00:00Z",
       "newBOSWatches": 0,
       "retestPending": false,
       "openPaperPosition": false,
       "patternWarnings": {
         "1H": {
-          "lastClosedCandleUTC": "2026-12-10T03:00:00Z",
+          "lastClosedCandleUTC": "2026-12-10T04:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "4H": {
-          "lastClosedCandleUTC": "2026-12-10T00:00:00Z",
-          "observedReversalsAtLastCompletedCandle": [],
+          "lastClosedCandleUTC": "2026-12-10T04:00:00Z",
+          "observedReversalsAtLastCompletedCandle": [
+            {
+              "family": "ENGULFING",
+              "name": "BEARISH_ENGULFING",
+              "direction": "bearish",
+              "firstUTC": "2026-12-09T20:00:00Z",
+              "confirmedUTC": "2026-12-10T04:00:00Z",
+              "prior20LiquiditySweepAndReentry": false,
+              "internalHikkakeFalseBreakConfirmed": false,
+              "crypto24hNoGapRequirement": true,
+              "signalIsNotStandaloneTrade": true,
+              "onlyClosedCandlesUsed": true,
+              "tf": "4H"
+            }
+          ],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "1D": {
@@ -132,18 +146,18 @@
     },
     "SOLUSDT": {
       "state": "FLAT_NO_ENTRY",
-      "lastClosedUTC": "2026-12-10T03:00:00Z",
+      "lastClosedUTC": "2026-12-10T04:00:00Z",
       "newBOSWatches": 0,
       "retestPending": false,
       "openPaperPosition": false,
       "patternWarnings": {
         "1H": {
-          "lastClosedCandleUTC": "2026-12-10T03:00:00Z",
+          "lastClosedCandleUTC": "2026-12-10T04:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "4H": {
-          "lastClosedCandleUTC": "2026-12-10T00:00:00Z",
+          "lastClosedCandleUTC": "2026-12-10T04:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
