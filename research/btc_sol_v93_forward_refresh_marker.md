@@ -22,3 +22,5 @@ reference.
   V7/V9.2/ETH daily security writes. Nothing promotes automatically.
 
 **Initial setup:** 2026-11-14 UTC; October preflight only, zero future trades.
+
+**Last verified monthly refresh:** 2026-12-10 UTC; November 2026 official archives verified by research run 48567098914.
