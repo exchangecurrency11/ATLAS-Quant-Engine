@@ -1,15 +1,15 @@
 # V9 SAATLİK BTC → ETH → SOL (paper gözlem)
 
-**Doğrulanmış 1H kapanışı:** 2026-12-10 02:00 TSİ. Her satır gerçek tamamlanmış mumdur. **Resmî V9 4H tahmini yalnız mum açılmadan kaydedilmişse geçerlidir.**
+**Doğrulanmış 1H kapanışı:** 2026-12-10 03:00 TSİ. Her satır gerçek tamamlanmış mumdur. **Resmî V9 4H tahmini yalnız mum açılmadan kaydedilmişse geçerlidir.**
 
 | Varlık | 1H kapanış | 1H rengi | 1H RSI | 4H yön bağlamı | Daily yön bağlamı |
 |---|---:|---|---:|---|---|
-| BTCUSDT | 50,340.0000 | GREEN | 64.86 | MIXED | BEARISH |
-| ETHUSDT | 1,509.0000 | GREEN | 63.50 | MIXED | BEARISH |
-| SOLUSDT | 62.1800 | GREEN | 59.81 | MIXED | BEARISH |
+| BTCUSDT | 50,403.8000 | GREEN | 65.40 | MIXED | BEARISH |
+| ETHUSDT | 1,509.2900 | GREEN | 63.58 | MIXED | BEARISH |
+| SOLUSDT | 62.3300 | GREEN | 60.93 | MIXED | BEARISH |
 
 ## Önceden kaydedilmiş 4H yön tahmini
-- **Aktif 4H** (2026-12-09T20:00:00Z): **ÖNCEDEN KAYIT YOK — sinyal yok.**
-- **Sonraki 4H** (2026-12-10T00:00:00Z): **ÖNCEDEN KAYIT YOK — sinyal yok.**
+- **Aktif 4H** (2026-12-10T00:00:00Z): **ÖNCEDEN KAYIT YOK — sinyal yok.**
+- **Sonraki 4H** (2026-12-10T04:00:00Z): **ÖNCEDEN KAYIT YOK — sinyal yok.**
 
 **Uyarı:** Saatlik EMA/RSI/MACD, CVD vekili ve Daily/4H trend bağlamı bir sonraki 4H rengini kanıtlamaz. Yeşil/kırmızı doğruluk yalnız ayrı önceden kilitlenmiş 4H tahmin dosyaları için sayılır. İşlem yok.
