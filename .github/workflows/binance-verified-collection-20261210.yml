@@ -1,0 +1,56 @@
+name: Binance verified archive collection (research only)
+on:
+  push:
+    branches: [research/binance-source-probe-20261210]
+    paths: [.github/workflows/binance-verified-collection-20261210.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download and verify official archives
+        run: |
+          python3 - <<'PY'
+          import urllib.request, hashlib, zipfile, io, csv, datetime, time, json
+          from pathlib import Path
+          out=Path("verified"); out.mkdir()
+          def fetch(url):
+              for i in range(3):
+                  try:
+                      with urllib.request.urlopen(url,timeout=45) as r: return r.read()
+                  except Exception:
+                      if i==2: raise
+                      time.sleep(3*(i+1))
+          records=[]; errors=[]
+          for symbol in ("ETHUSDT","BTCUSDT","SOLUSDT"):
+              for period,stamp in [("monthly","2026-11")]+[("daily",f"2026-12-{d:02}") for d in range(1,10)]:
+                  name=f"{symbol}-1h-{stamp}.zip"
+                  url=f"https://data.binance.vision/data/futures/um/{period}/klines/{symbol}/1h/{name}"
+                  try:
+                      checksum=fetch(url+".CHECKSUM").decode().split()[0].lower()
+                      raw=fetch(url); digest=hashlib.sha256(raw).hexdigest()
+                      if digest!=checksum: raise ValueError("SHA256 mismatch")
+                      with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                          rows=list(csv.reader(io.StringIO(z.read(z.namelist()[0]).decode())))
+                      if rows and not rows[0][0].isdigit(): rows=rows[1:]
+                      start=int(datetime.datetime.fromisoformat(stamp+("-01" if period=="monthly" else "")).replace(tzinfo=datetime.timezone.utc).timestamp()*1000)
+                      count=720 if period=="monthly" else 24
+                      if [int(r[0]) for r in rows]!=[start+i*3600000 for i in range(count)]: raise ValueError("UTC continuity mismatch")
+                      (out/name).write_bytes(raw)
+                      (out/(name+".CHECKSUM")).write_text(checksum+"  "+name+"\n")
+                      records.append(dict(symbol=symbol,period=period,stamp=stamp,sha256=digest,candles=count))
+                      print("VERIFIED",name,digest,count,flush=True)
+                  except Exception as e:
+                      errors.append(dict(symbol=symbol,stamp=stamp,error=str(e))); print("FAILED",name,str(e),flush=True)
+          (out/"manifest.json").write_text(json.dumps(dict(records=records,errors=errors),indent=2))
+          if errors: raise SystemExit(1)
+          PY
+      - name: Preserve verified research archives
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: binance-verified-20261210
+          path: verified/
+          retention-days: 90
