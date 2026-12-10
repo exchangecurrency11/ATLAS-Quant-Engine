@@ -19,3 +19,5 @@ workflow on `research/eth-v93-prospective-paired-20261113`.
   schedules remain untouched. Never merge research output without separate approval.
 
 Initial setup: 2026-11-13T22:32:56Z. No eligible post-freeze closed trades.
+
+**Last verified monthly refresh:** 2026-12-10 UTC; November 2026 official archives verified by research run 48567098914.
