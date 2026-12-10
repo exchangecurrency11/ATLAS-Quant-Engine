@@ -1,31 +1,31 @@
 {
-  "asOfExclusiveUTC": "2026-11-01T00:00:00Z",
+  "asOfExclusiveUTC": "2026-12-01T00:00:00Z",
   "comparison": {
     "candidate": {
       "label": "ETH_BOS_EMA_RELAX",
       "metrics25Bps": {
         "maxDrawdownR": 0.0,
-        "netR": 0,
+        "netR": 1.485685,
         "profitFactor": null,
-        "trades": 0,
-        "winPct": null,
-        "wins": 0
+        "trades": 1,
+        "winPct": 100.0,
+        "wins": 1
       },
       "metrics9Bps": {
         "maxDrawdownR": 0.0,
-        "netR": 0,
+        "netR": 1.814847,
         "profitFactor": null,
-        "trades": 0,
-        "winPct": null,
-        "wins": 0
+        "trades": 1,
+        "winPct": 100.0,
+        "wins": 1
       },
       "unresolved": {
         "pending": false,
         "position": false
       }
     },
-    "deltaR25Bps": null,
-    "deltaR9Bps": null,
+    "deltaR25Bps": 0.0,
+    "deltaR9Bps": 0.0,
     "paired": {
       "baselineOnly": 0,
       "baselineOnlyEntriesUTC": [],
@@ -35,7 +35,7 @@
       "candidateOnlyEntriesUTC": [],
       "candidateOnlyNetR25": 0,
       "candidateOnlyWins25": 0,
-      "common": 0,
+      "common": 1,
       "deltaFromIncrementalEntriesR25": 0,
       "sharedIdenticalRAndExitVerified": true
     },
@@ -43,19 +43,19 @@
       "label": "ETH_V92_REFERENCE",
       "metrics25Bps": {
         "maxDrawdownR": 0.0,
-        "netR": 0,
+        "netR": 1.485685,
         "profitFactor": null,
-        "trades": 0,
-        "winPct": null,
-        "wins": 0
+        "trades": 1,
+        "winPct": 100.0,
+        "wins": 1
       },
       "metrics9Bps": {
         "maxDrawdownR": 0.0,
-        "netR": 0,
+        "netR": 1.814847,
         "profitFactor": null,
-        "trades": 0,
-        "winPct": null,
-        "wins": 0
+        "trades": 1,
+        "winPct": 100.0,
+        "wins": 1
       },
       "unresolved": {
         "pending": false,
@@ -70,21 +70,21 @@
   "noRealtimeTradingSignal": true,
   "notifications": false,
   "originalV7V92AccountsTouched": false,
-  "provenance": "PREFREEZE_NO_ELIGIBLE_TRADES",
+  "provenance": "COMPLETED_MONTHLY_PROSPECTIVE",
   "realOrders": false,
   "researchOnly": true,
   "review": {
-    "calendarDaysObserved": -13.0,
+    "calendarDaysObserved": 17.0,
     "candidateApprovedForPromotion": false,
     "decision": "INSUFFICIENT_NEW_INDEPENDENT_EVIDENCE_NO_PRODUCTION_PROMOTION",
     "directionCounts": {
       "ETH_BOS_EMA_RELAX": {
         "long": 0,
-        "short": 0
+        "short": 1
       },
       "ETH_V92_REFERENCE": {
         "long": 0,
-        "short": 0
+        "short": 1
       }
     },
     "preliminaryCoverageGates": {
@@ -95,12 +95,12 @@
       "differentRegimesVerified": false,
       "eachStreamAtLeast20ClosedTrades": false,
       "independentFundingSlippageFillProof": false,
-      "positiveCandidateNetR25": false,
+      "positiveCandidateNetR25": true,
       "positiveMatchedR25Gain": false
     }
   },
-  "sourceMonth": null,
-  "sourcePacketSHA256": "7b2ef68c1c45186e5d2be8137f52eac12e6246749504f3e4964e3ee21e59799c",
-  "status": "ETH_NO_NEW_DATA_BEFORE_FROZEN_START",
-  "verifiedOfficialMonthlyArchives": 21
+  "sourceMonth": "2026-11",
+  "sourcePacketSHA256": "ed1ecf7d24d0e764bf4e23aef8e57f19ea48d1fa1da6a03460b28c4b9f09c62a",
+  "status": "ETH_BOS_EMA_PAIRED_PROSPECTIVE_OBSERVATION",
+  "verifiedOfficialMonthlyArchives": 24
 }
