@@ -1,22 +1,22 @@
 # V7 — Engellenen BOS sinyalleri karşıolgusal inceleme
 
-**Analiz kapanış sınırı:** 2026-12-10T15:00:00Z (UTC)
+**Analiz kapanış sınırı:** 2026-12-11T17:00:00Z (UTC)
 **Sistem:** PAPER ONLY; canlı emir ve gerçek getiri yok
-**Orijinal doğrulanmış V7 gözlemi:** 818
+**Orijinal doğrulanmış V7 gözlemi:** 842
 
 | Ölçüm | Sonuç |
 |---|---:|
-| Gerçek zamanında kaydedilmiş BOS | 53 |
-| Eski V4 tarafından kabul edilen BOS | 13 |
-| V7 tarafından kabul edilen BOS | 6 |
-| V7 tarafından engellenen BOS | 47 |
-| **Yalnız yeni V7 filtrelerinin ek reddi** | **8** |
-| Yalnız yeni V7 filtreleri sayesinde kaçınılan zarar | 0 |
+| Gerçek zamanında kaydedilmiş BOS | 60 |
+| Eski V4 tarafından kabul edilen BOS | 17 |
+| V7 tarafından kabul edilen BOS | 8 |
+| V7 tarafından engellenen BOS | 52 |
+| **Yalnız yeni V7 filtrelerinin ek reddi** | **10** |
+| Yalnız yeni V7 filtreleri sayesinde kaçınılan zarar | 1 |
 | Yalnız yeni V7 filtreleri nedeniyle kaçırılan kârlı paper | 0 |
-| Engellenip karşıolgusal işlem kapanan | 6 |
-| Bunlardan maliyet sonrası zarar/sıfır | 3 |
-| Bunlardan maliyet sonrası kâr | 3 |
-| Henüz kesin karşıolgusal işlem sonucu yok | 41 |
+| Engellenip karşıolgusal işlem kapanan | 8 |
+| Bunlardan maliyet sonrası zarar/sıfır | 4 |
+| Bunlardan maliyet sonrası kâr | 4 |
+| Henüz kesin karşıolgusal işlem sonucu yok | 44 |
 
 **Atıf uyarısı:** Engellenen BOS'lardan kaçınılan zarar, otomatik olarak yeni V7 filtrelerine atfedilemez. V4 de reddediyorsa bu eski filtrelerin etkisidir.
 
@@ -24,16 +24,16 @@
 
 | Parite | BOS | V7 kabul | V7 red | Red → kapanmış işlem | Zarar/0 kaçınıldı | Olası kârlı fırsat kaçtı |
 |---|---:|---:|---:|---:|---:|---:|
-| BTCUSDT_PERP.A | 28 | 2 | 26 | 2 | 1 | 1 |
-| SOLUSDT_PERP.A | 25 | 4 | 21 | 4 | 2 | 2 |
+| BTCUSDT_PERP.A | 33 | 3 | 30 | 3 | 2 | 1 |
+| SOLUSDT_PERP.A | 27 | 5 | 22 | 5 | 2 | 3 |
 
 ## Filtre gerekçeleri (bir BOS için birden fazla gerekçe olabilir)
 
-- 4H_DAILY_ALIGNMENT_VETO: 37
-- V7_QUALITY_LOW_RELATIVE_VOLUME: 16
-- V7_QUALITY_WEAK_BREAK_ATR: 15
+- 4H_DAILY_ALIGNMENT_VETO: 39
+- V7_QUALITY_LOW_RELATIVE_VOLUME: 20
+- V7_QUALITY_WEAK_BREAK_ATR: 17
 - V7_QUALITY_EMA20_OVEREXTENDED: 12
-- PREVIOUS_HOUR_VOLUME_VETO: 8
+- PREVIOUS_HOUR_VOLUME_VETO: 10
 - 1H_RSI_MACD_MOMENTUM_VETO: 6
 - SCANNER_OCCUPANCY_OR_OTHER_VETO: 1
 
@@ -75,8 +75,8 @@
 - **2026-11-26T22:00:00Z SOLUSDT_PERP.A bullish**, seviye 71.54; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, 1H_RSI_MACD_MOMENTUM_VETO, V7_QUALITY_WEAK_BREAK_ATR, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: HISTORY_COVERAGE_MISSING_BOS; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-11-27T03:00:00Z BTCUSDT_PERP.A bullish**, seviye 60979.0; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: HISTORY_COVERAGE_MISSING_BOS; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-11-27T03:00:00Z SOLUSDT_PERP.A bullish**, seviye 71.8; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: HISTORY_COVERAGE_MISSING_BOS; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
-- **2026-11-28T09:00:00Z BTCUSDT_PERP.A bearish**, seviye 59553.3; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, PREVIOUS_HOUR_VOLUME_VETO, V7_QUALITY_WEAK_BREAK_ATR, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: INSUFFICIENT_ATR_LOOKBACK; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
-- **2026-11-29T19:00:00Z SOLUSDT_PERP.A bullish**, seviye 72.29; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-11-28T09:00:00Z BTCUSDT_PERP.A bearish**, seviye 59553.3; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, PREVIOUS_HOUR_VOLUME_VETO, V7_QUALITY_WEAK_BREAK_ATR, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: HISTORY_COVERAGE_MISSING_BOS; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-11-29T19:00:00Z SOLUSDT_PERP.A bullish**, seviye 72.29; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: INSUFFICIENT_ATR_LOOKBACK; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-11-30T23:00:00Z SOLUSDT_PERP.A bullish**, seviye 71.53; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-12-02T22:00:00Z BTCUSDT_PERP.A bearish**, seviye 59168.4; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, V7_QUALITY_WEAK_BREAK_ATR; sonuç: CLOSED_COUNTERFACTUAL_PAPER, net 1.864705R; sınıf: POTENTIALLY_MISSED_POSITIVE_PAPER
 - **2026-12-02T22:00:00Z SOLUSDT_PERP.A bearish**, seviye 71.64; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, V7_QUALITY_WEAK_BREAK_ATR; sonuç: CLOSED_COUNTERFACTUAL_PAPER, net 1.898434R; sınıf: POTENTIALLY_MISSED_POSITIVE_PAPER
@@ -91,7 +91,14 @@
 - **2026-12-07T03:00:00Z BTCUSDT_PERP.A bullish**, seviye 46966.0; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-12-07T09:00:00Z SOLUSDT_PERP.A bullish**, seviye 62.49; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, 1H_RSI_MACD_MOMENTUM_VETO, V7_QUALITY_WEAK_BREAK_ATR; sonuç: CLOSED_COUNTERFACTUAL_PAPER, net -1.094897R; sınıf: AVOIDED_NEGATIVE_OR_FLAT_PAPER
 - **2026-12-09T08:00:00Z SOLUSDT_PERP.A bullish**, seviye 60.18; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, V7_QUALITY_WEAK_BREAK_ATR; sonuç: CLOSED_COUNTERFACTUAL_PAPER, net 0.635352R; sınıf: POTENTIALLY_MISSED_POSITIVE_PAPER
-- **2026-12-10T09:00:00Z SOLUSDT_PERP.A bearish**, seviye 60.21; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: AWAITING_CLOSED_ENTRY_BAR; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-12-10T09:00:00Z SOLUSDT_PERP.A bearish**, seviye 60.21; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: CLOSED_COUNTERFACTUAL_PAPER, net 1.906498R; sınıf: POTENTIALLY_MISSED_POSITIVE_PAPER
+- **2026-12-10T16:00:00Z BTCUSDT_PERP.A bearish**, seviye 47481.2; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: OPEN_COUNTERFACTUAL_NO_CLOSED_EXIT; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-12-10T23:00:00Z BTCUSDT_PERP.A bearish**, seviye 47163.0; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO, PREVIOUS_HOUR_VOLUME_VETO, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: OPEN_COUNTERFACTUAL_NO_CLOSED_EXIT; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-12-11T04:00:00Z BTCUSDT_PERP.A bearish**, seviye 46666.6; V7 RED; neden: V7_QUALITY_WEAK_BREAK_ATR, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: CLOSED_COUNTERFACTUAL_PAPER, net -1.286437R; sınıf: AVOIDED_NEGATIVE_OR_FLAT_PAPER
+- **2026-12-11T06:00:00Z SOLUSDT_PERP.A bearish**, seviye 57.62; V7 RED; neden: PREVIOUS_HOUR_VOLUME_VETO, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: OPEN_COUNTERFACTUAL_NO_CLOSED_EXIT; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-12-11T08:00:00Z BTCUSDT_PERP.A bearish**, seviye 46361.1; V7 RED; neden: V7_QUALITY_WEAK_BREAK_ATR, V7_QUALITY_LOW_RELATIVE_VOLUME; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-12-11T15:00:00Z BTCUSDT_PERP.A bearish**, seviye 46176.8; V7 KABUL; neden: kabul; sonuç: PENDING_RETEST_UNCLOSED; sınıf: ACCEPTED_BY_V7_NOT_A_REJECTED_SIGNAL
+- **2026-12-11T15:00:00Z SOLUSDT_PERP.A bearish**, seviye 56.55; V7 KABUL; neden: kabul; sonuç: PENDING_RETEST_UNCLOSED; sınıf: ACCEPTED_BY_V7_NOT_A_REJECTED_SIGNAL
 
 ## Yorum ve sınırlamalar
 
