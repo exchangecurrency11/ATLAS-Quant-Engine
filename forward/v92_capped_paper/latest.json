@@ -9,8 +9,8 @@
   "firstEligibleHourUTC": "2026-11-13T03:00:00Z",
   "noBrokerOrders": true,
   "mode": "V92_INDEPENDENT_CAPPED_10_20_SHADOW_PAPER_FORWARD_ONLY",
-  "lastClosed1HUTC": "2026-12-12T08:00:00Z",
-  "capturedAtUTC": "2026-12-12T08:27:27Z",
+  "lastClosed1HUTC": "2026-12-12T10:00:00Z",
+  "capturedAtUTC": "2026-12-12T10:42:05Z",
   "noUserNotifications": true,
   "noLegacyV7V91OrV92Modification": true,
   "noHistoricalBackfill": true,
@@ -32,12 +32,19 @@
   "paperRealizedEquityStress25BpsUSDT": 1000.0,
   "closedPaperTrades": 0,
   "paperEntriesEverRecorded": 0,
-  "entryEligibilityForThisHour": true,
-  "observedEvents": [],
+  "entryEligibilityForThisHour": false,
+  "observedEvents": [
+    {
+      "type": "SOURCE_HOUR_GAP",
+      "prevUTC": "2026-12-12T08:00:00Z",
+      "nowUTC": "2026-12-12T10:00:00Z",
+      "historicalHoursBackfilled": false
+    }
+  ],
   "sourceHashes": {
-    "coreV92Sha256": "496f503f8f95b6fc814691d6698ea4ecef258f72c8ecaf4f902c5b634fe3266b",
-    "ethV92Sha256": "821b4674829ae4376464ded3df0f4a7bcfa3f6e138375541a993071303bf6b3a",
-    "verifiedV7ClosedCandlesSha256": "5479ad753f0b8b138642a96c90b365a0f8a77d822502cecd8f687533df0581e6"
+    "coreV92Sha256": "1271c91567fc67613eeb4cfbc3d320817375e41eb3ef02b5257c20e8ac6a2a23",
+    "ethV92Sha256": "f8bdcbe81a84dee8590e040d91ee4d826fdce96978fd5157f4360b5fd4704d64",
+    "verifiedV7ClosedCandlesSha256": "63c998ddb244948ab14fc97fac9666b85563066bc3825c5ef7d353bb3a3456be"
   },
-  "previousImmutableSnapshotSha256": "27146e0bc7cf148e67dc47ebe577756338f41cb3953bc5d31714b192dc5f9d0c"
+  "previousImmutableSnapshotSha256": "b86c042d4b0d1037015974077ef32b9f033b65fa49364918a4b4ea490afb89e2"
 }
