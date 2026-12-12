@@ -14,12 +14,12 @@
 
 ## Gerçek zamanda kaydedilmiş sessiz paper
 
-Gerçekten saklanmış karşılaştırılabilir saat: **662**
+Gerçekten saklanmış karşılaştırılabilir saat: **668**
 
 | Coin | V7 kapanmış paper | V9.1 kapanmış paper |
 |---|---:|---:|
 | BTCUSDT | 1 | 1 |
-| SOLUSDT | 1 | 1 |
+| SOLUSDT | 2 | 1 |
 
 Gerçek icra fiyatı doğrulanmış işlem: **0**.
 Retest kapanışı anındaki geçmiş mum açılışı, GitHub'a sinyal yazıldığında çoğu zaman geçmiştedir.
