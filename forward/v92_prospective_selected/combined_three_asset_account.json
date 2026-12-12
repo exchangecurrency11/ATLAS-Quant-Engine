@@ -11,17 +11,17 @@
   "risk10PctVeryAggressiveNotAdvisedLive": true,
   "firstEligibleBTCandSOLUTC": "2026-11-12T11:00:00Z",
   "firstEligibleETHUTC": "2026-11-12T12:00:00Z",
-  "sourceBTCandSOLVerifiedClosedHours": 636,
+  "sourceBTCandSOLVerifiedClosedHours": 637,
   "sourceETHVerifiedClosedHours": 644,
   "sourceCoverageAudit": {
     "BTC_SOL": {
       "firstExpectedHourUTC": "2026-11-12T11:00:00Z",
       "expectedThroughUTC": "2026-12-12T02:00:00Z",
       "expectedHours": 712,
-      "savedVerifiedHours": 636,
-      "missingHourCount": 76,
-      "lastVerifiedHourUTC": "2026-12-12T01:00:00Z",
-      "lagHours": 1,
+      "savedVerifiedHours": 637,
+      "missingHourCount": 75,
+      "lastVerifiedHourUTC": "2026-12-12T02:00:00Z",
+      "lagHours": 0,
       "noBackfill": true
     },
     "ETH": {
@@ -35,7 +35,7 @@
       "noBackfill": true
     }
   },
-  "lastCapturedBTCandSOLHourUTC": "2026-12-12T01:00:00Z",
+  "lastCapturedBTCandSOLHourUTC": "2026-12-12T02:00:00Z",
   "lastCapturedETHHourUTC": "2026-12-12T02:00:00Z",
   "sharedSingleVirtualPortfolioNotThreeTimes1000": true,
   "virtualPaperEquityUSDT": 1414.64477,
@@ -66,14 +66,26 @@
   "perAssetLatestState": {
     "BTCUSDT": {
       "state": "FLAT_NO_ENTRY",
-      "lastClosedUTC": "2026-12-12T01:00:00Z",
+      "lastClosedUTC": "2026-12-12T02:00:00Z",
       "newBOSWatches": 0,
       "retestPending": false,
       "openPaperPosition": false,
       "patternWarnings": {
         "1H": {
-          "lastClosedCandleUTC": "2026-12-12T01:00:00Z",
-          "observedReversalsAtLastCompletedCandle": [],
+          "lastClosedCandleUTC": "2026-12-12T02:00:00Z",
+          "observedReversalsAtLastCompletedCandle": [
+            {
+              "name": "THREE_WHITE_SOLDIERS",
+              "direction": "bullish",
+              "confirmedUTC": "2026-12-12T02:00:00Z",
+              "prior20LiquiditySweepAndReentry": false,
+              "researchWatchOnly": true,
+              "noAutoVeto": true,
+              "noStandaloneTrade": true,
+              "fromFullyClosedCandles": true,
+              "tf": "1H"
+            }
+          ],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "4H": {
@@ -132,13 +144,13 @@
     },
     "SOLUSDT": {
       "state": "FLAT_NO_ENTRY",
-      "lastClosedUTC": "2026-12-12T01:00:00Z",
+      "lastClosedUTC": "2026-12-12T02:00:00Z",
       "newBOSWatches": 0,
       "retestPending": false,
       "openPaperPosition": false,
       "patternWarnings": {
         "1H": {
-          "lastClosedCandleUTC": "2026-12-12T01:00:00Z",
+          "lastClosedCandleUTC": "2026-12-12T02:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
