@@ -6,22 +6,22 @@ Başlangıç UTC: 2026-11-12T08:44:55Z
 
 | Hesap | Kapanan paper işlem | Kazanma % | Net R | Sanal PnL USDT | Sanal bakiye USDT |
 |---|---:|---:|---:|---:|---:|
-| V7_ORIGINAL | 3 | 100.0 | 4.146448 | 414.64477 | 1414.64477 |
+| V7_ORIGINAL | 4 | 75.0 | 3.059586 | 305.958582 | 1305.958582 |
 | V91_RETEST_MAX4H | 3 | 100.0 | 4.146448 | 414.64477 | 1414.64477 |
 
 **Son giriş/sinyal durumları (BOS izleme, retest ve açık varsayımsal pozisyon eşiklerine göre):**
 
-- V7_ORIGINAL BTCUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-11T22:00:00Z.
-- V7_ORIGINAL SOLUSDT: OPEN_PAPER_POSITION_NOT_PROVEN_EXECUTABLE — en son doğrulanmış 1H 2026-12-11T22:00:00Z.
-- V7_ORIGINAL ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-11T22:00:00Z.
-- V91_RETEST_MAX4H BTCUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-11T22:00:00Z.
-- V91_RETEST_MAX4H SOLUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-11T22:00:00Z.
-- V91_RETEST_MAX4H ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-11T22:00:00Z.
+- V7_ORIGINAL BTCUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-12T01:00:00Z.
+- V7_ORIGINAL SOLUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-12T01:00:00Z.
+- V7_ORIGINAL ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-12T01:00:00Z.
+- V91_RETEST_MAX4H BTCUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-12T01:00:00Z.
+- V91_RETEST_MAX4H SOLUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-12T01:00:00Z.
+- V91_RETEST_MAX4H ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-12T01:00:00Z.
 
 **Kaynak saat kapsama denetimi (eksikler doldurulmaz):**
 
-- BTC_SOL: 646/710 saat; eksik 64; son kayıt 2026-12-11T22:00:00Z; gecikme 0 saat.
-- ETH: 646/710 saat; eksik 64; son kayıt 2026-12-11T22:00:00Z; gecikme 0 saat.
+- BTC_SOL: 649/713 saat; eksik 64; son kayıt 2026-12-12T01:00:00Z; gecikme 0 saat.
+- ETH: 649/713 saat; eksik 64; son kayıt 2026-12-12T01:00:00Z; gecikme 0 saat.
 
 V9 önceden dondurulan 4H renk tahminleri ayrıca değerlendirilir, V9.1 işleme giriş sinyali sayılmaz.
 Önceki geceye sonradan emir yazılmaz; 1H eksikleri kapatılmaz.
