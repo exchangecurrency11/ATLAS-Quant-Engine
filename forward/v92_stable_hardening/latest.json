@@ -1,5 +1,5 @@
 {
-  "status": "V92_STABLE_SHADOW_AUDIT_FAIL_CLOSED",
+  "status": "V92_STABLE_SHADOW_AUDIT_READY_FOR_NEW_ADMISSION_REVIEW",
   "mode": "V92_STABLE_SHADOW_HARDENING_ONLY",
   "sharedVirtualInitialUSDT": 1000,
   "policy": {
@@ -19,8 +19,8 @@
   "noRetroactiveTradesOrRewrittenCandles": true,
   "coverage": {
     "BTC_SOL": {
-      "expected": 744,
-      "saved": 669,
+      "expected": 747,
+      "saved": 672,
       "missingHoursUTC": [
         "2026-11-12T14:00:00Z",
         "2026-11-13T02:00:00Z",
@@ -98,12 +98,12 @@
         "2026-12-08T22:00:00Z",
         "2026-12-10T17:00:00Z"
       ],
-      "latestUTC": "2026-12-13T10:00:00Z",
-      "consecutiveRecentHours": 65
+      "latestUTC": "2026-12-13T13:00:00Z",
+      "consecutiveRecentHours": 68
     },
     "ETH": {
-      "expected": 743,
-      "saved": 675,
+      "expected": 746,
+      "saved": 679,
       "missingHoursUTC": [
         "2026-11-12T13:00:00Z",
         "2026-11-12T14:00:00Z",
@@ -171,16 +171,15 @@
         "2026-12-02T17:00:00Z",
         "2026-12-07T19:00:00Z",
         "2026-12-08T02:00:00Z",
-        "2026-12-10T17:00:00Z",
-        "2026-12-13T10:00:00Z"
+        "2026-12-10T17:00:00Z"
       ],
-      "latestUTC": "2026-12-13T09:00:00Z",
-      "consecutiveRecentHours": 0
+      "latestUTC": "2026-12-13T13:00:00Z",
+      "consecutiveRecentHours": 68
     }
   },
-  "latestCommonHourUTC": null,
-  "matchedVerifiedHours": 658,
-  "matchedAssetChecks": 1974,
+  "latestCommonHourUTC": "2026-12-13T13:00:00Z",
+  "matchedVerifiedHours": 662,
+  "matchedAssetChecks": 1986,
   "actualObservedOpenPositionSnapshots": 14,
   "actualObservedRetestPendingSnapshots": 3,
   "actualObservedExitEvents": 3,
@@ -194,8 +193,27 @@
   "crossAssetLastClosed1H4HDailyAlignmentChecked": true,
   "missingHourNotBackfilled": true,
   "parityErrors": [],
-  "newEntryAdmissionReadiness": false,
-  "latestShadowEntryDecisions": [],
+  "newEntryAdmissionReadiness": true,
+  "latestShadowEntryDecisions": [
+    {
+      "symbol": "BTCUSDT",
+      "status": "NO_NEW_ENTRY_CANDIDATE",
+      "allowed": false,
+      "legacyUnchanged": true
+    },
+    {
+      "symbol": "ETHUSDT",
+      "status": "NO_NEW_ENTRY_CANDIDATE",
+      "allowed": false,
+      "legacyUnchanged": true
+    },
+    {
+      "symbol": "SOLUSDT",
+      "status": "NO_NEW_ENTRY_CANDIDATE",
+      "allowed": false,
+      "legacyUnchanged": true
+    }
+  ],
   "limitsCannotGuaranteeExecutionOrStopFill": true,
   "fundingVariableSlippageAndLiquidationNotFullyModeled": true
 }
