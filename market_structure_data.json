@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-13T04:00:00Z",
+      "lastCloseTimeUTC": "2026-12-13T05:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -490,16 +490,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-13T04:00:00Z",
+      "lastCloseTimeUTC": "2026-12-13T05:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bearish",
-          "at": 1796659200,
-          "brokenSwingAt": 1796605200,
-          "brokenLevel": 60.27
-        },
         {
           "event": "CHoCH",
           "direction": "bullish",
@@ -576,6 +569,13 @@
           "at": 1797116400,
           "brokenSwingAt": 1797098400,
           "brokenLevel": 57.22
+        },
+        {
+          "event": "CHoCH",
+          "direction": "bullish",
+          "at": 1797134400,
+          "brokenSwingAt": 1797109200,
+          "brokenLevel": 57.81
         }
       ],
       "candidateOrderBlocks": [
@@ -729,56 +729,34 @@
           "volumeRatio": 2.283,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "fresh",
-          "retests": 0,
+          "state": "retested",
+          "retests": 1,
           "invalidatedAt": null
         },
         {
-          "side": "bearish",
-          "event": "BOS",
-          "originAt": 1797112800,
-          "confirmedAt": 1797120000,
-          "breakAt": 1797116400,
-          "brokenLevel": 57.22,
+          "side": "bullish",
+          "event": "CHoCH",
+          "originAt": 1797130800,
+          "confirmedAt": 1797138000,
+          "breakAt": 1797134400,
+          "brokenLevel": 57.81,
           "body": {
-            "low": 57.52,
-            "high": 57.61
+            "low": 57.53,
+            "high": 57.6
           },
           "wick": {
-            "low": 57.49,
-            "high": 57.68
+            "low": 57.48,
+            "high": 57.84
           },
-          "volumeRatio": 1.937,
+          "volumeRatio": 0.516,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "retested",
-          "retests": 1,
+          "state": "fresh",
+          "retests": 0,
           "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
-        {
-          "side": "bullish",
-          "event": "CHoCH",
-          "originAt": 1796742000,
-          "confirmedAt": 1796756400,
-          "breakAt": 1796752800,
-          "brokenLevel": 60.64,
-          "body": {
-            "low": 58.74,
-            "high": 58.89
-          },
-          "wick": {
-            "low": 58.54,
-            "high": 59.21
-          },
-          "volumeRatio": 1.892,
-          "fvgConfluence": true,
-          "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "invalidated",
-          "retests": 2,
-          "invalidatedAt": 1796940000
-        },
         {
           "side": "bullish",
           "event": "BOS",
@@ -822,6 +800,28 @@
           "state": "invalidated",
           "retests": 2,
           "invalidatedAt": 1797037200
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1797112800,
+          "confirmedAt": 1797120000,
+          "breakAt": 1797116400,
+          "brokenLevel": 57.22,
+          "body": {
+            "low": 57.52,
+            "high": 57.61
+          },
+          "wick": {
+            "low": 57.49,
+            "high": 57.68
+          },
+          "volumeRatio": 1.937,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "invalidated",
+          "retests": 1,
+          "invalidatedAt": 1797134400
         }
       ],
       "openFVG": [
