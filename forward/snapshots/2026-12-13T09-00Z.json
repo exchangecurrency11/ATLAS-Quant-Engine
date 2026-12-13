@@ -1,0 +1,272 @@
+{
+  "mode": "PAPER_FORWARD_OBSERVATION_NO_ORDERS",
+  "observedAtUTC": "2026-12-13T09:15:10Z",
+  "targetClosed1HUTC": "2026-12-13T09:00:00Z",
+  "status": "VERIFIED_PAPER_OBSERVATION",
+  "productionSystemModified": false,
+  "brokerOrders": false,
+  "caution": "Retest is observed at close. Hypothetical next-open fills and subsequent outcomes are reconstructed from later CLOSED candles; not actual orders, funding or orderbook fills. No missed-hour backfill.",
+  "inputSHA256": {
+    "main": "57b5a35d68a9d3ca20491b61f9a2bedfbb0392d2e469161604154d2163646fe4",
+    "1hour": "8f3aeafb9753eedb2419d507ad658074f406227eacc796e6bab0076062b15ca4",
+    "4hour": "75c225b86447ccdb98c8b25869e4d373da30a7e079cc0630bcbd1423542925d9",
+    "daily": "d2c10daaf0b3b0e874064544d455a2179d5a634153b749ab0423c94581d90a83"
+  },
+  "marketDataCheckedAtUTC": "2026-12-13T09:04:23.281Z",
+  "results": {
+    "BTCUSDT_PERP.A": {
+      "V4_baseline": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 2,
+        "diagnosticTotalRollingWindowClosedTrades": 0
+      },
+      "V7_signal_filter": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 1,
+        "diagnosticTotalRollingWindowClosedTrades": 0
+      },
+      "V7_signal_plus_retest": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 1,
+        "diagnosticTotalRollingWindowClosedTrades": 0
+      }
+    },
+    "SOLUSDT_PERP.A": {
+      "V4_baseline": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 1,
+        "diagnosticTotalRollingWindowClosedTrades": 1
+      },
+      "V7_signal_filter": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 1,
+        "diagnosticTotalRollingWindowClosedTrades": 1
+      },
+      "V7_signal_plus_retest": {
+        "newWatchAtThisClose": [],
+        "paperTradeExitsObservedAtThisClose": [],
+        "currentPaperState": {
+          "activeBOSWatch": null,
+          "pendingNextOpenPaperEntry": null,
+          "openHypotheticalPosition": null
+        },
+        "diagnosticTotalRollingWindowAlerts": 1,
+        "diagnosticTotalRollingWindowClosedTrades": 1
+      }
+    }
+  },
+  "marketContext": {
+    "BTCUSDT_PERP.A": {
+      "checkedClosed1HUTC": "2026-12-13T09:00:00Z",
+      "timeframes": {
+        "1hour": {
+          "closeTimeUTC": "2026-12-13T09:00:00.000Z",
+          "candle": {
+            "open": 48628.1,
+            "high": 48628.1,
+            "low": 48146.7,
+            "close": 48227.8,
+            "volume": 6028.743000000014,
+            "volumeChangePct": -16.2426
+          },
+          "indicators": {
+            "RSI14": 57.7343,
+            "EMA20": 47983.3254,
+            "EMA50": 47723.1752,
+            "EMA200": 48637.0581,
+            "MACD": 227.5521,
+            "MACDSignal": 193.1682,
+            "MACDHistogram": 34.3839
+          },
+          "directionVotes": {
+            "score": 4,
+            "label": "bullish",
+            "votesFrom": "close vs EMA20/EMA50, MACD histogram sign, RSI50",
+            "notProbability": true
+          }
+        },
+        "4hour": {
+          "closeTimeUTC": "2026-12-13T08:00:00.000Z",
+          "candle": {
+            "open": 47946.5,
+            "high": 48723,
+            "low": 47890,
+            "close": 48628.1,
+            "volume": 32803.0840000003,
+            "volumeChangePct": 135.2932
+          },
+          "indicators": {
+            "RSI14": 57.1592,
+            "EMA20": 47686.628,
+            "EMA50": 48705.7714,
+            "EMA200": 57660.4455,
+            "MACD": -6.9827,
+            "MACDSignal": -177.8742,
+            "MACDHistogram": 170.8916
+          },
+          "directionVotes": {
+            "score": 2,
+            "label": "mixed",
+            "votesFrom": "close vs EMA20/EMA50, MACD histogram sign, RSI50",
+            "notProbability": true
+          }
+        },
+        "daily": {
+          "closeTimeUTC": "2026-12-13T00:00:00.000Z",
+          "candle": {
+            "open": 46940.7,
+            "high": 48293,
+            "low": 46915.3,
+            "close": 47602.8,
+            "volume": 148279.2539999871,
+            "volumeChangePct": -41.2066
+          },
+          "indicators": {
+            "RSI14": 32.0322,
+            "EMA20": 53063.0233,
+            "EMA50": 61868.5322,
+            "EMA200": 69695.2171,
+            "MACD": -5345.1228,
+            "MACDSignal": -5400.8923,
+            "MACDHistogram": 55.7694
+          },
+          "directionVotes": {
+            "score": -2,
+            "label": "mixed",
+            "votesFrom": "close vs EMA20/EMA50, MACD histogram sign, RSI50",
+            "notProbability": true
+          }
+        }
+      },
+      "atr14_1H": 314.97142857,
+      "relativeVolume20_1H": 0.94532,
+      "higherTimeframesAgree": false,
+      "newStructureEventsAtClose": [],
+      "newBOSCount": 0,
+      "bosQualityBreakdown": [],
+      "noSignalExplanation": "NO_NEW_1H_BOS: BOS/retest entry engine did not receive a fresh BOS at this close. This is a valid no-trigger observation, not a missed analysis.",
+      "caution": "Trend votes and quality filters are descriptive; no live fill or entry confirmation follows from them. BOS analysis uses only closed hourly candles."
+    },
+    "SOLUSDT_PERP.A": {
+      "checkedClosed1HUTC": "2026-12-13T09:00:00Z",
+      "timeframes": {
+        "1hour": {
+          "closeTimeUTC": "2026-12-13T09:00:00.000Z",
+          "candle": {
+            "open": 58.18,
+            "high": 58.28,
+            "low": 57.74,
+            "close": 57.81,
+            "volume": 653298.3300000023,
+            "volumeChangePct": 27.7652
+          },
+          "indicators": {
+            "RSI14": 52.1257,
+            "EMA20": 57.7193,
+            "EMA50": 57.8526,
+            "EMA200": 60.129,
+            "MACD": 0.0689,
+            "MACDSignal": 0.0163,
+            "MACDHistogram": 0.0526
+          },
+          "directionVotes": {
+            "score": 2,
+            "label": "mixed",
+            "votesFrom": "close vs EMA20/EMA50, MACD histogram sign, RSI50",
+            "notProbability": true
+          }
+        },
+        "4hour": {
+          "closeTimeUTC": "2026-12-13T08:00:00.000Z",
+          "candle": {
+            "open": 57.53,
+            "high": 58.7,
+            "low": 57.51,
+            "close": 58.18,
+            "volume": 2428402.389999999,
+            "volumeChangePct": 47.5503
+          },
+          "indicators": {
+            "RSI14": 47.4842,
+            "EMA20": 58.1965,
+            "EMA50": 60.1731,
+            "EMA200": 69.9512,
+            "MACD": -0.7215,
+            "MACDSignal": -0.8632,
+            "MACDHistogram": 0.1417
+          },
+          "directionVotes": {
+            "score": -2,
+            "label": "mixed",
+            "votesFrom": "close vs EMA20/EMA50, MACD histogram sign, RSI50",
+            "notProbability": true
+          }
+        },
+        "daily": {
+          "closeTimeUTC": "2026-12-13T00:00:00.000Z",
+          "candle": {
+            "open": 57.27,
+            "high": 58.33,
+            "low": 56.78,
+            "close": 57.09,
+            "volume": 13650443.569998791,
+            "volumeChangePct": -37.6684
+          },
+          "indicators": {
+            "RSI14": 30.7629,
+            "EMA20": 64.7927,
+            "EMA50": 75.684,
+            "EMA200": 86.0669,
+            "MACD": -5.7996,
+            "MACDSignal": -5.7187,
+            "MACDHistogram": -0.0809
+          },
+          "directionVotes": {
+            "score": -4,
+            "label": "bearish",
+            "votesFrom": "close vs EMA20/EMA50, MACD histogram sign, RSI50",
+            "notProbability": true
+          }
+        }
+      },
+      "atr14_1H": 0.43357143,
+      "relativeVolume20_1H": 1.13595,
+      "higherTimeframesAgree": false,
+      "newStructureEventsAtClose": [],
+      "newBOSCount": 0,
+      "bosQualityBreakdown": [],
+      "noSignalExplanation": "NO_NEW_1H_BOS: BOS/retest entry engine did not receive a fresh BOS at this close. This is a valid no-trigger observation, not a missed analysis.",
+      "caution": "Trend votes and quality filters are descriptive; no live fill or entry confirmation follows from them. BOS analysis uses only closed hourly candles."
+    }
+  }
+}
