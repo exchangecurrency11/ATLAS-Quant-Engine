@@ -2,8 +2,8 @@
 
 **Prospective paper only. No orders, alerts, or live strategy changes.**
 First eligible close: 2026-11-12T11:00:00Z
-Latest verified close: 2026-12-14T01:00:00Z
-Saved hours: 684; sealed: 684
+Latest verified close: 2026-12-14T05:00:00Z
+Saved hours: 688; sealed: 688
 
 | Arm | Closed trades | Win % | Net R (9bp/side) | Stress R (25bp/side) | Max DD R |
 |---|---:|---:|---:|---:|---:|
