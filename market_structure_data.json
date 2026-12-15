@@ -7,16 +7,9 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-15T04:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T05:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bearish",
-          "at": 1796864400,
-          "brokenSwingAt": 1796842800,
-          "brokenLevel": 49102.4
-        },
         {
           "event": "BOS",
           "direction": "bearish",
@@ -93,6 +86,13 @@
           "at": 1797235200,
           "brokenSwingAt": 1797213600,
           "brokenLevel": 47101.0
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1797307200,
+          "brokenSwingAt": 1797285600,
+          "brokenLevel": 45030.0
         }
       ],
       "candidateOrderBlocks": [
@@ -227,6 +227,28 @@
           "state": "fresh",
           "retests": 0,
           "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1797289200,
+          "confirmedAt": 1797310800,
+          "breakAt": 1797307200,
+          "brokenLevel": 45030.0,
+          "body": {
+            "low": 45305.6,
+            "high": 45716.6
+          },
+          "wick": {
+            "low": 45065.0,
+            "high": 45859.4
+          },
+          "volumeRatio": 2.681,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
@@ -303,14 +325,6 @@
           "formedAt": 1796551200,
           "low": 44221.6,
           "high": 44566.8,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
-          "side": "bullish",
-          "formedAt": 1796554800,
-          "low": 44777.0,
-          "high": 44901.0,
           "state": "open",
           "fullyFilledAt": null
         },
@@ -400,8 +414,8 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 6,
-        "openFVG": 7,
+        "activeCandidateOB": 7,
+        "openFVG": 6,
         "structureEventsInLookback": 20
       }
     },
@@ -409,7 +423,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-15T04:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T05:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
