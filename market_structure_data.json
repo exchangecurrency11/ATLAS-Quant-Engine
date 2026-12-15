@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-14T23:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T00:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -111,7 +111,7 @@
             "low": 59235.0,
             "high": 59433.1
           },
-          "volumeRatio": 1.793,
+          "volumeRatio": 1.782,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
@@ -367,6 +367,14 @@
           "high": 46613.3,
           "state": "open",
           "fullyFilledAt": null
+        },
+        {
+          "side": "bearish",
+          "formedAt": 1797289200,
+          "low": 45859.4,
+          "high": 46123.6,
+          "state": "open",
+          "fullyFilledAt": null
         }
       ],
       "liquidity": [
@@ -415,7 +423,7 @@
       ],
       "counts": {
         "activeCandidateOB": 7,
-        "openFVG": 6,
+        "openFVG": 7,
         "structureEventsInLookback": 20
       }
     },
@@ -423,7 +431,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-14T23:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T00:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -527,7 +535,7 @@
             "low": 70.88,
             "high": 71.33
           },
-          "volumeRatio": 6.271,
+          "volumeRatio": 6.185,
           "fvgConfluence": true,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
@@ -861,7 +869,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-14T20:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T00:00:00Z",
       "closedCandles": 299,
       "structure": [
         {
@@ -952,7 +960,7 @@
       "candidateOrderBlocks": [
         {
           "side": "bearish",
-          "event": "CHoCH",
+          "event": "BOS",
           "originAt": 1793275200,
           "confirmedAt": 1793318400,
           "breakAt": 1793304000,
@@ -1283,14 +1291,6 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bullish",
-          "formedAt": 1796572800,
-          "low": 45370.0,
-          "high": 45918.3,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
           "side": "bearish",
           "formedAt": 1796875200,
           "low": 49026.4,
@@ -1302,15 +1302,29 @@
       "liquidity": [
         {
           "kind": "equal_highs",
+          "level": 81876.85,
+          "firstPivotAt": 1793174400,
+          "secondPivotAt": 1793289600,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_highs",
           "level": 76189.6,
           "firstPivotAt": 1794038400,
           "secondPivotAt": 1794139200,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
+          "level": 58825.15,
+          "firstPivotAt": 1795780800,
+          "secondPivotAt": 1795867200,
           "note": "Potential chart liquidity; not live order-book data"
         }
       ],
       "counts": {
         "activeCandidateOB": 9,
-        "openFVG": 10,
+        "openFVG": 9,
         "structureEventsInLookback": 20
       }
     },
@@ -1318,16 +1332,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "4hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-14T20:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T00:00:00Z",
       "closedCandles": 299,
       "structure": [
-        {
-          "event": "BOS",
-          "direction": "bearish",
-          "at": 1794528000,
-          "brokenSwingAt": 1794312000,
-          "brokenLevel": 81.25
-        },
         {
           "event": "BOS",
           "direction": "bearish",
@@ -1404,12 +1411,19 @@
           "at": 1796932800,
           "brokenSwingAt": 1796731200,
           "brokenLevel": 58.54
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1797278400,
+          "brokenSwingAt": 1797206400,
+          "brokenLevel": 56.8
         }
       ],
       "candidateOrderBlocks": [
         {
           "side": "bearish",
-          "event": "CHoCH",
+          "event": "BOS",
           "originAt": 1793275200,
           "confirmedAt": 1793318400,
           "breakAt": 1793304000,
@@ -1604,6 +1618,28 @@
           "state": "fresh",
           "retests": 0,
           "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1797249600,
+          "confirmedAt": 1797292800,
+          "breakAt": 1797278400,
+          "brokenLevel": 56.8,
+          "body": {
+            "low": 57.16,
+            "high": 57.58
+          },
+          "wick": {
+            "low": 56.9,
+            "high": 58.2
+          },
+          "volumeRatio": 2.218,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
         }
       ],
       "recentInvalidatedOrderBlocks": [
@@ -1754,7 +1790,7 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 9,
+        "activeCandidateOB": 10,
         "openFVG": 5,
         "structureEventsInLookback": 19
       }
@@ -1763,7 +1799,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "daily",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-14T00:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T00:00:00Z",
       "closedCandles": 259,
       "structure": [
         {
@@ -2177,7 +2213,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "daily",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-14T00:00:00Z",
+      "lastCloseTimeUTC": "2026-12-15T00:00:00Z",
       "closedCandles": 259,
       "structure": [
         {
