@@ -11,17 +11,17 @@
   "risk10PctVeryAggressiveNotAdvisedLive": true,
   "firstEligibleBTCandSOLUTC": "2026-11-12T11:00:00Z",
   "firstEligibleETHUTC": "2026-11-12T12:00:00Z",
-  "sourceBTCandSOLVerifiedClosedHours": 706,
+  "sourceBTCandSOLVerifiedClosedHours": 707,
   "sourceETHVerifiedClosedHours": 714,
   "sourceCoverageAudit": {
     "BTC_SOL": {
       "firstExpectedHourUTC": "2026-11-12T11:00:00Z",
       "expectedThroughUTC": "2026-12-15T00:00:00Z",
       "expectedHours": 782,
-      "savedVerifiedHours": 706,
-      "missingHourCount": 76,
-      "lastVerifiedHourUTC": "2026-12-14T23:00:00Z",
-      "lagHours": 1,
+      "savedVerifiedHours": 707,
+      "missingHourCount": 75,
+      "lastVerifiedHourUTC": "2026-12-15T00:00:00Z",
+      "lagHours": 0,
       "noBackfill": true
     },
     "ETH": {
@@ -35,7 +35,7 @@
       "noBackfill": true
     }
   },
-  "lastCapturedBTCandSOLHourUTC": "2026-12-14T23:00:00Z",
+  "lastCapturedBTCandSOLHourUTC": "2026-12-15T00:00:00Z",
   "lastCapturedETHHourUTC": "2026-12-15T00:00:00Z",
   "sharedSingleVirtualPortfolioNotThreeTimes1000": true,
   "virtualPaperEquityUSDT": 1414.64477,
@@ -66,27 +66,27 @@
   "perAssetLatestState": {
     "BTCUSDT": {
       "state": "FLAT_NO_ENTRY",
-      "lastClosedUTC": "2026-12-14T23:00:00Z",
+      "lastClosedUTC": "2026-12-15T00:00:00Z",
       "newBOSWatches": 0,
       "retestPending": false,
       "openPaperPosition": false,
       "patternWarnings": {
         "1H": {
-          "lastClosedCandleUTC": "2026-12-14T23:00:00Z",
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "4H": {
-          "lastClosedCandleUTC": "2026-12-14T20:00:00Z",
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "1D": {
-          "lastClosedCandleUTC": "2026-12-14T00:00:00Z",
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
           "closedCandlesAvailable": 259,
-          "close": 47575.1,
-          "EMA20": 52540.36394452,
-          "EMA50": 61307.92016523,
+          "close": 45716.6,
+          "EMA20": 51890.48166409,
+          "EMA50": 60696.53181965,
           "trendByCloseVsEMA20EMA50": "bearish",
           "observedReversalsAtLastCompletedCandle": [],
           "onlyFullyClosedCandlesUsed": true,
@@ -96,11 +96,11 @@
           "exchangeNative3DParityNotProven": false
         },
         "3D": {
-          "lastClosedCandleUTC": "2026-12-12T00:00:00Z",
-          "closedCandlesAvailable": 85,
-          "close": 46940.8,
-          "EMA20": 63471.95328621,
-          "EMA50": 69525.12684398,
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
+          "closedCandlesAvailable": 86,
+          "close": 45716.6,
+          "EMA20": 61780.96725895,
+          "EMA50": 68591.4591246,
           "trendByCloseVsEMA20EMA50": "bearish",
           "observedReversalsAtLastCompletedCandle": [],
           "onlyFullyClosedCandlesUsed": true,
@@ -132,29 +132,43 @@
     },
     "SOLUSDT": {
       "state": "FLAT_NO_ENTRY",
-      "lastClosedUTC": "2026-12-14T23:00:00Z",
+      "lastClosedUTC": "2026-12-15T00:00:00Z",
       "newBOSWatches": 0,
       "retestPending": false,
       "openPaperPosition": false,
       "patternWarnings": {
         "1H": {
-          "lastClosedCandleUTC": "2026-12-14T23:00:00Z",
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "4H": {
-          "lastClosedCandleUTC": "2026-12-14T20:00:00Z",
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
           "observedReversalsAtLastCompletedCandle": [],
           "informationOnlyNotAutomaticNewTrade": true
         },
         "1D": {
-          "lastClosedCandleUTC": "2026-12-14T00:00:00Z",
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
           "closedCandlesAvailable": 259,
-          "close": 57.43,
-          "EMA20": 64.09151329,
-          "EMA50": 74.96796341,
+          "close": 55.85,
+          "EMA20": 63.30660726,
+          "EMA50": 74.2182624,
           "trendByCloseVsEMA20EMA50": "bearish",
-          "observedReversalsAtLastCompletedCandle": [],
+          "observedReversalsAtLastCompletedCandle": [
+            {
+              "family": "HIKKAKE_CONFIRMED",
+              "name": "BEARISH_HIKKAKE_CONFIRMED",
+              "direction": "bearish",
+              "firstUTC": "2026-12-11T00:00:00Z",
+              "confirmedUTC": "2026-12-15T00:00:00Z",
+              "prior20LiquiditySweepAndReentry": false,
+              "internalHikkakeFalseBreakConfirmed": true,
+              "crypto24hNoGapRequirement": true,
+              "signalIsNotStandaloneTrade": true,
+              "onlyClosedCandlesUsed": true,
+              "tf": "1D"
+            }
+          ],
           "onlyFullyClosedCandlesUsed": true,
           "informationOnlyNotAutomaticNewTrade": true,
           "notVetoOrEntryFilter": true,
@@ -162,11 +176,11 @@
           "exchangeNative3DParityNotProven": false
         },
         "3D": {
-          "lastClosedCandleUTC": "2026-12-12T00:00:00Z",
-          "closedCandlesAvailable": 85,
-          "close": 57.28,
-          "EMA20": 77.78797227,
-          "EMA50": 85.48832263,
+          "lastClosedCandleUTC": "2026-12-15T00:00:00Z",
+          "closedCandlesAvailable": 86,
+          "close": 55.85,
+          "EMA20": 75.69864158,
+          "EMA50": 84.32603547,
           "trendByCloseVsEMA20EMA50": "bearish",
           "observedReversalsAtLastCompletedCandle": [],
           "onlyFullyClosedCandlesUsed": true,
