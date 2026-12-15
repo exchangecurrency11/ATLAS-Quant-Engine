@@ -1,13 +1,13 @@
 # BTC → ETH → SOL — Verified Daily + 4H close interpretation
 
-4H closed: **2026-12-15 15:00 TSİ**. Daily closed: **2026-12-15 03:00 TSİ**.
+4H closed: **2026-12-15 19:00 TSİ**. Daily closed: **2026-12-15 03:00 TSİ**.
 
 **This is context and technical commentary, NOT a prediction of the next 4H candle.** V9 pre-start forecast remains immutable and must be evaluated separately.
 
 
 ## BTC
 **Daily:** RED | O 47,575.10 H 48,006.00 L 45,030.00 C 45,716.60 | RSI14 29.36 | MACD hist +227.7746 | EMA20/50 51,890.48/60,696.65 | BEARISH_CONTEXT | RSI_OVERSOLD_BOUNCE_RISK
-**4H:** GREEN | O 44,116.00 H 45,575.00 L 43,759.20 C 45,330.90 | RSI14 38.51 | MACD hist -292.3153 | EMA20/50 46,655.76/47,814.52 | BEARISH_CONTEXT | RSI_NOT_EXTREME
+**4H:** RED | O 45,330.80 H 46,168.90 L 44,606.70 C 45,038.90 | RSI14 36.93 | MACD hist -270.2468 | EMA20/50 46,501.77/47,705.67 | BEARISH_CONTEXT | RSI_NOT_EXTREME
 **Daily+4H interpretation:** trend agreement=True; Daily=BEARISH_CONTEXT; 4H=BEARISH_CONTEXT; risk=Oversold bounce.
 **Latest chart structure:** CHoCH bearish at level 45,620.90 (heuristic, not guaranteed)
 - Candidate bearish OB body 46,875.10–46,976.90; not proven institutional orders.
@@ -20,19 +20,19 @@
 
 ## ETH
 **Daily:** RED | O 1,469.20 H 1,489.97 L 1,365.05 C 1,383.75 | RSI14 30.88 | MACD hist +11.9147 | EMA20/50 1,540.27/1,782.13 | BEARISH_CONTEXT | RSI_NOT_EXTREME
-**4H:** GREEN | O 1,364.45 H 1,390.56 L 1,350.02 C 1,386.33 | RSI14 36.61 | MACD hist -11.2794 | EMA20/50 1,436.22/1,460.73 | BEARISH_CONTEXT | RSI_NOT_EXTREME
+**4H:** RED | O 1,386.33 H 1,412.00 L 1,370.69 C 1,384.65 | RSI14 36.32 | MACD hist -10.3139 | EMA20/50 1,431.31/1,457.75 | BEARISH_CONTEXT | RSI_NOT_EXTREME
 **Daily+4H interpretation:** trend agreement=True; Daily=BEARISH_CONTEXT; 4H=BEARISH_CONTEXT; risk=No RSI extreme.
 **BOS/OB/FVG/liquidity:** Not verified for ETH at this timestamp.
 
 ## SOL
 **Daily:** RED | O 57.43 H 58.32 L 54.57 C 55.85 | RSI14 29.79 | MACD hist +0.0359 | EMA20/50 63.31/74.22 | BEARISH_CONTEXT | RSI_OVERSOLD_BOUNCE_RISK
-**4H:** GREEN | O 55.10 H 55.98 L 54.74 C 55.66 | RSI14 37.77 | MACD hist -0.1459 | EMA20/50 57.01/58.79 | BEARISH_CONTEXT | RSI_NOT_EXTREME
+**4H:** RED | O 55.67 H 56.67 L 54.74 C 55.31 | RSI14 35.99 | MACD hist -0.1455 | EMA20/50 56.84/58.65 | BEARISH_CONTEXT | RSI_NOT_EXTREME
 **Daily+4H interpretation:** trend agreement=True; Daily=BEARISH_CONTEXT; 4H=BEARISH_CONTEXT; risk=Oversold bounce.
 **Latest chart structure:** BOS bearish at level 56.80 (heuristic, not guaranteed)
 - Candidate bearish OB body 57.16–57.58; not proven institutional orders.
 - Candidate bearish OB body 59.01–59.29; not proven institutional orders.
-- Open bearish FVG 55.95–56.55.
 - Open bearish FVG 62.51–64.03.
+- Open bearish FVG 64.81–66.08.
 - Chart equal_lows near 56.79; actual resting orders unverified.
 - Chart equal_highs near 62.95; actual resting orders unverified.
 - Chart equal_lows near 70.03; actual resting orders unverified.
