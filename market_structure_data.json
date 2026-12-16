@@ -7,16 +7,9 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-16T09:00:00Z",
+      "lastCloseTimeUTC": "2026-12-16T10:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "BOS",
-          "direction": "bearish",
-          "at": 1796940000,
-          "brokenSwingAt": 1796918400,
-          "brokenLevel": 47163.0
-        },
         {
           "event": "BOS",
           "direction": "bearish",
@@ -93,6 +86,13 @@
           "at": 1797375600,
           "brokenSwingAt": 1797346800,
           "brokenLevel": 44606.7
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1797411600,
+          "brokenSwingAt": 1797379200,
+          "brokenLevel": 44105.0
         }
       ],
       "candidateOrderBlocks": [
@@ -222,6 +222,28 @@
             "high": 45779.2
           },
           "volumeRatio": 1.149,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1797404400,
+          "confirmedAt": 1797415200,
+          "breakAt": 1797411600,
+          "brokenLevel": 44105.0,
+          "body": {
+            "low": 44376.8,
+            "high": 44552.9
+          },
+          "wick": {
+            "low": 43907.2,
+            "high": 44595.6
+          },
+          "volumeRatio": 1.92,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
@@ -384,7 +406,7 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 6,
+        "activeCandidateOB": 7,
         "openFVG": 5,
         "structureEventsInLookback": 20
       }
@@ -393,7 +415,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-16T09:00:00Z",
+      "lastCloseTimeUTC": "2026-12-16T10:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
