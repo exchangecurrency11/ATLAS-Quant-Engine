@@ -12,31 +12,31 @@
   "firstEligibleBTCandSOLUTC": "2026-11-12T11:00:00Z",
   "firstEligibleETHUTC": "2026-11-12T12:00:00Z",
   "sourceBTCandSOLVerifiedClosedHours": 766,
-  "sourceETHVerifiedClosedHours": 773,
+  "sourceETHVerifiedClosedHours": 774,
   "sourceCoverageAudit": {
     "BTC_SOL": {
       "firstExpectedHourUTC": "2026-11-12T11:00:00Z",
-      "expectedThroughUTC": "2026-12-17T11:00:00Z",
-      "expectedHours": 841,
+      "expectedThroughUTC": "2026-12-17T12:00:00Z",
+      "expectedHours": 842,
       "savedVerifiedHours": 766,
-      "missingHourCount": 75,
+      "missingHourCount": 76,
       "lastVerifiedHourUTC": "2026-12-17T11:00:00Z",
-      "lagHours": 0,
+      "lagHours": 1,
       "noBackfill": true
     },
     "ETH": {
       "firstExpectedHourUTC": "2026-11-12T12:00:00Z",
-      "expectedThroughUTC": "2026-12-17T11:00:00Z",
-      "expectedHours": 840,
-      "savedVerifiedHours": 773,
+      "expectedThroughUTC": "2026-12-17T12:00:00Z",
+      "expectedHours": 841,
+      "savedVerifiedHours": 774,
       "missingHourCount": 67,
-      "lastVerifiedHourUTC": "2026-12-17T11:00:00Z",
+      "lastVerifiedHourUTC": "2026-12-17T12:00:00Z",
       "lagHours": 0,
       "noBackfill": true
     }
   },
   "lastCapturedBTCandSOLHourUTC": "2026-12-17T11:00:00Z",
-  "lastCapturedETHHourUTC": "2026-12-17T11:00:00Z",
+  "lastCapturedETHHourUTC": "2026-12-17T12:00:00Z",
   "sharedSingleVirtualPortfolioNotThreeTimes1000": true,
   "virtualPaperEquityUSDT": 1414.64477,
   "virtualPaperPnLUSDT": 414.64477,
@@ -127,19 +127,31 @@
     },
     "ETHUSDT": {
       "state": "FLAT",
-      "lastClosedUTC": "2026-12-17T11:00:00Z",
+      "lastClosedUTC": "2026-12-17T12:00:00Z",
       "retestPending": false,
       "openPaperPosition": false,
       "newBOSWatches": 0,
       "patternWarnings": {
         "1H": {
-          "lastCompletedCandleCloseUTC": "2026-12-17T11:00:00Z",
+          "lastCompletedCandleCloseUTC": "2026-12-17T12:00:00Z",
           "confirmedReversalPatterns": [],
           "ethObservationalOnlyNoAutoVeto": true
         },
         "4H": {
-          "lastCompletedCandleCloseUTC": "2026-12-17T08:00:00Z",
-          "confirmedReversalPatterns": [],
+          "lastCompletedCandleCloseUTC": "2026-12-17T12:00:00Z",
+          "confirmedReversalPatterns": [
+            {
+              "name": "THREE_WHITE_SOLDIERS",
+              "direction": "bullish",
+              "confirmedUTC": "2026-12-17T12:00:00Z",
+              "prior20LiquiditySweepAndReentry": false,
+              "researchWatchOnly": true,
+              "noAutoVeto": true,
+              "noStandaloneTrade": true,
+              "fromFullyClosedCandles": true,
+              "tf": "4H"
+            }
+          ],
           "ethObservationalOnlyNoAutoVeto": true
         }
       }
