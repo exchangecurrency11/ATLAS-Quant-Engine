@@ -7,16 +7,9 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-17T10:00:00Z",
+      "lastCloseTimeUTC": "2026-12-17T11:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "BOS",
-          "direction": "bearish",
-          "at": 1796997600,
-          "brokenSwingAt": 1796972400,
-          "brokenLevel": 46176.8
-        },
         {
           "event": "CHoCH",
           "direction": "bullish",
@@ -93,6 +86,13 @@
           "at": 1797469200,
           "brokenSwingAt": 1797422400,
           "brokenLevel": 44431.0
+        },
+        {
+          "event": "BOS",
+          "direction": "bullish",
+          "at": 1797501600,
+          "brokenSwingAt": 1797469200,
+          "brokenLevel": 45368.9
         }
       ],
       "candidateOrderBlocks": [
@@ -203,7 +203,7 @@
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "retested",
-          "retests": 2,
+          "retests": 3,
           "invalidatedAt": null
         },
         {
@@ -223,6 +223,28 @@
           },
           "volumeRatio": 1.511,
           "fvgConfluence": true,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bullish",
+          "event": "BOS",
+          "originAt": 1797494400,
+          "confirmedAt": 1797505200,
+          "breakAt": 1797501600,
+          "brokenLevel": 45368.9,
+          "body": {
+            "low": 44882.3,
+            "high": 45201.8
+          },
+          "wick": {
+            "low": 44804.6,
+            "high": 45277.4
+          },
+          "volumeRatio": 1.421,
+          "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
           "retests": 0,
@@ -386,6 +408,13 @@
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
+          "kind": "equal_highs",
+          "level": 47092.3,
+          "firstPivotAt": 1796986800,
+          "secondPivotAt": 1797008400,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
           "kind": "equal_lows",
           "level": 47424.0,
           "firstPivotAt": 1797116400,
@@ -401,7 +430,7 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 6,
+        "activeCandidateOB": 7,
         "openFVG": 8,
         "structureEventsInLookback": 20
       }
@@ -410,7 +439,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-17T10:00:00Z",
+      "lastCloseTimeUTC": "2026-12-17T11:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -748,14 +777,6 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bearish",
-          "formedAt": 1797282000,
-          "low": 56.62,
-          "high": 56.86,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
           "side": "bullish",
           "formedAt": 1797472800,
           "low": 54.58,
@@ -789,15 +810,29 @@
         },
         {
           "kind": "equal_lows",
+          "level": 56.85,
+          "firstPivotAt": 1797213600,
+          "secondPivotAt": 1797249600,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
           "level": 54.725,
           "firstPivotAt": 1797346800,
           "secondPivotAt": 1797379200,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
+          "level": 54.66,
+          "firstPivotAt": 1797379200,
+          "secondPivotAt": 1797411600,
           "note": "Potential chart liquidity; not live order-book data"
         }
       ],
       "counts": {
         "activeCandidateOB": 7,
-        "openFVG": 6,
+        "openFVG": 5,
         "structureEventsInLookback": 20
       }
     },
