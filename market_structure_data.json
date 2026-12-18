@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-18T16:00:00Z",
+      "lastCloseTimeUTC": "2026-12-18T17:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -202,8 +202,8 @@
           "volumeRatio": 1.739,
           "fvgConfluence": true,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "fresh",
-          "retests": 0,
+          "state": "retested",
+          "retests": 1,
           "invalidatedAt": null
         },
         {
@@ -323,22 +323,6 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bearish",
-          "formedAt": 1797548400,
-          "low": 45725.5,
-          "high": 45818.0,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
-          "side": "bearish",
-          "formedAt": 1797552000,
-          "low": 45448.1,
-          "high": 45537.7,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
           "side": "bullish",
           "formedAt": 1797606000,
           "low": 44338.0,
@@ -393,7 +377,7 @@
       ],
       "counts": {
         "activeCandidateOB": 6,
-        "openFVG": 6,
+        "openFVG": 4,
         "structureEventsInLookback": 20
       }
     },
@@ -401,7 +385,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-18T16:00:00Z",
+      "lastCloseTimeUTC": "2026-12-18T17:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -703,14 +687,6 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bearish",
-          "formedAt": 1797552000,
-          "low": 56.82,
-          "high": 57.08,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
           "side": "bullish",
           "formedAt": 1797606000,
           "low": 55.2,
@@ -725,6 +701,13 @@
           "level": 62.52,
           "firstPivotAt": 1796587200,
           "secondPivotAt": 1796612400,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_highs",
+          "level": 58.26,
+          "firstPivotAt": 1797228000,
+          "secondPivotAt": 1797260400,
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
@@ -765,7 +748,7 @@
       ],
       "counts": {
         "activeCandidateOB": 5,
-        "openFVG": 6,
+        "openFVG": 5,
         "structureEventsInLookback": 20
       }
     },
