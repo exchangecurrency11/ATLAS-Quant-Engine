@@ -19,8 +19,8 @@
   "noRetroactiveTradesOrRewrittenCandles": true,
   "coverage": {
     "BTC_SOL": {
-      "expected": 865,
-      "saved": 778,
+      "expected": 867,
+      "saved": 779,
       "missingHoursUTC": [
         "2026-11-12T14:00:00Z",
         "2026-11-13T02:00:00Z",
@@ -108,13 +108,14 @@
         "2026-12-18T07:00:00Z",
         "2026-12-18T08:00:00Z",
         "2026-12-18T09:00:00Z",
-        "2026-12-18T10:00:00Z"
+        "2026-12-18T10:00:00Z",
+        "2026-12-18T12:00:00Z"
       ],
-      "latestUTC": "2026-12-18T11:00:00Z",
+      "latestUTC": "2026-12-18T13:00:00Z",
       "consecutiveRecentHours": 1
     },
     "ETH": {
-      "expected": 864,
+      "expected": 866,
       "saved": 786,
       "missingHoursUTC": [
         "2026-11-12T13:00:00Z",
@@ -194,13 +195,15 @@
         "2026-12-18T07:00:00Z",
         "2026-12-18T08:00:00Z",
         "2026-12-18T09:00:00Z",
-        "2026-12-18T10:00:00Z"
+        "2026-12-18T10:00:00Z",
+        "2026-12-18T12:00:00Z",
+        "2026-12-18T13:00:00Z"
       ],
       "latestUTC": "2026-12-18T11:00:00Z",
-      "consecutiveRecentHours": 1
+      "consecutiveRecentHours": 0
     }
   },
-  "latestCommonHourUTC": "2026-12-18T11:00:00Z",
+  "latestCommonHourUTC": null,
   "matchedVerifiedHours": 768,
   "matchedAssetChecks": 2304,
   "actualObservedOpenPositionSnapshots": 14,
@@ -217,26 +220,7 @@
   "missingHourNotBackfilled": true,
   "parityErrors": [],
   "newEntryAdmissionReadiness": false,
-  "latestShadowEntryDecisions": [
-    {
-      "symbol": "BTCUSDT",
-      "status": "NO_NEW_ENTRY_CANDIDATE",
-      "allowed": false,
-      "legacyUnchanged": true
-    },
-    {
-      "symbol": "ETHUSDT",
-      "status": "NO_NEW_ENTRY_CANDIDATE",
-      "allowed": false,
-      "legacyUnchanged": true
-    },
-    {
-      "symbol": "SOLUSDT",
-      "status": "NO_NEW_ENTRY_CANDIDATE",
-      "allowed": false,
-      "legacyUnchanged": true
-    }
-  ],
+  "latestShadowEntryDecisions": [],
   "limitsCannotGuaranteeExecutionOrStopFill": true,
   "fundingVariableSlippageAndLiquidationNotFullyModeled": true
 }
