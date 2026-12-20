@@ -75,7 +75,8 @@ class V9CloseReportTests(unittest.TestCase):
         self.assertTrue(x["noRealOrders"])
         self.assertEqual(x["assets"]["SOL"]["timeframes"]["4hour"]["candleBody"],"RED")
         self.assertEqual(x["assets"]["SOL"]["combinedInterpretation"]["caution"],"Oversold bounce")
-        self.assertTrue(x["assets"]["ETH"]["structureCommentary"]["available"])\n        self.assertEqual(x["assets"]["ETH"]["structureCommentary"]["byTimeframe"]["4hour"]["latestBOSorCHoCH"]["event"],"BOS")
+        self.assertTrue(x["assets"]["ETH"]["structureCommentary"]["available"])
+        self.assertEqual(x["assets"]["ETH"]["structureCommentary"]["byTimeframe"]["4hour"]["latestBOSorCHoCH"]["event"],"BOS")
         self.assertEqual(len(x["assets"]["BTC"]["structureCommentary"]["nearestCandidateOB"]),0)
         self.assertEqual(x["assets"]["BTC"]["structureCommentary"]["mostRecentBOSorCHoCH"]["direction"],"bearish")
 
