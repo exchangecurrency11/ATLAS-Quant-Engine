@@ -31,6 +31,7 @@ def digest(path):
 def research_agent(dest):
     analysis=load(dest/"analysis_agents.json")
     incidents=load(dest/"incident_memory.json")
+    paper_exits=load(dest/"paper_exit_inventory.json")
     hypotheses=[]
     for asset in ASSETS:
         trend=analysis.get("trendAgent",{}).get(asset,{})
@@ -52,6 +53,13 @@ def research_agent(dest):
         "status":"CANDIDATES_CREATED" if hypotheses else "NO_HYPOTHESIS",
         "hypotheses":hypotheses,
         "incidentCount":len(incidents.get("incidents",[])),
+        "paperOutcomeEvidence":{
+            "inventoryStatus":paper_exits.get("mode","UNAVAILABLE"),
+            "validatedHypotheticalExitCount":paper_exits.get("validatedHypotheticalExitCount",0),
+            "countsByAssetAndVariant":paper_exits.get("countsByAssetAndVariant",{}),
+            "researchDatasetCreated":False,
+            "interpretation":"Outcome inventory only; not treated as executed fills or a validated backtest dataset."
+        },
         "warning":"Observed context creates a testable hypothesis, not proof of causation or performance.",
     }
     (dest/"research_hypotheses.json").write_text(
