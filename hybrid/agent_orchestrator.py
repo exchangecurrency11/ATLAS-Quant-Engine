@@ -70,7 +70,8 @@ def run(dest, revision, memory_path=None):
         ("macro",analysis["macroAgent"]),("risk",governance["riskAgent"]),
         ("audit",{"phase1":phase1_audit,"independent":governance["independentAuditAgent"]}),
         ("research",{"hypotheses":_load(dest/"research_hypotheses.json"),
-                     "paperOutcomeEvidence":_load(dest/"paper_exit_inventory.json")}),
+                     "paperOutcomeEvidence":_load(dest/"paper_exit_inventory.json"),
+                     "outcomeReview":_load(dest/"paper_outcome_review.json")}),
         ("backtest",_load(dest/"backtest_result.json")),
         ("optimizer",_load(dest/"optimizer_result.json")),
     ):
@@ -120,7 +121,9 @@ def run(dest, revision, memory_path=None):
 
     messages.append(make_message("research","backtest","ALL","NA","HYPOTHESIS_HANDOFF",
         {"status":phase5["research"],"hypotheses":len(_load(dest/"research_hypotheses.json").get("hypotheses",[])),
-         "paperExits":_load(dest/"paper_exit_inventory.json").get("validatedHypotheticalExitCount",0)},
+         "paperExits":_load(dest/"paper_exit_inventory.json").get("validatedHypotheticalExitCount",0),
+         "uniqueOutcomes":_load(dest/"paper_outcome_review.json").get("uniqueHypotheticalOutcomes",0),
+         "learningStatus":_load(dest/"paper_outcome_review.json").get("learningStatus","UNAVAILABLE")},
         evidence=[{"source":"research_hypotheses.json"}],correlation_id=run_id))
     messages.append(make_message("backtest","optimizer","ALL","NA","BACKTEST_HANDOFF",
         {"status":phase5["backtest"]},evidence=[{"source":"backtest_result.json"}],correlation_id=run_id))
