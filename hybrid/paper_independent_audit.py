@@ -5,7 +5,7 @@ replays every 1H OHLC candle with the original stop-first/partial-TP rules,
 and recomputes the stated illustrative transaction-cost arithmetic.
 
 This does NOT establish exchange fills, funding, executable liquidity, or
-realized P&L. Missing candles make an outcome ineligible for learning.
+realized P&L. Missing candles from both the snapshot archive and checksum-verified Binance source make an outcome ineligible for learning.
 """
 import argparse
 import calendar
