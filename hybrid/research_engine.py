@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from learning_engine import run as run_learning
 
 ASSETS=("BTC","ETH","SOL")
 SIDES=("LONG","SHORT")
@@ -213,10 +214,11 @@ def optimizer_agent(dest, backtest):
 def run(dest, revision):
     dest=Path(dest)
     research=research_agent(dest)
+    learning=run_learning(dest)
     backtest=backtest_agent(dest,revision)
     optimizer=optimizer_agent(dest,backtest)
     report={"mode":"PHASE5_RESEARCH_BACKTEST_OPTIMIZER",
-            "research":research["status"],"backtest":backtest["status"],
+            "research":research["status"],"learning":learning["status"],"backtest":backtest["status"],
             "optimizer":optimizer["status"],"productionChange":False,
             "livePermission":False}
     (dest/"phase5_report.json").write_text(
