@@ -148,6 +148,7 @@ def run(dest, revision, memory_path=None):
         "messagesCreated":len(messages),"messagesAccepted":len(accepted),
         "crossReviewConflicts":conflicts,"riskStatus":governance["riskAgent"]["status"],
         "auditStatus":governance["independentAuditAgent"]["status"],
+        "macroStatus":analysis["macroAgent"]["status"],
         "researchStatus":phase5["research"],"backtestStatus":phase5["backtest"],
         "optimizerStatus":phase5["optimizer"],
         "supervisorDecision":decision,"incompleteRoles":incomplete,
