@@ -53,10 +53,7 @@ jobs:
       - name: Regenerate structured commentary with ETH SMC and render all visual maps
         run: |
           set -euo pipefail
-          python3 v9_daily_4h_close_commentary.py \
-            --main forward/v9_close_commentary/input/main.json \
-            --eth forward/v9_close_commentary/input/eth.json \
-            --structure forward/v9_close_commentary/input/structure.json
+          python3 v9_daily_4h_close_commentary.py --main forward/v9_close_commentary/input/main.json --eth forward/v9_close_commentary/input/eth.json --structure forward/v9_close_commentary/input/structure.json
           python3 render_v9_visual_dashboard.py --input forward/v9_close_commentary/latest.json --outdir forward/v9_close_commentary/visuals
 
       - name: Publish updated latest report and visuals to isolated commentary branch
