@@ -82,7 +82,7 @@ class OrchestratorIntegrationTests(unittest.TestCase):
         self.assertEqual(len(report["agents"]),12)
         self.assertGreaterEqual(report["messagesAccepted"],25)
         self.assertEqual(report["supervisorDecision"],"HOLD")
-        self.assertIn("research",report["incompleteRoles"])
+        self.assertIn("macro",report["incompleteRoles"])\n        self.assertNotIn("research",report["incompleteRoles"])
         self.assertFalse(report["decisionAuthority"]["livePermission"])
         self.assertTrue(any(e["eventType"]=="agent_message" for e in events))
         self.assertTrue(any(e["agent"]=="supervisor" for e in events))
