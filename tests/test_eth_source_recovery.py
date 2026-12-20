@@ -43,3 +43,25 @@ class Recovery(unittest.TestCase):
             self.assertEqual(r["status"],"SOURCE_UNAVAILABLE_NO_SIGNAL")
             self.assertFalse(r["paperForwardObservation"])
             self.assertNotIn("marketContext",r)
+
+    def test_archive_independent_day(self):
+        bad=raw_feed()
+        bad["daily"][0][-2][5]="2401"
+        start=bad["daily"][0][-2][0]//1000
+        def archive(entry,step):
+            rows=[dict(t=t,o=100,h=101,l=99,c=100,v=100*step/3600)
+                  for t in range(start,start+86400,step)]
+            return entry, rows, {}
+        with patch("eth_archive_pipeline.verify_chunk",side_effect=archive):
+            result,_=self.observe(bad,RuntimeError("BINANCE_USDM_HTTP_451"))
+            self.assertTrue(result["paperForwardObservation"])
+            self.assertIn("historicalEvidence",result)
+            self.assertEqual(bad["daily"][0][-2][5],"2401")
+            bad["1hour"][0][-45][2]="102"
+            with self.assertRaisesRegex(ValueError,"price conflict"):
+                eth.verify_past_day(bad,start,TARGET,NOW)
+        with patch("eth_archive_pipeline.verify_chunk",side_effect=ValueError("CHECKSUM mismatch")):
+            result,_=self.observe(bad,RuntimeError("BINANCE_USDM_HTTP_451"))
+            self.assertFalse(result["paperForwardObservation"])
+        with self.assertRaisesRegex(ValueError,"precede"):
+            eth.verify_past_day(bad,TARGET//86400*86400,TARGET,NOW)
