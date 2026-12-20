@@ -185,6 +185,7 @@ def optimizer_agent(dest, backtest):
                         filtered["maxDrawdownBps"]<=baseline["maxDrawdownBps"])
                 result={
                     "status":"HOLDOUT_IMPROVEMENT_OBSERVED" if robust else "REJECTED_OR_INCONCLUSIVE",
+                    "datasetSha256":dataset["sha256"],
                     "selectedParameters":{"minimumTrendAgreementScore":threshold},
                     "trainingMetrics":_metrics(tr),"validationMetrics":_metrics(va),
                     "untouchedHoldout":{"baseline":baseline,"filtered":filtered},
