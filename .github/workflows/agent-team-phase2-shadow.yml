@@ -1,4 +1,4 @@
-name: ATLAS Agent Team Phase 2 shadow integration (READ ONLY)
+name: ATLAS Agent Team Phase 3 shadow integration (READ ONLY)
 on:
   push:
     branches: [feat/agent-team-phase2-shared-memory]
@@ -15,11 +15,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  phase2-shadow:
+  phase3-shadow:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout isolated Phase 2 branch
+      - name: Checkout isolated Agent Team branch
         uses: actions/checkout@v5
         with:
           ref: feat/agent-team-phase2-shared-memory
@@ -72,7 +72,7 @@ jobs:
             forward/snapshots
             forward/eth/snapshots
 
-      - name: Build research and Phase 1 role decisions
+      - name: Build data, repair, audit and shared-memory roles
         working-directory: hybrid
         env:
           EXPECTED_REVISION: ${{ steps.paper.outputs.revision }}
@@ -88,6 +88,7 @@ jobs:
             python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
+            python3 analysis_agents.py --dest "$dest"
           done
 
       - name: Publish read-only run summary
@@ -99,7 +100,7 @@ jobs:
           from pathlib import Path
           p = next(Path("phase2_result").glob("*/health.json"), None)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write("# ATLAS Agent Team Phase 2\n\n")
+              f.write("# ATLAS Agent Team Phase 3\n\n")
               f.write("Isolated shadow run only; production, alerts and orders are untouched.\n\n")
               if p:
                   d=json.loads(p.read_text())
@@ -112,13 +113,20 @@ jobs:
                   for a,v in d.get("assetSummary",{}).items():
                       f.write(f"- {a}: {v['supervisorDecision']} ({v['incidents']} incidents)\n")
                   f.write(f"- live permission: {d['decisionContext']['livePermission']}\n")
+              for p in Path("phase2_result").glob("*/analysis_agents.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\n## Phase 3 analysis\n")
+                  for a in ("BTC", "ETH", "SOL"):
+                      f.write(f"- {a}: SMC {d['smcAgent'][a]['status']}; trend {d['trendAgent'][a]['alignment']}\n")
+                  f.write(f"- Macro: {d['macroAgent']['status']}\n")
+                  f.write("- Trade signal authority: disabled\n")
           PY
 
-      - name: Store Phase 2 shadow artifacts
+      - name: Store Agent Team shadow artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: atlas-agent-team-phase2-${{ github.run_id }}-${{ github.run_attempt }}
+          name: atlas-agent-team-phase3-${{ github.run_id }}-${{ github.run_attempt }}
           path: hybrid/phase2_result/
           if-no-files-found: warn
           retention-days: 90
