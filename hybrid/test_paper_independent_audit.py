@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from paper_independent_audit import _geometry, _verify_net_r, _replay_path, _verify_retest
+from paper_independent_audit import _geometry, _verify_net_r, _replay_path, _verify_retest, _load_replay_candle
 
 
 class IndependentAuditTests(unittest.TestCase):
@@ -102,6 +102,27 @@ class IndependentAuditTests(unittest.TestCase):
             raw={"side":"bearish","watchKnownUTC":1767229200,"retestKnownUTC":1767236400,"stop":102.2}
             with self.assertRaisesRegex(ValueError,"exact variant BOS watch event"):
                 _verify_retest(root,"SOL","V7_signal_filter",raw)
+
+
+    def test_missing_snapshot_can_use_checksum_manifest_verified_binance_candle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); history=root/"binance"; history.mkdir()
+            from datetime import datetime, timezone
+            close_ts=1767236400
+            open_ts=close_ts-3600
+            month="2026-01"
+            manifest={"source":"Binance official data.binance.vision FUTURES/UM monthly 1h klines",
+                "checksumsVerified":2,"inputFiles":[{"symbol":"BTCUSDT","month":month,
+                "sha256":"a"*64,"bars":744,
+                "url":"https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-01.zip"}]}
+            (history/"source_manifest.json").write_text(json.dumps(manifest))
+            packed=[{"symbol":"BTCUSDT_PERP.A","history":[{"t":open_ts,"o":100.0,"h":101.0,"l":99.0,"c":100.5,"v":10.0}]},
+                    {"symbol":"SOLUSDT_PERP.A","history":[]}]
+            (history/"history_1hour.json").write_text(json.dumps(packed))
+            candle,proof=_load_replay_candle(root,"BTC",close_ts,history)
+        self.assertEqual(candle["open"],100.0)
+        self.assertEqual(proof["source"],"BINANCE_OFFICIAL_MONTHLY_1H_KLINE_SHA256_VERIFIED")
+        self.assertEqual(proof["monthlyZipSha256"],"a"*64)
 
     def test_missing_hourly_candle_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
