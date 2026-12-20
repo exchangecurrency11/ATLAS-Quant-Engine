@@ -83,26 +83,25 @@ def run(dest):
     }
     candidates=[]
     feature_reports={}
-    if len(usable)>=MIN_SAMPLE:
-        for feature in FEATURES:
-            pairs=[(_feature_value(x,feature),x["netRIllustrative"]) for x in usable]
-            pairs=[p for p in pairs if p[0] is not None]
-            if len(pairs)<MIN_SAMPLE or len({x for x,_ in pairs})<5:
-                feature_reports[feature]={"status":"INSUFFICIENT_FEATURE_COVERAGE","sampleSize":len(pairs)}
-                continue
-            rx=_rank([x for x,_ in pairs]); ry=_rank([y for _,y in pairs])
-            rho=correlation(rx,ry) if len(set(rx))>1 and len(set(ry))>1 else 0.0
-            feature_reports[feature]={"status":"EXPLORATORY_ASSOCIATION","sampleSize":len(pairs),"spearmanRho":rho}
-            if abs(rho)>=0.3:
-                candidates.append({
-                    "feature":feature,"direction":"higher_associated_with_higher_R" if rho>0 else "higher_associated_with_lower_R",
-                    "spearmanRho":rho,"sampleSize":len(pairs),
-                    "status":"CANDIDATE_UNTESTED",
-                    "requiredNextStep":"Pre-register a rule, test on chronological holdout with complete entry/exit prices and costs.",
-                })
-    else:
-        for feature in FEATURES:
-            feature_reports[feature]={"status":"NOT_TESTED_SAMPLE_TOO_SMALL","sampleSize":0}
+    for feature in FEATURES:
+        pairs=[(_feature_value(x,feature),x["netRIllustrative"]) for x in usable]
+        pairs=[p for p in pairs if p[0] is not None]
+        if len(usable)<MIN_SAMPLE:
+            feature_reports[feature]={"status":"NOT_TESTED_SAMPLE_TOO_SMALL","sampleSize":len(pairs)}
+            continue
+        if len(pairs)<MIN_SAMPLE or len({x for x,_ in pairs})<5:
+            feature_reports[feature]={"status":"INSUFFICIENT_FEATURE_COVERAGE","sampleSize":len(pairs)}
+            continue
+        rx=_rank([x for x,_ in pairs]); ry=_rank([y for _,y in pairs])
+        rho=correlation(rx,ry) if len(set(rx))>1 and len(set(ry))>1 else 0.0
+        feature_reports[feature]={"status":"EXPLORATORY_ASSOCIATION","sampleSize":len(pairs),"spearmanRho":rho}
+        if abs(rho)>=0.3:
+            candidates.append({
+                "feature":feature,"direction":"higher_associated_with_higher_R" if rho>0 else "higher_associated_with_lower_R",
+                "spearmanRho":rho,"sampleSize":len(pairs),
+                "status":"CANDIDATE_UNTESTED",
+                "requiredNextStep":"Pre-register a rule, test on chronological holdout with complete entry/exit prices and costs.",
+            })
     status="CANDIDATES_FOR_FUTURE_TEST" if candidates else (
         "INSUFFICIENT_SAMPLE" if len(usable)<MIN_SAMPLE else "NO_ROBUST_EXPLORATORY_ASSOCIATION")
     result={
