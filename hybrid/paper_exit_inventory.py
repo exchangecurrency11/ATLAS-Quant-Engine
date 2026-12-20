@@ -18,6 +18,8 @@ HASH=re.compile(r"^[0-9a-f]{64}$")
 
 
 def epoch(value):
+    if type(value) is int:
+        return value
     if not isinstance(value,str):
         raise ValueError("timestamp must be ISO-8601 string")
     dt=datetime.fromisoformat(value.replace("Z","+00:00"))
