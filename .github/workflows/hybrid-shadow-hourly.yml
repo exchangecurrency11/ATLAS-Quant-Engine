@@ -22,7 +22,7 @@ jobs:
       - name: Checkout tested isolated hybrid code
         uses: actions/checkout@v5
         with:
-          ref: f6cff5165bce30491fd676b35efa37298a4975db
+          ref: 3efbcef997611ff9c4025fa963bf4fede87b1d24
           persist-credentials: false
       - name: Test independent validation
         working-directory: hybrid
@@ -55,6 +55,46 @@ jobs:
                   f.write(f"- {k}: {v}\n")
               f.write("\nFull OHLCV and indicator comparisons in run artifact.\n")
           PY
+      - name: Resolve immutable paper archive revision
+        id: paper
+        working-directory: hybrid
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          d=json.loads(next(Path("hourly_result").glob("*/health.json")).read_text())
+          rev=d.get("refs",{}).get("experiment","")
+          if re.fullmatch("[0-9a-f]{40}",rev):
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                  f.write("revision="+rev+"\n")
+          PY
+      - name: Read paper observation archive only
+        id: archive
+        if: steps.paper.outputs.revision != ''
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.paper.outputs.revision }}
+          path: paper_archive
+          persist-credentials: false
+          sparse-checkout: |
+            forward/snapshots
+            forward/eth/snapshots
+      - name: Build correlation, signal and performance research
+        working-directory: hybrid
+        env:
+          EXPECTED_REVISION: ${{ steps.paper.outputs.revision }}
+        run: |
+          set -euo pipefail
+          archive=../paper_archive
+          actual="$(git -C "$archive" rev-parse HEAD 2>/dev/null || true)"
+          if [[ -z "$EXPECTED_REVISION" || "$actual" != "$EXPECTED_REVISION" ]]; then
+            archive=../missing_paper_archive
+            actual=UNAVAILABLE
+          fi
+          for dest in hourly_result/*; do
+            python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
+          done
       - name: Preserve per-asset files and comparison
         if: always()
         uses: actions/upload-artifact@v4
