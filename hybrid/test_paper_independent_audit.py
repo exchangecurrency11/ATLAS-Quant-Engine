@@ -42,7 +42,20 @@ class IndependentAuditTests(unittest.TestCase):
                      "marketContext":{"SOLUSDT_PERP.A":{"timeframes":{"1hour":{"closeTimeUTC":close,"candle":candle}}}}}
                 (snap/name).write_text(json.dumps(doc))
             raw=self._raw()
-            raw.update(watchKnownUTC=1767232800,retestKnownUTC=1767236400,entryOpenUTC=1767236400,exitKnownUTC=1767240000)
+            raw.update(watchKnownUTC=1767229200,retestKnownUTC=1767232800,
+                       entryOpenUTC=1767232800,exitKnownUTC=1767236400)
+            result=_replay_path(root,"SOL",raw)
+            self.assertEqual(result["replayedExitReason"],"STOP_FIRST_OR_AFTER_TP")
+            self.assertEqual(result["replayedTargetCount"],0)
+            self.assertAlmostEqual(result["replayedGrossR"],-1.0)
+            self.assertEqual(result["replayedCandles"],1)
+
+    def test_missing_hourly_candle_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            raw=self._raw()
+            raw.update(watchKnownUTC=1767225600,retestKnownUTC=1767229200,
+                       entryOpenUTC=1767229200,exitKnownUTC=1767236400)
             with self.assertRaises(FileNotFoundError):
                 _replay_path(root,"SOL",raw)
 
