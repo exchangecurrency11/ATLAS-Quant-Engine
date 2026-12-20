@@ -177,8 +177,23 @@ def verify_past_day(candidate,start,target,now):
         # Check ALL six archived 4H bars and the daily bar.
         for row in data[tf]:
             reconcile(data["1hour"],[row],step)
+    # Independently rebuild every official interval from the 1,440 closed
+    # 1m klines. Require exact price agreement across official packages.
+    _,minutes,evidence["1minute"]=verify_chunk(("daily","1m",day),60)
+    if [r["t"] for r in minutes]!=list(range(start,start+86400,60)):
+        raise ValueError("Incomplete ETH archive 1m")
+    for r in minutes:
+        if r["l"]<=0 or r["v"]<0 or r["l"]>min(r["o"],r["c"]) or r["h"]<max(r["o"],r["c"]):
+            raise ValueError("Invalid archive minute")
     verified={}
+    conflicts=[]
     for tf,rows in data.items():
+        width=PERIODS[tf][1]//60
+        for i,row in enumerate(rows):
+            bars=minutes[i*width:(i+1)*width]
+            prices=[bars[0]["o"],max(x["h"] for x in bars),min(x["l"] for x in bars),bars[-1]["c"]]
+            if prices!=[row[k] for k in "ohlc"] or not same_price(math.fsum(x["v"] for x in bars),row["v"]):
+                raise ValueError("ETH archive minute conflict "+tf+" "+iso(row["t"]))
         original,signature=candidate[tf]
         by_time={r["t"]:r for r in rows}
         out=[]
@@ -188,8 +203,9 @@ def verify_past_day(candidate,start,target,now):
             if row is None:
                 out.append(bar)
                 continue
-            if any(not same_price(float(bar[i]),row[k]) for i,k in enumerate("ohlc",1)):
-                raise ValueError("ETH archive price conflict "+tf+" "+iso(row["t"]))
+            for i,k in enumerate("ohlcv",1):
+                if not same_price(float(bar[i]),row[k]):
+                    conflicts.append([tf,iso(row["t"]),k,float(bar[i]),row[k]])
             out.append([bar[0],*(row[k] for k in "ohlcv"),bar[6]])
             replaced+=1
         if replaced!=len(rows):
@@ -197,6 +213,8 @@ def verify_past_day(candidate,start,target,now):
         verified[tf]=(out,hashlib.sha256(json.dumps(out,separators=(",",":")).encode()).hexdigest())
     validate_sources(verified,target,now)
     return verified,{"dateUTC":day,"archive":evidence,
+                     "official1H":data["1hour"],"discrepancies":conflicts,
+                     "minuteReconstruction":"exact OHLC, standard volume threshold",
                      "originalSHA256":{tf:v[1] for tf,v in candidate.items()},
                      "effectiveHash":"SHA256 compact JSON rows per timeframe"}
 

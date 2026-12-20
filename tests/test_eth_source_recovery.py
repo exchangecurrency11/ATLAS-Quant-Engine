@@ -58,7 +58,15 @@ class Recovery(unittest.TestCase):
             self.assertIn("historicalEvidence",result)
             self.assertEqual(bad["daily"][0][-2][5],"2401")
             bad["1hour"][0][-45][2]="102"
-            with self.assertRaisesRegex(ValueError,"price conflict"):
+            _,proof=eth.verify_past_day(bad,start,TARGET,NOW)
+            self.assertEqual(proof["discrepancies"][0][2],"h")
+        def corrupt(entry,step):
+            _,rows,meta=archive(entry,step)
+            if step==60:
+                rows[0]["h"]=102
+            return entry,rows,meta
+        with patch("eth_archive_pipeline.verify_chunk",side_effect=corrupt):
+            with self.assertRaisesRegex(ValueError,"minute conflict"):
                 eth.verify_past_day(bad,start,TARGET,NOW)
         with patch("eth_archive_pipeline.verify_chunk",side_effect=ValueError("CHECKSUM mismatch")):
             result,_=self.observe(bad,RuntimeError("BINANCE_USDM_HTTP_451"))
