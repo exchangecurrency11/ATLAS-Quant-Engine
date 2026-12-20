@@ -96,6 +96,7 @@ jobs:
             python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 paper_exit_inventory.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 paper_outcome_review.py --history "$archive" --inventory "$dest/paper_exit_inventory.json" --out "$dest/paper_outcome_review.json"
+            python3 paper_independent_audit.py --history "$archive" --inventory "$dest/paper_exit_inventory.json" --out "$dest/independent_audit.json"
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
             python3 agent_orchestrator.py --dest "$dest" --revision "$actual" --memory-path agent-memory/agent_memory.sqlite3
@@ -142,6 +143,14 @@ jobs:
                   f.write(f"- Validated hypothetical exit records: {d['validatedHypotheticalExitCount']}\\n")
                   f.write("- Executed fills inferred: no\\n")
                   f.write("- Research dataset created: no\\n")
+              for p in Path("phase2_result").glob("*/independent_audit.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Independent paper outcome audit\\n")
+                  f.write(f"- Variant outcomes independently replayed: {d['independentlyReplayedVariantOutcomes']}\\n")
+                  f.write(f"- Rejected records: {d['rejectedRecords']}\\n")
+                  for variant, stats in d["byVariant"].items():
+                      f.write(f"- {variant}: {stats['independentlyReplayedOutcomes']} validated\\n")
+                  f.write("- Learning eligibility: only independently replayed outcomes\\n")
               for p in Path("phase2_result").glob("*/paper_outcome_review.json"):
                   d=json.loads(p.read_text())
                   f.write("\\n## Deduplicated learning review\\n")
