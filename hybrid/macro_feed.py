@@ -8,6 +8,7 @@ import csv
 import io
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -67,30 +68,41 @@ def parse_fred_csv(text,series,max_age_days=10):
 def collect(dest):
     observations=[]
     source_status={}
-    for series in FRED:
-        url=FRED_BASE+"?"+urlencode({"id":series})
-        try:
-            observations.append(parse_fred_csv(fetch(url),series))
-            source_status[series]="FRESH"
-        except Exception as exc:
-            source_status[series]="UNAVAILABLE: "+str(exc)[:160]
     news=[]
     query='(bitcoin OR ethereum OR cryptocurrency) AND (Federal Reserve OR inflation OR interest rates OR treasury OR regulation)'
     params={"query":query,"mode":"ArtList","format":"json","maxrecords":15,
             "sort":"DateDesc","timespan":"7d"}
     news_url=GDELT_BASE+"?"+urlencode(params)
-    try:
-        data=json.loads(fetch(news_url))
-        for article in data.get("articles",[])[:15]:
-            title=article.get("title")
-            url=article.get("url")
-            date=article.get("seendate")
-            if isinstance(title,str) and title.strip() and isinstance(url,str) and url.startswith("http"):
-                news.append({"title":title[:300],"url":url,"seenDate":date,
-                             "domain":article.get("domain")})
-        source_status["GDELT"]="AVAILABLE" if news else "NO_ARTICLES"
-    except Exception as exc:
-        source_status["GDELT"]="UNAVAILABLE: "+str(exc)[:160]
+    jobs={FRED_BASE+"?"+urlencode({"id":series}):("fred",series) for series in FRED}
+    jobs[news_url]=("gdelt","GDELT")
+    def retrieve(item):
+        url,meta=item
+        kind,name=meta
+        try:
+            raw=fetch(url,timeout=5)
+            if kind=="fred":
+                return name,parse_fred_csv(raw,name),None
+            data=json.loads(raw)
+            articles=[]
+            for article in data.get("articles",[])[:15]:
+                title=article.get("title"); link=article.get("url"); date=article.get("seendate")
+                if isinstance(title,str) and title.strip() and isinstance(link,str) and link.startswith("http"):
+                    articles.append({"title":title[:300],"url":link,"seenDate":date,"domain":article.get("domain")})
+            return name,articles,None
+        except Exception as exc:
+            return name,None,str(exc)[:160]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures=[pool.submit(retrieve,item) for item in jobs.items()]
+        for future in as_completed(futures):
+            name,value,error=future.result()
+            if name=="GDELT":
+                news=value or []
+                source_status[name]="AVAILABLE" if news else "UNAVAILABLE: "+(error or "no articles")
+            elif error:
+                source_status[name]="UNAVAILABLE: "+error
+            else:
+                observations.append(value)
+                source_status[name]="FRESH"
     sources=[FRED_BASE,GDELT_BASE]
     now=int(time.time())
     doc={
