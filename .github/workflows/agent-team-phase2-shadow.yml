@@ -159,10 +159,11 @@ jobs:
                   f.write("- Strategy changes: none\\n")
               for p in Path("phase2_result").glob("*/learning_review.json"):
                   d=json.loads(p.read_text())
-                  f.write("\\n## Exploratory learning engine\\n")
+                  f.write("\\n## Variant-isolated learning engine\\n")
                   f.write(f"- Status: {d['status']}\\n")
-                  f.write(f"- Unique verified outcomes: {d['metrics']['uniqueOutcomesWithVerifiedWatchFeatures']}\\n")
-                  f.write(f"- Untested candidate hypotheses: {len(d['candidateHypotheses'])}\\n")
+                  for variant, stats in d.get("byVariant", {}).items():
+                      f.write(f"- {variant}: {stats['independentlyVerifiedOutcomes']} independently verified outcomes; {stats['status']}\\n")
+                  f.write(f"- Candidate hypotheses: {len(d.get('candidateHypotheses', []))}\\n")
                   f.write("- Production parameter changes: none\\n")
               for p in Path("phase2_result").glob("*/phase5_report.json"):
                   d=json.loads(p.read_text())
