@@ -13,6 +13,7 @@ from shared_memory_store import SharedMemoryStore
 from analysis_agents import run as run_analysis
 from risk_audit import run as run_risk_audit
 from research_engine import run as run_phase5
+from phase6_evaluator import evaluate as run_phase6
 
 ROLE_STATUS = {
     "data": "IMPLEMENTED", "health": "IMPLEMENTED", "repair": "IMPLEMENTED",
@@ -157,6 +158,12 @@ def run(dest, revision, memory_path=None):
     (dest/"agent_team_report.json").write_text(
         json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
     store.append(run_id,"supervisor_report","supervisor","ALL",report,int(time.time()))
+    store.export_json(dest/"agent_memory_export.json")
+    phase6=run_phase6(dest)
+    report["phase6Status"]=phase6["status"]
+    (dest/"agent_team_report.json").write_text(
+        json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\\n",encoding="utf-8")
+    store.append(run_id,"phase6_gate","supervisor","ALL",phase6,int(time.time()))
     store.export_json(dest/"agent_memory_export.json")
     print(json.dumps({"runId":run_id,"registeredAgents":len(AGENTS),
         "messagesCreated":len(messages),"messagesAccepted":len(accepted),
