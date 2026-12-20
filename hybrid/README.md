@@ -58,3 +58,13 @@ Her çıktı `analysis_agents.json` içinde saklanır. Üç rol de sinyal, emir,
 ## Güvenlik sınırı
 
 Faz 1–3 yalnızca `feat/agent-team-phase2-shared-memory` dalında ve read-only GitHub Actions izinleriyle çalışır. `main`, V7, V9.2, mevcut canlı bildirim görevleri ve paper defterleri değiştirilmez. Bu dalın başarılı testleri üretime geçiş veya strateji doğruluğu anlamına gelmez.
+
+
+## ATLAS Agent Team · Faz 4
+
+`risk_audit.py` iki bağımsız rol ekler:
+
+- Risk Agent: Health ve bağımsız Audit sonuçlarını kontrol eder. Açıkça tanımlanmış `risk_policy.json` ve `research_candidate.json` yoksa pozisyon büyüklüğü veya risk onayı üretmez; politika yokluğunda HOLD verir. Politika değerleri kullanıcı tarafından belirlenmeden varsayılan risk limitleri uydurulmaz.
+- Independent Audit Agent: kaynak revizyonu, hedef zaman damgası, varlık dosyaları ve önceki ajanların canlı yetkisi kapalı güvenlik bayraklarını yeniden denetler. Uyuşmazlıkta VETO verir.
+
+Faz 4 de yalnız araştırma ortamındadır. Risk Agent emir vermez, canlı pozisyon yönetmez ve üretim sistemine erişmez.
