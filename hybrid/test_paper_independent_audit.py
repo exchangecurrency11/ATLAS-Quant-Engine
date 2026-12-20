@@ -30,10 +30,9 @@ class IndependentAuditTests(unittest.TestCase):
     def test_replays_stop_first_and_rejects_missing_hour(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder); snap=root/"forward"/"snapshots"; snap.mkdir(parents=True)
-            # First candle is quiet, second hits both stop and target: stop wins.
+            # The entry candle touches both stop and target: stop wins.
             candles=[
-                ("2026-01-01T02-00Z.json","2026-01-01T03:00:00Z",{"open":100,"high":100.2,"low":99.8,"close":100}),
-                ("2026-01-01T03-00Z.json","2026-01-01T04:00:00Z",{"open":100,"high":101.1,"low":98.9,"close":100}),
+                ("2026-01-01T02-00Z.json","2026-01-01T03:00:00Z",{"open":100,"high":101.1,"low":98.9,"close":100}),
             ]
             for name,close,candle in candles:
                 doc={"status":"VERIFIED_PAPER_OBSERVATION","brokerOrders":False,"productionSystemModified":False,
