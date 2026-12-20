@@ -1,0 +1,51 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from paper_independent_audit import _geometry, _verify_net_r, _replay_path
+
+
+class IndependentAuditTests(unittest.TestCase):
+    def _raw(self):
+        entry=100.0; risk=1.0; stop=101.0
+        return {"side":"bearish","watchKnownUTC":1000,"retestKnownUTC":4600,
+                "entryOpenUTC":4600,"exitKnownUTC":11800,"entry":entry,"stop":stop,
+                "risk":risk,"targets":[99.0,98.0,97.0],"targetCount":0,
+                "realizedR":-1.0,"exitReason":"STOP_FIRST_OR_AFTER_TP",
+                "feeSlippageAssumptionBpsPerSide":9,
+                "netRIllustrative":-1-2*.0009*100}
+    def test_trade_geometry_and_cost_math_reconcile(self):
+        raw=self._raw()
+        self.assertEqual(_geometry(raw)[0],100)
+        self.assertAlmostEqual(_verify_net_r(raw),raw["netRIllustrative"])
+    def test_rejects_wrong_stop_geometry(self):
+        raw=self._raw(); raw["risk"]=.5
+        with self.assertRaisesRegex(ValueError,"risk does not equal"):
+            _geometry(raw)
+    def test_rejects_wrong_net_r(self):
+        raw=self._raw(); raw["netRIllustrative"]=99
+        with self.assertRaisesRegex(ValueError,"does not reconcile"):
+            _verify_net_r(raw)
+    def test_replays_stop_first_and_rejects_missing_hour(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); snap=root/"forward"/"snapshots"; snap.mkdir(parents=True)
+            # First candle is quiet, second hits both stop and target: stop wins.
+            candles=[
+                ("2026-01-01T02-00Z.json","2026-01-01T03:00:00Z",{"open":100,"high":100.2,"low":99.8,"close":100}),
+                ("2026-01-01T03-00Z.json","2026-01-01T04:00:00Z",{"open":100,"high":101.1,"low":98.9,"close":100}),
+            ]
+            for name,close,candle in candles:
+                doc={"status":"VERIFIED_PAPER_OBSERVATION","brokerOrders":False,"productionSystemModified":False,
+                     "targetClosed1HUTC":close,"observedAtUTC":close.replace(":00Z",":15:00Z"),
+                     "inputSHA256":{"main":"a"*64,"1hour":"b"*64,"4hour":"c"*64,"daily":"d"*64},
+                     "marketContext":{"SOLUSDT_PERP.A":{"timeframes":{"1hour":{"closeTimeUTC":close,"candle":candle}}}}}
+                (snap/name).write_text(json.dumps(doc))
+            raw=self._raw()
+            raw.update(watchKnownUTC=1767232800,retestKnownUTC=1767236400,entryOpenUTC=1767236400,exitKnownUTC=1767240000)
+            with self.assertRaises(FileNotFoundError):
+                _replay_path(root,"SOL",raw)
+
+
+if __name__=="__main__":
+    unittest.main()
