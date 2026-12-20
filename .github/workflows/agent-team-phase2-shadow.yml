@@ -25,6 +25,14 @@ jobs:
           ref: feat/agent-team-phase2-shared-memory
           persist-credentials: false
 
+      - name: Restore persistent Agent Team memory
+        uses: actions/cache/restore@v4
+        with:
+          path: hybrid/agent-memory/agent_memory.sqlite3
+          key: atlas-agent-memory-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            atlas-agent-memory-${{ github.ref_name }}-
+
       - name: Run complete hybrid and agent test suite
         working-directory: hybrid
         run: python3 -m unittest -v
@@ -90,7 +98,7 @@ jobs:
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
             python3 analysis_agents.py --dest "$dest"
             python3 risk_audit.py --dest "$dest" --revision "$actual"
-            python3 agent_orchestrator.py --dest "$dest" --revision "$actual"
+            python3 agent_orchestrator.py --dest "$dest" --revision "$actual" --memory-path agent-memory/agent_memory.sqlite3
           done
 
       - name: Publish read-only run summary
@@ -134,11 +142,20 @@ jobs:
                   f.write("- Live permission: disabled\n")
           PY
 
+      - name: Save persistent Agent Team memory
+        if: always() && hashFiles('hybrid/agent-memory/agent_memory.sqlite3') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: hybrid/agent-memory/agent_memory.sqlite3
+          key: atlas-agent-memory-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Store Agent Team shadow artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: atlas-agent-team-phase3-${{ github.run_id }}-${{ github.run_attempt }}
-          path: hybrid/phase2_result/
+          path: |
+            hybrid/phase2_result/
+            hybrid/agent-memory/
           if-no-files-found: warn
           retention-days: 90
