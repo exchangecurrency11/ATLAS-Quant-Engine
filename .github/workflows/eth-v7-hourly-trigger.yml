@@ -30,15 +30,23 @@ jobs:
   eth-paper:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 27
     steps:
       - name: Guard last closed UTC hour observation window
         id: timing
         shell: bash
         run: |
           set -euo pipefail
+          intended="$(date -u +%Y-%m-%dT%H-00Z)"
           minute="$(date -u +%M)"
-          if (( 10#$minute < 12 || 10#$minute > 58 )); then
+          if (( 10#$minute < 12 )); then
+            second="$(date -u +%S)"
+            delay=$(( (12 - 10#$minute) * 60 - 10#$second + 5 ))
+            echo "Early wake: waiting ${delay}s for ${intended} observation window"
+            sleep "$delay"
+          fi
+          minute="$(date -u +%M)"
+          if [[ "$(date -u +%Y-%m-%dT%H-00Z)" != "$intended" ]] || (( 10#$minute < 12 || 10#$minute > 58 )); then
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "SCHEDULE_DELAY: no ETH live paper observation for this attempt"
           else

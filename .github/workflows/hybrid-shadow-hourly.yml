@@ -17,7 +17,7 @@ concurrency:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Checkout tested isolated hybrid code
         uses: actions/checkout@v5
@@ -33,7 +33,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 shadow.py --out hourly_result
+          target="$(date -u +%Y-%m-%dT%H:00:00Z)"
+          for attempt in 1 2 3 4 5; do
+            python3 shadow.py --target "$target" --out hourly_result
+            if python3 -c 'import json,sys; from pathlib import Path; d=json.loads(next(Path("hourly_result").glob("*/health.json")).read_text()); sys.exit(0 if all(v=="READY" for v in d["health"].values()) and all(d["v9OhlcvDifferences"].get(a) is not None for a in d["health"]) else 1)'; then
+              break
+            fi
+            [[ "$attempt" == 5 || "$(date -u +%Y-%m-%dT%H:00:00Z)" != "$target" ]] && break
+            sleep 45
+            [[ "$(date -u +%Y-%m-%dT%H:00:00Z)" == "$target" ]] || break
+          done
           python3 - <<'PY'
           import json, os
           from pathlib import Path
