@@ -120,9 +120,26 @@ def compare(data, asset, rows, t):
     return diffs
 
 
+def indicator_compare(data, asset, rows, t):
+    # V9 may seed EMA with different history. Report numeric deltas;
+    # no indicator or signal equivalence is assumed.
+    if epoch(data["v9"]["closed1HUTC"]) != t:
+        raise ValueError("stale reference")
+    result = {}
+    for label, row in rows.items():
+        ref = data["v9"]["assets"][asset+"USDT"][label]
+        require(epoch(ref["closedAtUTC"]) == epoch(row["closeUTC"]), "reference time")
+        result[label] = {}
+        for key,value in row["indicators"].items():
+            other = ref.get(key)
+            result[label][key] = (value-other if type(other) in (int,float)
+                                  and math.isfinite(other) else None)
+    return result
+
+
 def build(data,t):
     require(t%3600 == 0, "hour boundary required")
-    assets,health,comparison = {},{},{}
+    assets,health,comparison,indicator_deltas = {},{},{},{}
     for a in ASSETS:
         try:
             assets[a] = read_asset(data,a,t)
@@ -132,10 +149,12 @@ def build(data,t):
             continue
         try:
             comparison[a] = compare(data,a,assets[a],t)
+            indicator_deltas[a] = indicator_compare(data,a,assets[a],t)
         except (LookupError,TypeError,ValueError,AttributeError,OverflowError):
             comparison[a] = None
+            indicator_deltas[a] = None
     return dict(mode="SHADOW_ONLY",targetUTC=t,health=health,
-                availablePairs=list(combinations(assets,2)),v9OhlcvDifferences=comparison),assets
+                availablePairs=list(combinations(assets,2)),v9OhlcvDifferences=comparison, v9IndicatorDeltas=indicator_deltas),assets
 
 
 if __name__ == "__main__":

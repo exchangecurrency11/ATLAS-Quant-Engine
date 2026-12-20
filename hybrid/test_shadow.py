@@ -58,3 +58,20 @@ class ShadowTest(unittest.TestCase):
         rows=self.d["prices"]["results"]
         rows.append(rows[0])
         self.check("ETH","SOL")
+
+    def test_v9_comparison(self):
+        from copy import deepcopy
+        reference = {"status":"V9_HOURLY_OBSERVATION_VERIFIED_PAPER_CONTEXT_ONLY",
+                     "closed1HUTC": T, "assets":{}}
+        self.d["v9"] = reference
+        _, assets = build(self.d,T)
+        for asset,frames in assets.items():
+            reference["assets"][asset+"USDT"] = {
+                label:dict(closedAtUTC=row["closeUTC"],OHLCV=deepcopy(row["OHLCV"]),
+                           **row["indicators"]) for label,row in frames.items()}
+        reference["assets"]["ETHUSDT"]["1H"]["EMA200"] = 3
+        reference["assets"]["SOLUSDT"]["1H"]["OHLCV"]["volume"] = 6
+        summary,_ = build(self.d,T)
+        self.assertEqual(summary["v9OhlcvDifferences"]["BTC"]["1H"],[])
+        self.assertEqual(summary["v9OhlcvDifferences"]["SOL"]["1H"],["volume"])
+        self.assertEqual(summary["v9IndicatorDeltas"]["ETH"]["1H"]["EMA200"],-1)
