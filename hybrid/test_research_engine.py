@@ -61,6 +61,20 @@ class Phase5Tests(unittest.TestCase):
         self.assertFalse(result["productionChange"])
         self.assertIn(result["status"],("HOLDOUT_IMPROVEMENT_OBSERVED","REJECTED_OR_INCONCLUSIVE"))
 
+
+    def test_research_reports_paper_outcome_inventory_without_promoting_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest=Path(folder)
+            (dest/"paper_exit_inventory.json").write_text(json.dumps({
+                "mode":"IMMUTABLE_PAPER_EXIT_INVENTORY",
+                "validatedHypotheticalExitCount":3,
+                "countsByAssetAndVariant":{"BTC":{"V4_baseline":1},"ETH":{},"SOL":{}},
+                "researchDatasetCreated":False
+            }))
+            result=research_agent(dest)
+        self.assertEqual(result["paperOutcomeEvidence"]["validatedHypotheticalExitCount"],3)
+        self.assertFalse(result["paperOutcomeEvidence"]["researchDatasetCreated"])
+
     def test_full_pipeline_without_dataset_stays_blocked(self):
         with tempfile.TemporaryDirectory() as folder:
             dest=Path(folder)
