@@ -16,7 +16,7 @@ from research_engine import run as run_phase5
 
 ROLE_STATUS = {
     "data": "IMPLEMENTED", "health": "IMPLEMENTED", "repair": "IMPLEMENTED",
-    "smc": "IMPLEMENTED", "trend": "IMPLEMENTED", "macro": "PARTIAL",
+    "smc": "IMPLEMENTED", "trend": "IMPLEMENTED", "macro": "IMPLEMENTED",
     "research": "IMPLEMENTED", "backtest": "IMPLEMENTED",
     "optimizer": "IMPLEMENTED", "risk": "IMPLEMENTED",
     "audit": "IMPLEMENTED", "supervisor": "IMPLEMENTED",
@@ -107,6 +107,7 @@ def run(dest, revision, memory_path=None):
             limitations=["No entry signal authority"],correlation_id=run_id))
         messages.append(make_message("audit","risk",asset,"MULTI","GOVERNANCE_HANDOFF",
             {"auditStatus":governance["independentAuditAgent"]["status"],
+        "macroStatus":analysis["macroAgent"]["status"],
              "failedChecks":governance["independentAuditAgent"]["failedChecks"]},
             evidence=[{"source":"risk_audit.json","section":"independentAuditAgent"}],
             correlation_id=run_id))
@@ -137,8 +138,9 @@ def run(dest, revision, memory_path=None):
     all_ready=all(health.get("health",{}).get(a)=="READY" for a in ("BTC","ETH","SOL"))
     audit_ok=governance["independentAuditAgent"]["status"]=="PASS_RESEARCH_ONLY"
     risk_ok=governance["riskAgent"]["status"]=="PASS_RESEARCH_ONLY"
+    macro_ok=analysis["macroAgent"]["status"]=="CONTEXT_ONLY"
     conflicts=[a for a in ("BTC","ETH","SOL") if analysis["trendAgent"][a]["alignment"]=="CONFLICT"]
-    decision="HOLD" if incomplete or not all_ready or not audit_ok or not risk_ok or conflicts else "RESEARCH_ONLY_REVIEW"
+    decision="HOLD" if incomplete or not all_ready or not audit_ok or not risk_ok or not macro_ok or conflicts else "RESEARCH_ONLY_REVIEW"
     report={
         "schemaVersion":2,"runId":run_id,"targetUTC":target,
         "mode":"RESEARCH_ONLY_AGENT_TEAM",
