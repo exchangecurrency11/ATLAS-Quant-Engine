@@ -1,4 +1,4 @@
-name: ATLAS Agent Team Phase 3 shadow integration (READ ONLY)
+name: ATLAS Agent Team integrated shadow run (READ ONLY)
 on:
   push:
     branches: [feat/agent-team-phase2-shared-memory]
@@ -96,8 +96,6 @@ jobs:
             python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
-            python3 analysis_agents.py --dest "$dest"
-            python3 risk_audit.py --dest "$dest" --revision "$actual"
             python3 agent_orchestrator.py --dest "$dest" --revision "$actual" --memory-path agent-memory/agent_memory.sqlite3
           done
 
@@ -130,6 +128,15 @@ jobs:
                       f.write(f"- {a}: SMC {d['smcAgent'][a]['status']}; trend {d['trendAgent'][a]['alignment']}\n")
                   f.write(f"- Macro: {d['macroAgent']['status']}\n")
                   f.write("- Trade signal authority: disabled\n")
+              for p in Path("phase2_result").glob("*/agent_team_report.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Agent Orchestrator\\n")
+                  f.write(f"- Registered roles: {len(d['agents'])}\\n")
+                  f.write(f"- Messages accepted: {d['messagesAccepted']}\\n")
+                  f.write(f"- Cross-review conflicts: {', '.join(d['crossReviewConflicts']) or 'none'}\\n")
+                  f.write(f"- Supervisor decision: {d['supervisorDecision']}\\n")
+                  f.write(f"- Incomplete roles: {', '.join(d['incompleteRoles'])}\\n")
+                  f.write("- Live permission: disabled\\n")
               for p in Path("phase2_result").glob("*/risk_audit.json"):
                   d=json.loads(p.read_text())
                   f.write("\n## Phase 4 independent risk and audit\n")
@@ -153,7 +160,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: atlas-agent-team-phase3-${{ github.run_id }}-${{ github.run_attempt }}
+          name: atlas-agent-team-integrated-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             hybrid/phase2_result/
             hybrid/agent-memory/
