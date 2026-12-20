@@ -128,11 +128,10 @@ def run(dest, revision, memory_path=None):
         {"status":analysis["macroAgent"]["status"],"bias":analysis["macroAgent"].get("bias","UNKNOWN")},
         evidence=[{"source":"analysis_agents.json","section":"macroAgent"}],
         limitations=["No live macro provider configured"],correlation_id=run_id))
-    for agent in ("research","backtest","optimizer"):
-        messages.append(make_message("supervisor",agent,"ALL","NA","TASK_BLOCKED",
-            {"status":"NOT_READY","reason":"Phase 5 implementation and validated research inputs are required"},
-            limitations=["No fabricated research or performance claims"],correlation_id=run_id))
-
+    messages.append(make_message("supervisor","research","ALL","NA","RESEARCH_TASK",
+        {"incidentCount":len(_load(dest/"incident_memory.json").get("incidents",[])),
+         "trendConflicts":[a for a in ("BTC","ETH","SOL") if analysis["trendAgent"][a]["alignment"]=="CONFLICT"]},
+        limitations=["Research must produce falsifiable, untested hypotheses only"],correlation_id=run_id))
     accepted=_emit(store,run_id,messages)
     incomplete=[a for a in AGENTS if ROLE_STATUS[a] in ("SCAFFOLD_ONLY","PARTIAL")]
     all_ready=all(health.get("health",{}).get(a)=="READY" for a in ("BTC","ETH","SOL"))
