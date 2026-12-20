@@ -98,3 +98,10 @@ Macro source collection note: `macro_feed.py` is an optional diagnostic collecto
 ## ATLAS Agent Team · Faz 6 human-review gate
 
 `phase6_evaluator.py` checks for a complete source-pinned replay, optimizer holdout improvement, consistent dataset hash, explicit Risk pass, independent Audit pass, available point-in-time Macro context, no unresolved SMC/Trend conflicts, all roles complete, and at least 24 distinct shadow runs with all three assets data-ready and independently audited. Missing any prerequisite returns `BLOCKED`. Passing only means eligible for a separate human review; it does not merge, deploy, alter V7/V9.2 or enable live trading.
+
+
+## Paper outcome inventory and learning boundary
+
+`paper_exit_inventory.py` scans immutable BTC/SOL and ETH forward-observation archives, verifies the observation status, no-order/no-production-change flags, timestamp window, source hashes and ETH cross-timeframe reconciliation, then records each close-confirmed hypothetical exit with its raw fields and snapshot SHA-256. It is run before Research orchestration in the isolated shadow workflow.
+
+These records are explicitly classified as hypothetical paper exits, not broker fills. Illustrative R, reconstructed next-open prices and unverified funding/slippage are not promoted into the Phase 5 closed-trade dataset. Research receives the inventory counts and provenance as context, while Backtest remains blocked until a separate source-pinned dataset has complete entry/exit prices, timing and decomposed costs. This prevents the system from learning from invented or mislabelled execution data.
