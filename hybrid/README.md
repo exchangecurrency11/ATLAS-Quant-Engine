@@ -93,3 +93,8 @@ The existing 168-hour `backtest_audit.json` is a recorded paper-exit audit, not 
 
 
 Macro source collection note: `macro_feed.py` is an optional diagnostic collector, not part of the hourly production-like shadow gate. The GitHub runner currently timed out on FRED requests and received GDELT HTTP 429, and those sources do not provide reliable point-in-time release timestamps for every hourly decision. Therefore Macro remains marked PARTIAL, and the hourly Supervisor holds when a valid, pre-target `macro_context.json` is unavailable. We deliberately do not label delayed or post-close macro data as verified.
+
+
+## ATLAS Agent Team · Faz 6 human-review gate
+
+`phase6_evaluator.py` checks for a complete source-pinned replay, optimizer holdout improvement, consistent dataset hash, explicit Risk pass, independent Audit pass, available point-in-time Macro context, no unresolved SMC/Trend conflicts, all roles complete, and at least 24 distinct shadow runs with all three assets data-ready and independently audited. Missing any prerequisite returns `BLOCKED`. Passing only means eligible for a separate human review; it does not merge, deploy, alter V7/V9.2 or enable live trading.
