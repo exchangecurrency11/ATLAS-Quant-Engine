@@ -96,7 +96,6 @@ jobs:
             python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
-            timeout 45s python3 macro_feed.py --dest "$dest" || echo "Macro context collection timed out; Macro Agent will report unavailable"
             python3 agent_orchestrator.py --dest "$dest" --revision "$actual" --memory-path agent-memory/agent_memory.sqlite3
           done
 
