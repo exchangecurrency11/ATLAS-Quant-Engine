@@ -128,6 +128,13 @@ jobs:
                       f.write(f"- {a}: SMC {d['smcAgent'][a]['status']}; trend {d['trendAgent'][a]['alignment']}\n")
                   f.write(f"- Macro: {d['macroAgent']['status']}\n")
                   f.write("- Trade signal authority: disabled\n")
+              for p in Path("phase2_result").glob("*/phase5_report.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Phase 5 Research / Backtest / Optimizer\\n")
+                  f.write(f"- Research: {d['research']}\\n")
+                  f.write(f"- Backtest: {d['backtest']}\\n")
+                  f.write(f"- Optimizer: {d['optimizer']}\\n")
+                  f.write("- Production change: disabled\\n")
               for p in Path("phase2_result").glob("*/agent_team_report.json"):
                   d=json.loads(p.read_text())
                   f.write("\\n## Agent Orchestrator\\n")
