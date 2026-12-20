@@ -1,0 +1,24 @@
+name: ATLAS Agent Team Phase 2 isolated tests
+on:
+  push:
+    branches: [feat/agent-team-phase2-shared-memory]
+    paths:
+      - "hybrid/shared_memory.py"
+      - "hybrid/test_shared_memory.py"
+      - ".github/workflows/agent-team-phase2-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shared-memory-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Run existing Phase 1 and Phase 2 unit tests
+        working-directory: hybrid
+        run: python3 -m unittest -v
