@@ -107,7 +107,7 @@ def draw_asset_map(asset,data,out):
 
 
 def draw_dashboard(report,out):
-    assets=report["assets"]; W,H=1500,720
+    assets=report["assets"]; W,H=1500,830
     p=base_svg(W,H,"ATLAS QUANT ENGINE // MARKET CLOSE DASHBOARD",
        f"BTC · ETH · SOL | 4H close {report['asOf4HCloseTSI']} | Daily close {report['asOfDailyCloseTSI']} | verified commentary, not an entry signal")
     cards=[("BTC","#f4c76b"),("ETH","#8b9cff"),("SOL","#b69cff")]
@@ -151,8 +151,17 @@ def draw_dashboard(report,out):
             p += [svg_text(x+22,yy0,f'{z["kind"].replace("_"," ").upper()} {fmt(z["level"])}',11,GOLD,600)]
             yy0+=25
         if yy0==472:p += [svg_text(x+22,yy0,"No active candidate zones returned",11,MUTED)]
-    p += [rect(40,665,1410,34,"#172438",rx=8),
-          svg_text(58,688,"DATA POLICY: only timestamp-aligned, verified source outputs are drawn · OB/FVG are OHLCV heuristics · chart liquidity ≠ order-book orders",11,MUTED),
+    sol_price=assets["SOL"]["timeframes"]["4hour"]["OHLCV"]["close"]
+    p += [rect(40,665,1410,104,"#172438",rx=12),
+          svg_text(60,695,"SOL 10x RISK LENS",14,GOLD,750),
+          svg_text(60,722,f"Reference price {fmt(sol_price)} USDT · illustrative sensitivity, not an entry signal",11,MUTED)]
+    for i,(move,loss) in enumerate(((0.5,5),(1,10),(2,20),(5,50))):
+        x=520+i*220
+        p += [rect(x,684,194,62,"#202c40",rx=9),
+              svg_text(x+97,708,f"{move:g}% adverse move",12,TEXT,650,"middle"),
+              svg_text(x+97,733,f"≈ -{loss}% margin",15,RED,750,"middle")]
+    p += [rect(40,785,1410,30,"#111b2b",rx=8),
+          svg_text(58,805,"DATA POLICY: timestamp-aligned verified outputs only · OB/FVG are OHLCV heuristics · liquidity ≠ live order-book orders · leverage excludes fees/funding/slippage",10,MUTED),
           "</svg>"]
     out.parent.mkdir(parents=True,exist_ok=True); out.write_text("\n".join(p),encoding="utf-8")
 
