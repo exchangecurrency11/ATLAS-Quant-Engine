@@ -30,42 +30,64 @@ def digest(path):
 
 
 def research_agent(dest):
-    analysis=load(dest/"analysis_agents.json")
     incidents=load(dest/"incident_memory.json")
     paper_exits=load(dest/"paper_exit_inventory.json")
     outcome_review=load(dest/"paper_outcome_review.json")
+    independent=load(dest/"independent_audit.json")
+    learning=load(dest/"learning_review.json")
     hypotheses=[]
-    for asset in ASSETS:
-        trend=analysis.get("trendAgent",{}).get(asset,{})
-        if trend.get("alignment")=="CONFLICT":
+    audit_ok=(independent.get("mode")=="INDEPENDENT_PAPER_OUTCOME_AUDIT"
+              and learning.get("mode")=="VARIANT_ISOLATED_PAPER_LEARNING"
+              and learning.get("sourceRevision")==independent.get("sourceRevision"))
+    if audit_ok and learning.get("status")=="CANDIDATES_FOR_FUTURE_PAPER_TEST":
+        for candidate in learning.get("candidateHypotheses",[]):
+            if candidate.get("status")!="EXPLORATORY_CANDIDATE_NOT_A_STRATEGY_RULE":
+                continue
             spec={
-                "asset":asset,
-                "hypothesis":"Filtering directional entries when Daily/4H/1H trend context conflicts may reduce adverse trades.",
-                "rule":{"field":"trendAgreementScore","operator":">=","proposedThreshold":2},
-                "mechanism":"Require stronger multi-timeframe directional agreement before admitting a directional setup.",
-                "invalidation":"Reject if untouched holdout net expectancy does not improve after costs or drawdown worsens materially.",
-                "evidence":{"source":"analysis_agents.json","observedAlignment":"CONFLICT"},
+                "asset":"MULTI_ASSET" if candidate.get("variant") else "UNSPECIFIED",
+                "variant":candidate.get("variant"),
+                "hypothesis":f"{candidate.get('feature')} showed a repeated exploratory association with illustrative net R in chronological train and validation segments.",
+                "feature":candidate.get("feature"),
+                "evidence":{
+                    "source":"independent_audit.json + learning_review.json",
+                    "sourceRevision":independent.get("sourceRevision"),
+                    "trainingSpearmanRho":candidate.get("trainingSpearmanRho"),
+                    "validationSpearmanRho":candidate.get("validationSpearmanRho"),
+                },
+                "requiredNextStep":candidate.get("requiredNextStep"),
                 "status":"CANDIDATE_UNTESTED",
+                "productionChange":False,
             }
             canonical=json.dumps(spec,sort_keys=True,ensure_ascii=False)
             spec["hypothesisId"]=hashlib.sha256(canonical.encode()).hexdigest()[:20]
             hypotheses.append(spec)
+    variant_counts=independent.get("byVariant",{}) if audit_ok else {}
+    enough_sample=any(v.get("independentlyVerifiedOutcomes",0)>=50 for v in variant_counts.values())
+    status=("CANDIDATES_CREATED" if hypotheses else
+            "NO_HYPOTHESIS_NO_REPLICATED_ASSOCIATION" if enough_sample else
+            "NO_HYPOTHESIS_INSUFFICIENT_VERIFIED_OUTCOMES")
     result={
-        "schemaVersion":1,"mode":"EVIDENCE_GATED_RESEARCH",
-        "status":"CANDIDATES_CREATED" if hypotheses else "NO_HYPOTHESIS",
-        "hypotheses":hypotheses,
+        "schemaVersion":2,"mode":"INDEPENDENT_EVIDENCE_GATED_RESEARCH",
+        "status":status,"hypotheses":hypotheses,
         "incidentCount":len(incidents.get("incidents",[])),
         "paperOutcomeEvidence":{
             "inventoryStatus":paper_exits.get("mode","UNAVAILABLE"),
             "validatedHypotheticalExitCount":paper_exits.get("validatedHypotheticalExitCount",0),
             "countsByAssetAndVariant":paper_exits.get("countsByAssetAndVariant",{}),
+            "independentAuditStatus":independent.get("mode","UNAVAILABLE"),
+            "independentlyReplayedVariantOutcomes":independent.get("independentlyReplayedVariantOutcomes",0),
+            "rejectedRecords":independent.get("rejectedRecords"),
+            "learningStatus":learning.get("status","UNAVAILABLE"),
+            "learningCountsByVariant":{
+                k:v.get("independentlyVerifiedOutcomes",0)
+                for k,v in learning.get("byVariant",{}).items()
+            },
             "researchDatasetCreated":False,
             "outcomeReviewStatus":outcome_review.get("learningStatus","UNAVAILABLE"),
             "uniqueHypotheticalOutcomes":outcome_review.get("uniqueHypotheticalOutcomes",0),
-            "byAsset":outcome_review.get("byAsset",{}),
-            "interpretation":"Deduplicated exploratory outcomes only; not executed fills or a validated backtest dataset."
+            "interpretation":"Research hypotheses may only originate from independently replayed, variant-isolated learning candidates.",
         },
-        "warning":"Observed context creates a testable hypothesis, not proof of causation or performance.",
+        "warning":"Hypotheses are exploratory; no rule, threshold, signal or production parameter is changed.",
     }
     (dest/"research_hypotheses.json").write_text(
         json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
@@ -213,8 +235,8 @@ def optimizer_agent(dest, backtest):
 
 def run(dest, revision):
     dest=Path(dest)
-    research=research_agent(dest)
     learning=run_learning(dest)
+    research=research_agent(dest)
     backtest=backtest_agent(dest,revision)
     optimizer=optimizer_agent(dest,backtest)
     report={"mode":"PHASE5_RESEARCH_BACKTEST_OPTIMIZER",
