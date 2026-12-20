@@ -69,7 +69,8 @@ def run(dest, revision, memory_path=None):
         ("smc",analysis["smcAgent"]),("trend",analysis["trendAgent"]),
         ("macro",analysis["macroAgent"]),("risk",governance["riskAgent"]),
         ("audit",{"phase1":phase1_audit,"independent":governance["independentAuditAgent"]}),
-        ("research",_load(dest/"research_hypotheses.json")),
+        ("research",{"hypotheses":_load(dest/"research_hypotheses.json"),
+                     "paperOutcomeEvidence":_load(dest/"paper_exit_inventory.json")}),
         ("backtest",_load(dest/"backtest_result.json")),
         ("optimizer",_load(dest/"optimizer_result.json")),
     ):
@@ -118,7 +119,8 @@ def run(dest, revision, memory_path=None):
             limitations=["No order or live permission"],correlation_id=run_id))
 
     messages.append(make_message("research","backtest","ALL","NA","HYPOTHESIS_HANDOFF",
-        {"status":phase5["research"],"hypotheses":len(_load(dest/"research_hypotheses.json").get("hypotheses",[]))},
+        {"status":phase5["research"],"hypotheses":len(_load(dest/"research_hypotheses.json").get("hypotheses",[])),
+         "paperExits":_load(dest/"paper_exit_inventory.json").get("validatedHypotheticalExitCount",0)},
         evidence=[{"source":"research_hypotheses.json"}],correlation_id=run_id))
     messages.append(make_message("backtest","optimizer","ALL","NA","BACKTEST_HANDOFF",
         {"status":phase5["backtest"]},evidence=[{"source":"backtest_result.json"}],correlation_id=run_id))
