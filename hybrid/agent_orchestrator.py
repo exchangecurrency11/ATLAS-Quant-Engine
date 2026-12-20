@@ -12,12 +12,13 @@ from agent_protocol import AGENTS, make_message, validate_message
 from shared_memory_store import SharedMemoryStore
 from analysis_agents import run as run_analysis
 from risk_audit import run as run_risk_audit
+from research_engine import run as run_phase5
 
 ROLE_STATUS = {
     "data": "IMPLEMENTED", "health": "IMPLEMENTED", "repair": "IMPLEMENTED",
     "smc": "IMPLEMENTED", "trend": "IMPLEMENTED", "macro": "PARTIAL",
-    "research": "SCAFFOLD_ONLY", "backtest": "SCAFFOLD_ONLY",
-    "optimizer": "SCAFFOLD_ONLY", "risk": "IMPLEMENTED",
+    "research": "IMPLEMENTED", "backtest": "IMPLEMENTED",
+    "optimizer": "IMPLEMENTED", "risk": "IMPLEMENTED",
     "audit": "IMPLEMENTED", "supervisor": "IMPLEMENTED",
 }
 
@@ -56,6 +57,7 @@ def run(dest, revision, memory_path=None):
     phase1=_load(dest/"agent_decisions.json")
     analysis=run_analysis(dest)
     governance=run_risk_audit(dest,revision)
+    phase5=run_phase5(dest,revision)
     phase1_health=phase1.get("healthAgent",{})
     phase1_repair=phase1.get("repairAgent",{})
     phase1_audit=phase1.get("auditAgent",{})
@@ -66,6 +68,9 @@ def run(dest, revision, memory_path=None):
         ("smc",analysis["smcAgent"]),("trend",analysis["trendAgent"]),
         ("macro",analysis["macroAgent"]),("risk",governance["riskAgent"]),
         ("audit",{"phase1":phase1_audit,"independent":governance["independentAuditAgent"]}),
+        ("research",_load(dest/"research_hypotheses.json")),
+        ("backtest",_load(dest/"backtest_result.json")),
+        ("optimizer",_load(dest/"optimizer_result.json")),
     ):
         store.append(run_id,"agent_result",agent,"ALL",payload,int(time.time()))
 
@@ -110,6 +115,14 @@ def run(dest, revision, memory_path=None):
             evidence=[{"source":"risk_audit.json","section":"riskAgent"}],
             limitations=["No order or live permission"],correlation_id=run_id))
 
+    messages.append(make_message("research","backtest","ALL","NA","HYPOTHESIS_HANDOFF",
+        {"status":phase5["research"],"hypotheses":len(_load(dest/"research_hypotheses.json").get("hypotheses",[]))},
+        evidence=[{"source":"research_hypotheses.json"}],correlation_id=run_id))
+    messages.append(make_message("backtest","optimizer","ALL","NA","BACKTEST_HANDOFF",
+        {"status":phase5["backtest"]},evidence=[{"source":"backtest_result.json"}],correlation_id=run_id))
+    messages.append(make_message("optimizer","supervisor","ALL","NA","OPTIMIZATION_REPORT",
+        {"status":phase5["optimizer"]},evidence=[{"source":"optimizer_result.json"}],
+        limitations=["No production changes"],correlation_id=run_id))
     messages.append(make_message("macro","supervisor","ALL","NA","MACRO_STATUS",
         {"status":analysis["macroAgent"]["status"],"bias":analysis["macroAgent"].get("bias","UNKNOWN")},
         evidence=[{"source":"analysis_agents.json","section":"macroAgent"}],
@@ -133,6 +146,8 @@ def run(dest, revision, memory_path=None):
         "messagesCreated":len(messages),"messagesAccepted":len(accepted),
         "crossReviewConflicts":conflicts,"riskStatus":governance["riskAgent"]["status"],
         "auditStatus":governance["independentAuditAgent"]["status"],
+        "researchStatus":phase5["research"],"backtestStatus":phase5["backtest"],
+        "optimizerStatus":phase5["optimizer"],
         "supervisorDecision":decision,"incompleteRoles":incomplete,
         "decisionAuthority":{"signals":False,"orders":False,"alerts":False,
                              "productionWrites":False,"livePermission":False}
