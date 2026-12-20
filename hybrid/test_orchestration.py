@@ -41,5 +41,52 @@ class SharedMemoryStoreTests(unittest.TestCase):
             self.assertTrue(exported.exists())
 
 
+class OrchestratorIntegrationTests(unittest.TestCase):
+    def fixture(self, root):
+        dest=root/"snapshot"
+        dest.mkdir()
+        target=1000
+        (dest/"health.json").write_text(json.dumps({
+            "targetUTC":target,"health":{"BTC":"READY","ETH":"READY","SOL":"READY"}
+        }))
+        (dest/"shared_memory.json").write_text(json.dumps({
+            "targetUTC":target,"sourceRevision":"a"*40,
+            "decisionContext":{"productionChanged":False,"sendsAlerts":False,
+                "executesOrders":False,"livePermission":False}
+        }))
+        phase1={
+            "targetUTC":target,"productionChanged":False,"sendsAlerts":False,"executesOrders":False,
+            "healthAgent":{},"repairAgent":{},"auditAgent":{}
+        }
+        for asset in ("BTC","ETH","SOL"):
+            phase1["healthAgent"][asset]={"status":"READY","referenceStatus":"MATCH"}
+            phase1["repairAgent"][asset]={"status":"NO_KNOWN_REPAIR_NEEDED","suggestedAction":"Continue"}
+            (dest/(asset+".json")).write_text(json.dumps({
+                "asset":asset,"targetUTC":target,"status":"READY","frames":{
+                    tf:{"closeUTC":str(target),"indicators":{
+                        "EMA20":3,"EMA50":2,"EMA200":1,"RSI14":55,"MACDHistogram":1
+                    },"structureEvents":[{"event":"BOS","direction":"bullish","at":1,"brokenLevel":1}]}
+                    for tf in ("Daily","4H","1H")
+                }
+            }))
+        (dest/"agent_decisions.json").write_text(json.dumps(phase1))
+        return dest
+
+    def test_full_run_routes_reviews_and_holds_safely(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            dest=self.fixture(root)
+            db=root/"persistent"/"agent_memory.sqlite3"
+            report=run(dest,"a"*40,db)
+            events=SharedMemoryStore(db).history(limit=200)
+        self.assertEqual(len(report["agents"]),12)
+        self.assertGreaterEqual(report["messagesAccepted"],25)
+        self.assertEqual(report["supervisorDecision"],"HOLD")
+        self.assertIn("research",report["incompleteRoles"])
+        self.assertFalse(report["decisionAuthority"]["livePermission"])
+        self.assertTrue(any(e["eventType"]=="agent_message" for e in events))
+        self.assertTrue(any(e["agent"]=="supervisor" for e in events))
+
+
 if __name__=="__main__":
     unittest.main()
