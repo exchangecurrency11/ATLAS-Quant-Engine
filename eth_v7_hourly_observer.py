@@ -168,7 +168,11 @@ def reconcile(base,sub,seconds):
         }
         for k,v in expected.items():
             if not same_price(float(v),float(candle[k])):
-                raise ValueError("Binance ETH timeframe OHLCV divergence "+str(seconds)+" "+k)
+                delta=abs(v-candle[k])
+                raise ValueError(
+                    f"ETH timeframe OHLCV divergence {seconds} {k} openUTC={iso(t)} "
+                    f"from1H={v:.14g} reported={candle[k]:.14g} "
+                    f"absDiff={delta:.12g} limit={max(1e-6,abs(v)*2e-6):.12g}")
         checked+=1
     return checked
 
@@ -210,6 +214,7 @@ def context_for_eth(h,f,d,target):
         votes[tf]=direction
         prior=candles[-2]["v"]
         rows[tf]={
+            "structureData":structural if tf=="1hour" else analyze(candles[-250:],tf,as_of=target),
             "closeTimeUTC":iso(candles[-1]["t"]+PERIODS[tf][1]),
             "candle":{
                 "open":close if False else candles[-1]["o"],
@@ -279,6 +284,7 @@ def build_observation(raw_map,target,now,source=None):
         outcomes[name]=latest_events(simulation,target)
     return {
         "status":"VERIFIED_PAPER_OBSERVATION",
+        "closedDailyOHLCV":d[-250:],
         "marketContext":{RESEARCH_PAIR:context_for_eth(h,f,d,target)},
         "results":{RESEARCH_PAIR:outcomes},
         "dataSource":source or "Binance official USD-M futures public GET /fapi/v1/klines",
@@ -345,19 +351,28 @@ def run(output,report,target,now):
     }
     try:
         check_time(target,now)
-        raw={}
         api_key=os.environ.get("ETH_V7_COINALYZE_API_KEY","").strip()
+        raw=None
         if api_key:
             source="Coinalyze ETHUSDT_PERP.A / Binance perpetual read-only API"
-            for tf in PERIODS:
-                raw[tf]=coinalyze_klines(tf,now,api_key)
-        else:
+            result["attemptedSource"]=source
+            try:
+                candidate={tf:coinalyze_klines(tf,now,api_key) for tf in PERIODS}
+                validate_sources(candidate,target,now)
+                raw=candidate
+            except (RuntimeError, ValueError, TypeError, KeyError, IndexError, OSError, OverflowError) as exc:
+                # Never merge, rescale or repair individual source bars.
+                result["primaryFailure"]=(type(exc).__name__+": "+str(exc).replace(api_key,"[redacted]"))[:220]
+                print("ETH primary rejected", result["primaryFailure"])
+        if raw is None:
             source="Binance official USD-M futures public GET /fapi/v1/klines"
-            for tf,(binance_interval,_,limit) in PERIODS.items():
-                raw[tf]=public_klines(binance_interval,limit)
+            result["attemptedSource"]=source
+            raw={tf:public_klines(interval,limit)
+                 for tf,(interval,_,limit) in PERIODS.items()}
+            validate_sources(raw,target,now)
         result.update(build_observation(raw,target,now,source=source))
         result["paperForwardObservation"]=True
-    except (RuntimeError,ValueError,TypeError,KeyError,IndexError,ZeroDivisionError) as e:
+    except (RuntimeError,ValueError,TypeError,KeyError,IndexError,ZeroDivisionError,OSError,OverflowError) as e:
         result["status"]="SOURCE_UNAVAILABLE_NO_SIGNAL"
         result["rejectionReason"]=type(e).__name__+": "+str(e)[:220]
         result.pop("results",None)
