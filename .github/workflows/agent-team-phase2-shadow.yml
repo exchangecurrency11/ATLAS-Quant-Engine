@@ -79,13 +79,14 @@ jobs:
           sparse-checkout: |
             forward/snapshots
             forward/eth/snapshots
+            download_binance_um_history.py
 
       - name: Download checksum-verified Binance November 2026 replay candles
         if: steps.paper.outputs.revision != ''
         continue-on-error: true
         working-directory: hybrid
         run: |
-          python3 ../download_binance_um_history.py --start 2026-11 --end 2026-11 --output-dir binance_replay_history --workers 4
+          python3 ../paper_archive/download_binance_um_history.py --start 2026-11 --end 2026-11 --output-dir binance_replay_history --workers 4
 
       - name: Build data, repair, audit and shared-memory roles
         working-directory: hybrid
