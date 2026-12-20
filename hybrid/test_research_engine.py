@@ -31,15 +31,39 @@ class Phase5Tests(unittest.TestCase):
             result=backtest_agent(dest,"a"*40)
         self.assertEqual(result["status"],"BLOCKED_INSUFFICIENT_VERIFIED_DATA")
 
-    def test_research_hypothesis_is_labelled_untested(self):
+    def test_context_conflict_alone_cannot_create_transaction_hypothesis(self):
         with tempfile.TemporaryDirectory() as folder:
             dest=Path(folder)
             (dest/"analysis_agents.json").write_text(json.dumps({
                 "trendAgent":{"BTC":{"alignment":"CONFLICT"}}
             }))
             result=research_agent(dest)
+        self.assertEqual(result["status"],"NO_HYPOTHESIS_INSUFFICIENT_VERIFIED_OUTCOMES")
+        self.assertEqual(result["hypotheses"],[])
+
+    def test_research_hypothesis_requires_independent_learning_candidate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest=Path(folder)
+            revision="a"*40
+            (dest/"independent_audit.json").write_text(json.dumps({
+                "mode":"INDEPENDENT_PAPER_OUTCOME_AUDIT","sourceRevision":revision,
+                "byVariant":{"V7_signal_filter":{"independentlyReplayedOutcomes":50}}
+            }))
+            (dest/"learning_review.json").write_text(json.dumps({
+                "mode":"VARIANT_ISOLATED_PAPER_LEARNING","sourceRevision":revision,
+                "status":"CANDIDATES_FOR_FUTURE_PAPER_TEST",
+                "byVariant":{"V7_signal_filter":{"independentlyVerifiedOutcomes":50}},
+                "candidateHypotheses":[{
+                    "variant":"V7_signal_filter","feature":"RSI14",
+                    "trainingSpearmanRho":0.4,"validationSpearmanRho":0.35,
+                    "status":"EXPLORATORY_CANDIDATE_NOT_A_STRATEGY_RULE",
+                    "requiredNextStep":"Future paper-forward test"
+                }]
+            }))
+            result=research_agent(dest)
         self.assertEqual(result["status"],"CANDIDATES_CREATED")
         self.assertEqual(result["hypotheses"][0]["status"],"CANDIDATE_UNTESTED")
+        self.assertFalse(result["hypotheses"][0]["productionChange"])
 
     def test_event_replay_has_chronological_holdout(self):
         with tempfile.TemporaryDirectory() as folder:
