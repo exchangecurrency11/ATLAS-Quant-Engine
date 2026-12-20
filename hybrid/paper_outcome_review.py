@@ -54,11 +54,10 @@ def _watch_features(root, record):
             event=next((e for e in events if isinstance(e,dict) and e.get("knownUTC")==watch and e.get("side")==raw.get("side")),None)
             if event is not None:
                 variant_events[variant]=event
+        # Never borrow another strategy variant's watch event/features.
         event=variant_events.get(record["variant"])
-        if event is None and variant_events:
-            event=next(iter(variant_events.values()))
         return {
-            "status":"VERIFIED_POINT_IN_TIME" if event else "PARTIAL_MARKET_CONTEXT_ONLY",
+            "status":"VERIFIED_POINT_IN_TIME" if event else "EXACT_VARIANT_WATCH_EVENT_MISSING",
             "watchKnownUTC":watch,"directionVotes":labels,"trendAgreementScore":score,
             "watchEvent":event,"variantWatchEvents":variant_events,
             "snapshotPath":path.as_posix(),"snapshotSha256":hashlib.sha256(payload).hexdigest(),
