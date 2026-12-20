@@ -87,7 +87,8 @@ def run(dest):
         pairs=[(_feature_value(x,feature),x["netRIllustrative"]) for x in usable]
         pairs=[p for p in pairs if p[0] is not None]
         if len(usable)<MIN_SAMPLE:
-            feature_reports[feature]={"status":"NOT_TESTED_SAMPLE_TOO_SMALL","sampleSize":len(pairs)}
+            feature_reports[feature]={"status":"NOT_TESTED_SAMPLE_TOO_SMALL","sampleSize":len(pairs),
+                                     "distinctValueCount":len({x for x,_ in pairs})}
             continue
         if len(pairs)<MIN_SAMPLE or len({x for x,_ in pairs})<5:
             feature_reports[feature]={"status":"INSUFFICIENT_FEATURE_COVERAGE","sampleSize":len(pairs)}
