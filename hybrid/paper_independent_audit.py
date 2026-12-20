@@ -127,10 +127,8 @@ def _verify_retest(root, asset, variant, raw):
         raise ValueError("exact variant BOS watch event missing at watch close")
     event=events[0]
     level=event.get("BOSLevel")
-    if not _finite(level) or not math.isclose(level,raw.get("level",level),rel_tol=1e-8,abs_tol=1e-8):
-        # Exit records need not carry level; the event remains the source of truth.
-        if not _finite(level):
-            raise ValueError("BOS level missing from exact variant watch event")
+    if not _finite(level):
+        raise ValueError("BOS level missing from exact variant watch event")
     higher=event.get("higherTimeframes")
     if not isinstance(higher,list) or higher!=[raw["side"],raw["side"]]:
         raise ValueError("watch event higher-timeframe alignment does not match strategy rule")
