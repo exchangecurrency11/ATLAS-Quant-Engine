@@ -68,3 +68,20 @@ Faz 1–3 yalnızca `feat/agent-team-phase2-shared-memory` dalında ve read-only
 - Independent Audit Agent: kaynak revizyonu, hedef zaman damgası, varlık dosyaları ve önceki ajanların canlı yetkisi kapalı güvenlik bayraklarını yeniden denetler. Uyuşmazlıkta VETO verir.
 
 Faz 4 de yalnız araştırma ortamındadır. Risk Agent emir vermez, canlı pozisyon yönetmez ve üretim sistemine erişmez.
+
+
+## ATLAS Agent Team · Faz 5 (evidence-gated)
+
+`research_engine.py` implements Research, Backtest and Optimizer roles:
+
+- Research proposes a versioned, explicitly untested trend-agreement hypothesis only when the current verified analysis exposes a relevant conflict. It does not claim the hypothesis improves performance.
+- Backtest performs chronological event replay only when `research_dataset.json` is supplied. The dataset must be schema version 1, pin the exact immutable source commit and contain closed trades with entry/exit timestamps, side, prices, trend-agreement score and recorded fee/slippage/funding costs. It uses 60/20/20 chronological train/validation/holdout splits and reports net basis-point metrics.
+- Optimizer evaluates a small predeclared set of trend-agreement thresholds on training data, checks validation, then reports untouched holdout results. It never writes production parameters.
+
+The existing 168-hour `backtest_audit.json` is a recorded paper-exit audit, not a new strategy backtest. It is not silently promoted into a backtest dataset. If the required closed-trade dataset is absent, Backtest returns `BLOCKED_INSUFFICIENT_VERIFIED_DATA` and Optimizer remains blocked. This is the expected safe result until the paper archive contains a suitable, independently validated trade-level dataset.
+
+## Inter-agent communication and memory persistence
+
+`agent_protocol.py` defines the versioned message schema with SHA-256 integrity. `agent_orchestrator.py` records explicit Data→Health→Repair, SMC↔Trend, Audit→Risk, Risk→Supervisor and Research→Backtest→Optimizer handoffs. Every message is validated and appended to the shared memory store.
+
+`shared_memory_store.py` uses append-only SQLite event records and exports a JSON audit copy. The isolated GitHub Actions workflow restores and saves the database using branch-scoped GitHub Actions cache keys; cache and artifact retention are best-effort persistence, not a managed database or a guarantee of indefinite archival. The production branch is untouched.
