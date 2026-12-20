@@ -94,6 +94,7 @@ jobs:
           fi
           for dest in phase2_result/*; do
             python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
+            python3 paper_exit_inventory.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
             python3 agent_orchestrator.py --dest "$dest" --revision "$actual" --memory-path agent-memory/agent_memory.sqlite3
