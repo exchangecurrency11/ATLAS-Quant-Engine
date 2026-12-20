@@ -1,8 +1,8 @@
 {
   "mode": "V7_RETROSPECTIVE_REJECTED_BOS_PAPER_STUDY_NO_ORDERS",
-  "asOfClosed1HUTC": "2026-12-19T06:00:00Z",
-  "forwardSnapshotsVerified": 1011,
-  "historicalRawCandlesSourceSHA256": "f17271c9829e8083b07d7f90d108d62daf257dd16047f75cb8c47e5bd9fe6be6",
+  "asOfClosed1HUTC": "2026-12-20T07:00:00Z",
+  "forwardSnapshotsVerified": 1035,
+  "historicalRawCandlesSourceSHA256": "3bf8a6d38bbd3b4ea930b853a16fc74c28627496a180db7f1082cc6ded5b9d78",
   "historicalRawSourceNote": "Current Coinalyze historical 1H feed, checked against original BOS OHLC values",
   "method": "Frozen forward-observed BOS and filters at original close; later fully closed 1H candles for 1..6h retest, next-open simulated entry, 24h maximum hold, stop-first collision, TP1/TP2/TP3 thirds, 6bps fees + 3bps slippage per side. Diagnostic independent counterfactuals (not mutually exclusive positions).",
   "limitations": [
@@ -28,8 +28,7 @@
     "potentiallyMissedPositivePaper": 6,
     "rejectedWithoutCompletedActionableCounterfactual": 53,
     "rejectedCounterfactualStatuses": {
-      "HISTORY_COVERAGE_MISSING_BOS": 43,
-      "INSUFFICIENT_ATR_LOOKBACK": 2,
+      "HISTORY_COVERAGE_MISSING_BOS": 45,
       "CLOSED_COUNTERFACTUAL_PAPER": 12,
       "EXPIRED_WITHOUT_V4_RETEST": 8
     },
@@ -2101,7 +2100,7 @@
       },
       "sourceSnapshot": "2026-12-07T03-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -2143,7 +2142,7 @@
       },
       "sourceSnapshot": "2026-12-07T09-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
