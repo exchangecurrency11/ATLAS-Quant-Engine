@@ -111,6 +111,56 @@ def _watch_features(root, asset, variant, raw):
     return features
 
 
+def _verify_retest(root, asset, variant, raw):
+    watch=raw["watchKnownUTC"]
+    retest=raw["retestKnownUTC"]
+    if not 3600<=retest-watch<=6*3600 or (retest-watch)%3600:
+        raise ValueError("retest is outside the 1-6 closed-hour watch window")
+    watch_doc,watch_bar,watch_sha,watch_path=_load_snapshot(root,asset,watch)
+    retest_doc,retest_bar,retest_sha,retest_path=_load_snapshot(root,asset,retest)
+    prev_doc,prev_bar,prev_sha,prev_path=_load_snapshot(root,asset,retest-3600)
+    symbol=asset+"USDT_PERP.A"
+    watch_events=watch_doc.get("results",{}).get(symbol,{}).get(variant,{}).get("newWatchAtThisClose",[])
+    events=[e for e in watch_events if isinstance(e,dict)
+            and e.get("knownUTC")==watch and e.get("side")==raw["side"]]
+    if len(events)!=1:
+        raise ValueError("exact variant BOS watch event missing at watch close")
+    event=events[0]
+    level=event.get("BOSLevel")
+    if not _finite(level) or not math.isclose(level,raw.get("level",level),rel_tol=1e-8,abs_tol=1e-8):
+        # Exit records need not carry level; the event remains the source of truth.
+        if not _finite(level):
+            raise ValueError("BOS level missing from exact variant watch event")
+    higher=event.get("higherTimeframes")
+    if not isinstance(higher,list) or higher!=[raw["side"],raw["side"]]:
+        raise ValueError("watch event higher-timeframe alignment does not match strategy rule")
+    o,h,l,close=(retest_bar[k] for k in ("open","high","low","close"))
+    prev_close=prev_bar["close"]
+    touched=l<=level<=h
+    if raw["side"]=="bearish":
+        confirmed=touched and close<level and close<o and close<prev_close
+    else:
+        confirmed=touched and close>level and close>o and close>prev_close
+    if not confirmed:
+        raise ValueError("retest candle fails independent touch/rejection/previous-close rule")
+    retest_context=retest_doc.get("marketContext",{}).get(symbol,{})
+    atr=retest_context.get("atr14_1H")
+    if not _finite(atr) or atr<=0:
+        raise ValueError("retest-time ATR14 missing")
+    expected_stop=(max(watch_bar["high"],h)+.1*atr if raw["side"]=="bearish"
+                   else min(watch_bar["low"],l)-.1*atr)
+    if not math.isclose(expected_stop,raw.get("stop",float("nan")),rel_tol=1e-8,abs_tol=1e-8):
+        raise ValueError("recorded stop differs from independently reconstructed BOS/retest stop")
+    return {
+        "BOSLevel":level,"retestATR14":atr,"retestCandle":retest_bar,
+        "previousCandle":prev_bar,"reconstructedStop":expected_stop,
+        "watchSnapshotSha256":watch_sha,"retestSnapshotSha256":retest_sha,
+        "previousSnapshotSha256":prev_sha,
+        "watchSnapshotPath":watch_path,"retestSnapshotPath":retest_path,
+        "previousSnapshotPath":prev_path,
+    }
+
+
 def _geometry(raw):
     side=raw.get("side")
     if side not in ("bullish","bearish"):
@@ -232,7 +282,11 @@ def audit(history_root, inventory_path, dest):
                 raise ValueError("exit snapshot hash/path mismatch")
             _find_exit_record(exit_doc,asset,variant,raw)
             watch=_watch_features(root,asset,variant,raw)
+            setup=_verify_retest(root,asset,variant,raw)
             replay=_replay_path(root,asset,raw)
+            first_candle=replay["candles"][0]["ohlc"]
+            if not math.isclose(first_candle["open"],raw["entry"],rel_tol=1e-8,abs_tol=1e-8):
+                raise ValueError("recorded entry price differs from next 1H candle open")
             net=_verify_net_r(raw)
             key=(asset,variant,raw["watchKnownUTC"],raw["retestKnownUTC"],raw["entryOpenUTC"],raw["side"])
             fingerprint=(raw["exitKnownUTC"],raw["exitReason"],raw["targetCount"],raw["realizedR"],raw["netRIllustrative"])
@@ -247,7 +301,7 @@ def audit(history_root, inventory_path, dest):
                 "targets":raw["targets"],"targetCount":raw["targetCount"],
                 "exitReason":raw["exitReason"],"realizedR":raw["realizedR"],
                 "feeSlippageAssumptionBpsPerSide":raw["feeSlippageAssumptionBpsPerSide"],
-                "netRIllustrative":net,"watchFeatures":watch,
+                "netRIllustrative":net,"watchFeatures":watch,"setupReplay":setup,
                 "exitSnapshotPath":exit_path,"exitSnapshotSha256":exit_sha,
                 "replay":replay,
                 "validationStatus":"INDEPENDENTLY_REPLAYED_HYPOTHETICAL_OUTCOME",
