@@ -30,3 +30,15 @@ Canlı okuma son tamamlanmış UTC saatini kullanır. Ağ hatası, eksik veri ve
 - Bildirim: mevcut canlı otomasyonlar çalışmaya devam eder. Araştırma çıktıları GitHub Actions artifact içinde yer alır, kullanıcıya kendi başına bildirim göndermez.
 
 Arşiv checkout işlemi saatlik health.json içindeki doğrulanmış experiment commit'i ile sabitlenir; arşiv erişilemezse araştırma modülleri yetersiz veri gösterir, ana doğrulama dosyaları yine saklanır.
+
+## ATLAS Agent Team · Faz 1
+
+`agent_team.py`, hibrit saatlik akışta Data Health, Repair ve Audit rollerini Supervisor ile birleştiren deterministik Python uygulamasıdır.
+
+- Health: doğrulanmış kapanışlar, mevcut V7 paper kaydı, veri uyuşmazlığı ve V9 karşılaştırmasının kapsamı.
+- Repair: hata nedeni, logdaki hacim farkını yeniden hesaplama, yedek kaynak kanıtı ve önerilen düzeltme adımı. Kod değiştirmez.
+- Audit: zaman damgası ve OHLCV'yi ayrı hesapla kontrol eder; ETH arşiv kanıtının kapsamasını, kayıtlı SHA256 bildirimlerini, 24 kapalı 1H mumu ve düzeltme satırlarını kontrol eder. ZIP dosyalarının kendisini yeniden indirmez; önceki doğrulama kanıtı ile yeni kontrolden geçen alanları ayırır. Uyumsuzlukta yalnız ilgili varlığın araştırma uygunluğu veto edilir.
+- Supervisor: ayrı rol kararları ve araştırma uygunluğu. Canlı sinyal, emir veya bildirim üretmez; V7/V9.2 motorlarına hiçbir müdahale yapmaz.
+- Ortak hafıza ilk aşama: son 48 saatlik sabitlenmiş V7 kayıtlarından olay kimlikleri, doğrulanmış yedek kaynak saatleri ve eksik gözlemler. `agent_decisions.json` ve `incident_memory.json` her koşunun 90 günlük artifact içinde saklanır.
+
+Bunlar bağımsız LLM süreçleri değildir. AI API, kendiliğinden hipotez geliştiren Research Agent, otomatik backtest/optimizer, makro ajanı ve kalıcı uzun vadeli ortak hafıza sonraki fazlardır. Mevcut saatlik verilerin güncelliği ve arşiv checkout başarısı her koşuda yeniden değerlendirilir.
