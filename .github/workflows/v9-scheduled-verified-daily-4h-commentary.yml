@@ -150,6 +150,15 @@ jobs:
             --eth forward/v9_close_commentary/input/eth.json \
             --structure forward/v9_close_commentary/input/structure.json
 
+      - name: Render dark ATLAS dashboard and SMC zone maps from verified outputs
+        if: steps.retry_gate.outputs.capture == 'true' && steps.eth_ready.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_v9_daily_4h_close_commentary.py' -q
+          python3 render_v9_visual_dashboard.py \\
+            --input forward/v9_close_commentary/latest.json \\
+            --outdir forward/v9_close_commentary/visuals
+
       - name: Attest matching candle times and append-only 4H interpretation history
         if: steps.retry_gate.outputs.capture == 'true' && steps.eth_ready.outputs.run == 'true'
         shell: bash
@@ -188,7 +197,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add forward/v9_close_commentary/latest.json \
                   forward/v9_close_commentary/latest.md \
-                  forward/v9_close_commentary/history/
+                  forward/v9_close_commentary/history/ \\
+                  forward/v9_close_commentary/visuals/
           if git diff --cached --quiet; then
             echo "V9_NO_NEW_VERIFIED_CLOSE_COMMENTARY"
             exit 0
@@ -212,5 +222,6 @@ jobs:
           path: |
             forward/v9_close_commentary/latest.json
             forward/v9_close_commentary/latest.md
+            forward/v9_close_commentary/visuals/*.svg
           if-no-files-found: ignore
           retention-days: 45
