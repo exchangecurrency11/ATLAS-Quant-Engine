@@ -85,3 +85,8 @@ The existing 168-hour `backtest_audit.json` is a recorded paper-exit audit, not 
 `agent_protocol.py` defines the versioned message schema with SHA-256 integrity. `agent_orchestrator.py` records explicit Data→Health→Repair, SMC↔Trend, Audit→Risk, Risk→Supervisor and Research→Backtest→Optimizer handoffs. Every message is validated and appended to the shared memory store.
 
 `shared_memory_store.py` uses append-only SQLite event records and exports a JSON audit copy. The isolated GitHub Actions workflow restores and saves the database using branch-scoped GitHub Actions cache keys; cache and artifact retention are best-effort persistence, not a managed database or a guarantee of indefinite archival. The production branch is untouched.
+
+
+## Macro Agent data source
+
+`macro_feed.py` requests public FRED observations for VIX, US 10Y yields, the effective Fed funds rate, the broad dollar index and high-yield credit spreads, plus a limited GDELT crypto/macro headline list. Each value retains its observation date, source and freshness status. Stale or failed sources remain unavailable; no missing value is filled. Headlines are treated as untrusted context and are not interpreted as trading instructions. The Macro Agent emits context only and cannot create a trade signal.
