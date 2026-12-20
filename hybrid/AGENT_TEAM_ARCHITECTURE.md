@@ -62,9 +62,9 @@ This is the twelve-role ATLAS specialist system. External conversational assista
 |---|---|---|
 | 1 | Data Health, Repair, Audit and first Supervisor decisions | Implemented on main / covered by isolated shadow |
 | 2 | Supervisor bridge and reconstructible shared memory | Implemented on isolated feature branch; CI and shadow run passed |
-| 3 | SMC, Trend and Macro analysis roles | SMC/Trend implemented; Macro is partial pending a verified macro/news feed |
+| 3 | SMC, Trend and Macro analysis roles | SMC/Trend implemented; Macro module exists but remains partial until a reliable point-in-time feed is available |
 | 4 | Independent Risk and Audit roles | Implemented in read-only shadow; Risk correctly holds without an explicit policy; Audit independently checks provenance and permissions |
-| 5 | Research, Backtest and Optimizer | Evidence-gated modules implemented; Research creates untested hypotheses; Backtest/Optimizer block until a source-pinned closed-trade dataset is supplied |
+| 5 | Research, Backtest and Optimizer | Evidence-gated modules and tests implemented; Research creates untested hypotheses; Backtest/Optimizer block until a source-pinned closed-trade dataset is supplied |
 | 6 | Multi-period parallel comparison and integration decision | Not implemented; requires repeated shadow observations and pre-agreed acceptance thresholds |
 
 ## Current implementation boundary
