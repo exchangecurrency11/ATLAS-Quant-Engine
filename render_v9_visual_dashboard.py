@@ -85,6 +85,19 @@ def draw_asset_map(asset,data,out):
               svg_text(sx+16,y+78,f'RSI {v["RSI14"]:.1f}  MACD H {v["MACDHistogram"]:+.3f}',11,MUTED),
               svg_text(sx+16,y+101,f'EMA20 {fmt(v["EMA20"])}',11,MUTED),
               svg_text(sx+16,y+119,f'EMA50 {fmt(v["EMA50"])}',11,MUTED)]
+    # Last closed 4H candle anatomy: exact OHLC from the verified source.
+    v4=tf["4hour"]; candle=v4["OHLCV"]
+    p += [rect(sx,600,260,126,"#172438",rx=10),
+          svg_text(sx+16,624,"LAST 4H CANDLE ANATOMY",11,TEXT,700)]
+    crange=max(candle["high"]-candle["low"],1e-9)
+    cy=lambda val: 638+(candle["high"]-val)/crange*54
+    cx=sx+42
+    color=GREEN if candle["close"]>=candle["open"] else RED
+    p += [f'<line x1="{cx}" y1="{cy(candle["high"]):.1f}" x2="{cx}" y2="{cy(candle["low"]):.1f}" stroke="{color}" stroke-width="3"/>',
+          f'<rect x="{cx-8}" y="{min(cy(candle["open"]),cy(candle["close"])):.1f}" width="16" height="{max(3,abs(cy(candle["open"])-cy(candle["close"]))):.1f}" fill="{color}" rx="2"/>',
+          svg_text(sx+78,650,f'O {fmt(candle["open"])}  H {fmt(candle["high"])}',10,MUTED),
+          svg_text(sx+78,669,f'L {fmt(candle["low"])}  C {fmt(candle["close"])}',10,MUTED),
+          svg_text(sx+16,706,f'RSI {v4["RSI14"]:.1f}  ·  Volume change {candle.get("volumeChangePct",0):+.1f}%',10,BLUE,650)]
     # legend
     ly=744
     for x,color,label in ((210,GREEN,"Bullish OB"),(390,RED,"Bearish OB"),(565,BLUE,"Bullish FVG"),(755,PURPLE,"Bearish FVG"),(930,GOLD,"Chart liquidity")):
@@ -107,6 +120,14 @@ def draw_dashboard(report,out):
               svg_text(x+24,235,f'4H RSI {v["RSI14"]:.1f}  ·  MACD H {v["MACDHistogram"]:+.3f}',13,MUTED),
               svg_text(x+24,267,f'Daily RSI {d["RSI14"]:.1f}  ·  MACD H {d["MACDHistogram"]:+.3f}',13,MUTED),
               svg_text(x+24,306,f'4H {v["emaContext"]}  /  Daily {d["emaContext"]}',12,accent,650)]
+        # Compact RSI gauge; marker position is calculated from the verified RSI value.
+        gauge_x=x+24; gauge_y=322; gauge_w=300
+        marker_x=gauge_x+gauge_w*max(0,min(100,v["RSI14"]))/100
+        p += [svg_text(gauge_x,gauge_y-5,"4H RSI",9,MUTED,600),
+              f'<line x1="{gauge_x}" y1="{gauge_y+5}" x2="{gauge_x+gauge_w}" y2="{gauge_y+5}" stroke="{GRID}" stroke-width="5" stroke-linecap="round"/>',
+              f'<circle cx="{marker_x:.1f}" cy="{gauge_y+5}" r="6" fill="{accent}"/>',
+              svg_text(gauge_x+gauge_w+16,gauge_y+9,f'{v["RSI14"]:.1f}',10,accent,700),
+              svg_text(gauge_x,346,f'4H volume vs prior: {c.get("volumeChangePct",0):+.1f}%',10,MUTED,500)]
         smc=r.get("structureCommentary",{}).get("byTimeframe",{}).get("4hour",{})
         ev=smc.get("latestBOSorCHoCH")
         ey=388+i*0
