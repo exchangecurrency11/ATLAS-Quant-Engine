@@ -32,6 +32,20 @@ def sources():
                  "closeTimeUTC":dates[t],
                  "candle":candle(),"indicators":ind()}
             if name=="ETH":
+                row["structureData"]={
+                    "status":"READY","interval":t,
+                    "lastCloseTimeUTC":ts(dates[t]),
+                    "structure":[{"event":"BOS","direction":"bullish",
+                                  "at":ts(dates[t])-3600,"confirmedAt":ts(dates[t]),
+                                  "brokenLevel":105}],
+                    "orderBlocks":[{"side":"bullish","confirmedAt":ts(dates[t])-3600,
+                                    "body":{"low":90,"high":95},"wick":{"low":88,"high":96},
+                                    "state":"fresh","retests":0,"fvgConfluence":True}],
+                    "fvg":[{"side":"bullish","formedAt":ts(dates[t])-7200,
+                            "confirmedAt":ts(dates[t])-3600,"low":96,"high":98,"state":"open"}],
+                    "liquidity":[{"kind":"equal_lows","level":89,
+                                  "knownAt":ts(dates[t])-3600}]
+                }
                 eth["marketContext"]["ETHUSDT_PERP.A"]["timeframes"][t]=row
             else:
                 dat["results"].append(row)
@@ -61,7 +75,7 @@ class V9CloseReportTests(unittest.TestCase):
         self.assertTrue(x["noRealOrders"])
         self.assertEqual(x["assets"]["SOL"]["timeframes"]["4hour"]["candleBody"],"RED")
         self.assertEqual(x["assets"]["SOL"]["combinedInterpretation"]["caution"],"Oversold bounce")
-        self.assertFalse(x["assets"]["ETH"]["structureCommentary"]["available"])
+        self.assertTrue(x["assets"]["ETH"]["structureCommentary"]["available"])\n        self.assertEqual(x["assets"]["ETH"]["structureCommentary"]["byTimeframe"]["4hour"]["latestBOSorCHoCH"]["event"],"BOS")
         self.assertEqual(len(x["assets"]["BTC"]["structureCommentary"]["nearestCandidateOB"]),0)
         self.assertEqual(x["assets"]["BTC"]["structureCommentary"]["mostRecentBOSorCHoCH"]["direction"],"bearish")
 
