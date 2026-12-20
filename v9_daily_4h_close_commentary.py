@@ -281,7 +281,7 @@ def markdown(report):
              "The green/red prediction is captured **before** the next 4H opens and published separately. "
              "Post-close chart comments must never overwrite, re-label, or delete that forecast.",
              "",
-             "**Unsupported in this snapshot:** exact Pivot/Fibonacci anchors, SMA100/200, funding, OI, BTC/ETH OB/FVG where absent. Do not infer them.",
+             "**Unsupported in this snapshot:** exact Pivot/Fibonacci anchors, SMA100/200, funding, open interest and live order-book resting liquidity. Do not infer them.",
              ""]
     return "\n".join(parts)
 
