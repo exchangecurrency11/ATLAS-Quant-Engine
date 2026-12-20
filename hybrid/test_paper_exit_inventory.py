@@ -37,6 +37,20 @@ class PaperExitInventoryTests(unittest.TestCase):
         self.assertFalse(record["researchDatasetEligible"])
         self.assertFalse(result["researchDatasetCreated"])
 
+
+    def test_accepts_unix_second_exit_timestamps(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            snapshots=root/"forward"/"snapshots"
+            snapshots.mkdir(parents=True)
+            doc=self._snapshot("2026-11-20T19:00:00Z","2026-11-20T19:15:00Z",{
+                "exitKnownUTC":1795201200,"netRIllustrative":0.8,"side":"bearish"
+            })
+            (snapshots/"2026-11-20T19-00Z.json").write_text(json.dumps(doc))
+            dest=root/"out"; dest.mkdir()
+            result=inventory(root,dest,"a"*40)
+        self.assertEqual(result["validatedHypotheticalExitCount"],1)
+
     def test_rejects_unverified_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
