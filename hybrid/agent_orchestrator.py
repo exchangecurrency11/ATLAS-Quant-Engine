@@ -16,7 +16,7 @@ from research_engine import run as run_phase5
 
 ROLE_STATUS = {
     "data": "IMPLEMENTED", "health": "IMPLEMENTED", "repair": "IMPLEMENTED",
-    "smc": "IMPLEMENTED", "trend": "IMPLEMENTED", "macro": "IMPLEMENTED",
+    "smc": "IMPLEMENTED", "trend": "IMPLEMENTED", "macro": "PARTIAL",
     "research": "IMPLEMENTED", "backtest": "IMPLEMENTED",
     "optimizer": "IMPLEMENTED", "risk": "IMPLEMENTED",
     "audit": "IMPLEMENTED", "supervisor": "IMPLEMENTED",
