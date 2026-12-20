@@ -47,22 +47,20 @@ def _watch_features(root, record):
             labels[frame]=vote if vote in ("bullish","bearish","mixed") else "UNKNOWN"
         desired="bullish" if raw.get("side")=="bullish" else "bearish" if raw.get("side")=="bearish" else None
         score=sum(labels[f]==desired for f in FRAMES) if desired else None
-        variant=record["variant"]
-        rows=doc.get("results",{}).get(symbol,{}).get(variant,{})
-        events=rows.get("newWatchAtThisClose",[])
-        event=next((e for e in events if isinstance(e,dict) and e.get("knownUTC")==watch and e.get("side")==raw.get("side")),None)
-        if event is None:
-            # The same watch may be represented by the baseline or another
-            # variant. Search the other variants without using future candles.
-            for v in VARIANTS:
-                candidates=doc.get("results",{}).get(symbol,{}).get(v,{}).get("newWatchAtThisClose",[])
-                event=next((e for e in candidates if isinstance(e,dict) and e.get("knownUTC")==watch and e.get("side")==raw.get("side")),None)
-                if event is not None:
-                    break
+        variant_events={}
+        for variant in VARIANTS:
+            rows=doc.get("results",{}).get(symbol,{}).get(variant,{})
+            events=rows.get("newWatchAtThisClose",[])
+            event=next((e for e in events if isinstance(e,dict) and e.get("knownUTC")==watch and e.get("side")==raw.get("side")),None)
+            if event is not None:
+                variant_events[variant]=event
+        event=variant_events.get(record["variant"])
+        if event is None and variant_events:
+            event=next(iter(variant_events.values()))
         return {
             "status":"VERIFIED_POINT_IN_TIME" if event else "PARTIAL_MARKET_CONTEXT_ONLY",
             "watchKnownUTC":watch,"directionVotes":labels,"trendAgreementScore":score,
-            "watchEvent":event,
+            "watchEvent":event,"variantWatchEvents":variant_events,
             "snapshotPath":path.as_posix(),"snapshotSha256":hashlib.sha256(payload).hexdigest(),
         }
     except (OSError,ValueError,TypeError,KeyError,OverflowError):
@@ -91,6 +89,11 @@ def review(history_root, inventory_path, dest):
             continue
         exemplar=items[0]
         raw=exemplar["rawExitRecord"]
+        watch=raw.get("watchKnownUTC"); retest=raw.get("retestKnownUTC")
+        entry=raw.get("entryOpenUTC"); closed=raw.get("exitKnownUTC")
+        if not all(type(x) is int for x in (watch,retest,entry,closed)) or not watch<=retest<=entry<closed:
+            conflicts.append({"tradeKey":list(key),"reason":"invalid watch/retest/entry/exit chronology"})
+            continue
         features=_watch_features(history_root,exemplar)
         outcomes.append({
             "asset":exemplar["asset"],"side":raw.get("side"),
