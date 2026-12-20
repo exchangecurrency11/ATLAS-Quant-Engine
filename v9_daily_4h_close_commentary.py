@@ -142,33 +142,62 @@ def map_sources(main,eth,structure):
             x["volumeStatement"]="LOWER_THAN_PREVIOUS" if c.get("volumeChangePct",0)<0 else (
                 "HIGHER_THAN_PREVIOUS" if c.get("volumeChangePct",0)>0 else "UNVERIFIED_CHANGE")
         r["combinedInterpretation"]=_combined(r)
-        if asset=="ETH":
-            r["structureCommentary"]={
-               "available":False,
-               "reason":"Independent ETH 4H/Daily BOS/CHoCH/OB/FVG levels not supplied in verified snapshot"}
-        else:
-            z=smap[(sym,"4hour")]
-            cutoff=ts(close4)
-            events=[p for p in z.get("structure",[]) if p["at"]<=cutoff]
+        # BTC/SOL use the independently published structure file. ETH uses
+        # the structureData embedded in its separately verified same-close snapshot.
+        # All structure events are filtered by their confirmation/known timestamp.
+        tf_struct={}
+        for stf in ("1hour","4hour","daily"):
+            if asset=="ETH":
+                raw=ethrows[stf].get("structureData",{})
+                if raw.get("status")!="READY" or raw.get("interval")!=stf:
+                    raise ValueError("ETH_STRUCTURE_NOT_READY_"+stf)
+                z={
+                    "lastCloseTimeUTC":datetime.fromtimestamp(raw["lastCloseTimeUTC"],timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "structure":raw.get("structure",[]),
+                    "candidateOrderBlocks":raw.get("orderBlocks",[]),
+                    "openFVG":raw.get("fvg",[]),
+                    "liquidity":raw.get("liquidity",[]),
+                }
+            else:
+                z=smap.get((sym,stf))
+                if not z or z.get("status")!="READY":
+                    raise ValueError("STRUCTURE_UNREADY_"+asset+"_"+stf)
+            cutoff=ts(r["timeframes"][stf]["closeUTC"])
+            if ts(z["lastCloseTimeUTC"])!=cutoff:
+                raise ValueError("STRUCTURE_CLOSE_MISMATCH_"+asset+"_"+stf)
+            events=[p for p in z.get("structure",[])
+                    if p.get("confirmedAt",p.get("at",cutoff+1))<=cutoff]
             ob=[p for p in z.get("candidateOrderBlocks",[])
-                if p.get("confirmedAt",cutoff+1)<=cutoff]
+                if p.get("confirmedAt",cutoff+1)<=cutoff and p.get("state")!="invalidated"]
             fvg=[p for p in z.get("openFVG",[])
-                 if p.get("formedAt",cutoff+1)<=cutoff]
-            liquidity=z.get("liquidity",[])
-            near=c["close"] # overwritten below
-            near=r["timeframes"]["4hour"]["OHLCV"]["close"]
-            closest_fvg=sorted(fvg,key=lambda v:abs((v["high"]+v["low"])/2-near))[:2]
-            closest_ob=sorted(ob,key=lambda v:abs((v["body"]["high"]+v["body"]["low"])/2-near))[:2]
-            closest_liq=sorted(liquidity,key=lambda v:abs(v["level"]-near))[:3]
-            r["structureCommentary"]={
-                "available":True,
-                "mostRecentBOSorCHoCH":events[-1] if events else None,
-                "nearestCandidateOB":[{"side":q["side"],"body":q["body"],"confirmedAt":q["confirmedAt"],
-                                        "state":q["state"],"institutionalOrderProven":False} for q in closest_ob],
-                "nearestOpenFVG":[{"side":q["side"],"low":q["low"],"high":q["high"],"formedAt":q["formedAt"]} for q in closest_fvg],
-                "nearestChartLiquidity":[{"kind":q["kind"],"level":q["level"],
-                                          "realRestingStopOrdersProven":False} for q in closest_liq],
-                "dataAreChartStructureHeuristicsNotVerifiedOrderflow":True}
+                 if p.get("confirmedAt",p.get("formedAt",cutoff+1))<=cutoff and p.get("state","open")=="open"]
+            liquidity=[p for p in z.get("liquidity",[])
+                       if p.get("knownAt",p.get("secondPivotAt",cutoff+1))<=cutoff]
+            near=r["timeframes"][stf]["OHLCV"]["close"]
+            closest_fvg=sorted(fvg,key=lambda v:abs((v["high"]+v["low"])/2-near))[:4]
+            closest_ob=sorted(ob,key=lambda v:abs((v.get("body",{}).get("high",v["wick"]["high"])+v.get("body",{}).get("low",v["wick"]["low"]))/2-near))[:4]
+            closest_liq=sorted(liquidity,key=lambda v:abs(v["level"]-near))[:4]
+            latest_event=events[-1] if events else None
+            tf_struct[stf]={
+                "closeUTC":z["lastCloseTimeUTC"],
+                "latestBOSorCHoCH":latest_event,
+                "candidateOB":[{"side":q["side"],"body":q.get("body",q.get("wick")),
+                                "wick":q.get("wick",q.get("body")),
+                                "confirmedAt":q["confirmedAt"],"state":q.get("state","unknown"),
+                                "retests":q.get("retests",0),"fvgConfluence":q.get("fvgConfluence",False),
+                                "institutionalOrderProven":False} for q in closest_ob],
+                "openFVG":[{"side":q["side"],"low":q["low"],"high":q["high"],
+                            "formedAt":q["formedAt"],"state":q.get("state","open")} for q in closest_fvg],
+                "chartLiquidity":[{"kind":q["kind"],"level":q["level"],
+                                   "realRestingStopOrdersProven":False} for q in closest_liq],
+            }
+        r["structureCommentary"]={
+            "available":True,"byTimeframe":tf_struct,
+            "mostRecentBOSorCHoCH":tf_struct["4hour"]["latestBOSorCHoCH"],
+            "nearestCandidateOB":tf_struct["4hour"]["candidateOB"][:2],
+            "nearestOpenFVG":tf_struct["4hour"]["openFVG"][:2],
+            "nearestChartLiquidity":tf_struct["4hour"]["chartLiquidity"][:3],
+            "dataAreChartStructureHeuristicsNotVerifiedOrderflow":True}
     return {
        "status":"V9_VERIFIED_DAILY_4H_INTERPRETATIONS_ONLY",
        "asOf4HCloseUTC":close4,
