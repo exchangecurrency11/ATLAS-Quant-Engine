@@ -238,6 +238,8 @@ def markdown(report):
            "",
            f"4H closed: **{report['asOf4HCloseTSI']}**. Daily closed: **{report['asOfDailyCloseTSI']}**.",
            "",
+           "![ATLAS three-asset dashboard](visuals/dashboard.svg)",
+           "",
            "**This is context and technical commentary, NOT a prediction of the next 4H candle.** "
            "V9 pre-start forecast remains immutable and must be evaluated separately.",
            ""]
