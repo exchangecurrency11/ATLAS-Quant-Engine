@@ -90,3 +90,6 @@ The existing 168-hour `backtest_audit.json` is a recorded paper-exit audit, not 
 ## Macro Agent data source
 
 `macro_feed.py` requests public FRED observations for VIX, US 10Y yields, the effective Fed funds rate, the broad dollar index and high-yield credit spreads, plus a limited GDELT crypto/macro headline list. Each value retains its observation date, source and freshness status. Stale or failed sources remain unavailable; no missing value is filled. Headlines are treated as untrusted context and are not interpreted as trading instructions. The Macro Agent emits context only and cannot create a trade signal.
+
+
+Macro source collection note: `macro_feed.py` is an optional diagnostic collector, not part of the hourly production-like shadow gate. The GitHub runner currently timed out on FRED requests and received GDELT HTTP 429, and those sources do not provide reliable point-in-time release timestamps for every hourly decision. Therefore Macro remains marked PARTIAL, and the hourly Supervisor holds when a valid, pre-target `macro_context.json` is unavailable. We deliberately do not label delayed or post-close macro data as verified.
