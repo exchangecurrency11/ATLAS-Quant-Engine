@@ -32,6 +32,7 @@ def research_agent(dest):
     analysis=load(dest/"analysis_agents.json")
     incidents=load(dest/"incident_memory.json")
     paper_exits=load(dest/"paper_exit_inventory.json")
+    outcome_review=load(dest/"paper_outcome_review.json")
     hypotheses=[]
     for asset in ASSETS:
         trend=analysis.get("trendAgent",{}).get(asset,{})
@@ -58,7 +59,10 @@ def research_agent(dest):
             "validatedHypotheticalExitCount":paper_exits.get("validatedHypotheticalExitCount",0),
             "countsByAssetAndVariant":paper_exits.get("countsByAssetAndVariant",{}),
             "researchDatasetCreated":False,
-            "interpretation":"Outcome inventory only; not treated as executed fills or a validated backtest dataset."
+            "outcomeReviewStatus":outcome_review.get("learningStatus","UNAVAILABLE"),
+            "uniqueHypotheticalOutcomes":outcome_review.get("uniqueHypotheticalOutcomes",0),
+            "byAsset":outcome_review.get("byAsset",{}),
+            "interpretation":"Deduplicated exploratory outcomes only; not executed fills or a validated backtest dataset."
         },
         "warning":"Observed context creates a testable hypothesis, not proof of causation or performance.",
     }
