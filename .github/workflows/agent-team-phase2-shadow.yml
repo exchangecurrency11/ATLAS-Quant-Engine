@@ -148,6 +148,13 @@ jobs:
                   f.write(f"- Unique hypothetical outcomes: {d['uniqueHypotheticalOutcomes']}\\n")
                   f.write(f"- Learning status: {d['learningStatus']}\\n")
                   f.write("- Strategy changes: none\\n")
+              for p in Path("phase2_result").glob("*/learning_review.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Exploratory learning engine\\n")
+                  f.write(f"- Status: {d['status']}\\n")
+                  f.write(f"- Unique verified outcomes: {d['metrics']['uniqueOutcomesWithVerifiedWatchFeatures']}\\n")
+                  f.write(f"- Untested candidate hypotheses: {len(d['candidateHypotheses'])}\\n")
+                  f.write("- Production parameter changes: none\\n")
               for p in Path("phase2_result").glob("*/phase5_report.json"):
                   d=json.loads(p.read_text())
                   f.write("\\n## Phase 5 Research / Backtest / Optimizer\\n")
