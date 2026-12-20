@@ -1,0 +1,56 @@
+name: ATLAS hybrid hourly shadow comparison (NO SIGNALS)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hybrid-shadow-hourly.yml']
+  schedule:
+    - cron: '40 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-hybrid-read-only-hourly
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout tested isolated hybrid code
+        uses: actions/checkout@v5
+        with:
+          ref: f6cff5165bce30491fd676b35efa37298a4975db
+          persist-credentials: false
+      - name: Test independent validation
+        working-directory: hybrid
+        run: python3 -m unittest -v
+      - name: Compare latest closed hour without sending signals
+        working-directory: hybrid
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 shadow.py --out hourly_result
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p, = Path("hourly_result").glob("*/health.json")
+          d = json.loads(p.read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("# Hybrid shadow comparison\n\n")
+              f.write("Research only. No live signals or orders.\n\n")
+              for k,v in d["health"].items():
+                  f.write(f"- {k}: {v}\n")
+              f.write("\nFull OHLCV and indicator comparisons in run artifact.\n")
+          PY
+      - name: Preserve per-asset files and comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-shadow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: hybrid/hourly_result/
+          if-no-files-found: error
+          retention-days: 90
