@@ -1,0 +1,74 @@
+name: ATLAS verified close visual report renderer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render-atlas-visuals.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-verified-close-visual-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolated V9 commentary branch
+        uses: actions/checkout@v5
+        with:
+          ref: research/v9-prestart-live-data-compatibility-20261111
+          persist-credentials: true
+
+      - name: Validate report logic and ETH SMC source integration
+        run: python3 -m unittest discover -s tests -p 'test_v9_daily_4h_close_commentary.py' -q
+
+      - name: Render SVG dashboard and BTC ETH SOL SMC maps
+        run: |
+          set -euo pipefail
+          python3 render_v9_visual_dashboard.py --input forward/v9_close_commentary/latest.json --outdir forward/v9_close_commentary/visuals
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("forward/v9_close_commentary/latest.md")
+          s=p.read_text(encoding="utf-8")
+          dashboard="![ATLAS three-asset dashboard](visuals/dashboard.svg)"
+          if dashboard not in s:
+              marker="4H closed:"
+              i=s.find(marker)
+              if i<0: raise SystemExit("latest report header anchor missing")
+              e=s.find("\\n",i)
+              s=s[:e+1]+"\\n"+dashboard+"\\n"+s[e+1:]
+          for asset in ("BTC","ETH","SOL"):
+              marker=f"## {asset}"
+              image=f"![{asset} Smart Money map](visuals/{asset.lower()}_smc_map.svg)"
+              if image not in s:
+                  s=s.replace(marker,marker+"\\n\\n"+image,1)
+          p.write_text(s,encoding="utf-8")
+          PY
+
+      - name: Publish only report visuals to isolated commentary branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add forward/v9_close_commentary/latest.md forward/v9_close_commentary/visuals/
+          if git diff --cached --quiet; then
+            echo "ATLAS_VISUALS_ALREADY_CURRENT"
+            exit 0
+          fi
+          git commit -m 'Render verified BTC ETH SOL dashboard and SMC zone maps'
+          git pull --rebase origin research/v9-prestart-live-data-compatibility-20261111
+          git push origin HEAD:research/v9-prestart-live-data-compatibility-20261111
+
+      - name: Upload visual report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-btc-eth-sol-visual-report
+          path: forward/v9_close_commentary/visuals/*.svg
+          if-no-files-found: error
+          retention-days: 45
