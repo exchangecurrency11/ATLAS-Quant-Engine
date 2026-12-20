@@ -142,6 +142,7 @@ jobs:
                   f.write(f"- Registered roles: {len(d['agents'])}\\n")
                   f.write(f"- Messages accepted: {d['messagesAccepted']}\\n")
                   f.write(f"- Cross-review conflicts: {', '.join(d['crossReviewConflicts']) or 'none'}\\n")
+                  f.write(f"- Macro Agent: {d['macroStatus']}\\n")
                   f.write(f"- Supervisor decision: {d['supervisorDecision']}\\n")
                   f.write(f"- Incomplete roles: {', '.join(d['incompleteRoles'])}\\n")
                   f.write("- Live permission: disabled\\n")
