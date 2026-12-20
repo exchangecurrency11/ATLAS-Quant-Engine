@@ -162,7 +162,7 @@ def run(dest, revision, memory_path=None):
     phase6=run_phase6(dest)
     report["phase6Status"]=phase6["status"]
     (dest/"agent_team_report.json").write_text(
-        json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\\n",encoding="utf-8")
+        json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
     store.append(run_id,"phase6_gate","supervisor","ALL",phase6,int(time.time()))
     store.export_json(dest/"agent_memory_export.json")
     print(json.dumps({"runId":run_id,"registeredAgents":len(AGENTS),
