@@ -258,19 +258,21 @@ def markdown(report):
                 f"risk={k['caution']}."]
         z=x["structureCommentary"]
         if not z["available"]:
-            parts+=["**BOS/OB/FVG/liquidity:** Not verified for ETH at this timestamp."]
+            parts+=["**BOS/OB/FVG/liquidity:** Not verified at this timestamp."]
         else:
-            ev=z["mostRecentBOSorCHoCH"]
-            parts+=[f"**Latest chart structure:** {ev['event']} {ev['direction']} "
-                    f"at level {ev['brokenLevel']:,.2f} (heuristic, not guaranteed)"
-                    if ev else "**Latest chart structure:** none confirmed."]
-            for q in z["nearestCandidateOB"]:
-                parts+=[f"- Candidate {q['side']} OB body {q['body']['low']:,.2f}–{q['body']['high']:,.2f}; "
-                        "not proven institutional orders."]
-            for q in z["nearestOpenFVG"]:
-                parts+=[f"- Open {q['side']} FVG {q['low']:,.2f}–{q['high']:,.2f}."]
-            for q in z["nearestChartLiquidity"]:
-                parts+=[f"- Chart {q['kind']} near {q['level']:,.2f}; actual resting orders unverified."]
+            for stf,cap in (("1hour","1H"),("4hour","4H"),("daily","Daily")):
+                qtf=z["byTimeframe"][stf]
+                ev=qtf["latestBOSorCHoCH"]
+                parts += [f"**{cap} structure:** {ev['event']} {ev['direction']} "
+                          f"at {ev['brokenLevel']:,.2f}" if ev else f"**{cap} structure:** no confirmed BOS/CHoCH."]
+                for q in qtf["candidateOB"][:3]:
+                    parts += [f"- {cap} candidate {q['side']} OB {q['body']['low']:,.2f}–{q['body']['high']:,.2f}; "
+                              f"{q['state']}, retests={q['retests']}, FVG confluence={q['fvgConfluence']}."]
+                for q in qtf["openFVG"][:3]:
+                    parts += [f"- {cap} open {q['side']} FVG {q['low']:,.2f}–{q['high']:,.2f}."]
+                for q in qtf["chartLiquidity"][:3]:
+                    parts += [f"- {cap} chart {q['kind']} near {q['level']:,.2f}; resting orders unverified."]
+            parts += ["These are OHLCV-derived chart-structure candidates, not confirmed institutional order flow."]
         if a=="SOL":
             parts+=["User 87.50–95.00 USD broad zone is manual context; no automatic retest is inferred."]
     parts+=["", "## Separate V9 next 4H prediction",
