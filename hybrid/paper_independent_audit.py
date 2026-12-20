@@ -411,7 +411,7 @@ def audit(history_root, inventory_path, dest, binance_history=None):
             "stopTargetCollision":"stop first, matching source simulator",
             "grossR":"replayed from OHLC path and partial target logic",
             "netR":"recomputed from declared per-side fee/slippage assumption",
-            "missingHourlyCandle":"reject outcome; never interpolate",
+            "missingHourlyCandle":"use checksum-verified Binance monthly 1H candle when available; otherwise reject; never interpolate",
             "variantIsolation":"each strategy variant validated separately",
         },
         "limitations":[
