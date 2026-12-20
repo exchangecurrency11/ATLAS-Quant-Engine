@@ -331,7 +331,6 @@ def audit(history_root, inventory_path, dest, binance_history=None):
         raise ValueError("inventory mode or immutable 40-char source revision invalid")
     verified=[]
     rejected=[]
-    seen={}
     for item in inv.get("records",[]):
         asset=item.get("asset")
         variant=item.get("variant")
@@ -355,11 +354,6 @@ def audit(history_root, inventory_path, dest, binance_history=None):
             if not math.isclose(first_candle["open"],raw["entry"],rel_tol=1e-8,abs_tol=1e-8):
                 raise ValueError("recorded entry price differs from next 1H candle open")
             net=_verify_net_r(raw)
-            key=(asset,variant,raw["watchKnownUTC"],raw["retestKnownUTC"],raw["entryOpenUTC"],raw["side"])
-            fingerprint=(raw["exitKnownUTC"],raw["exitReason"],raw["targetCount"],raw["realizedR"],raw["netRIllustrative"])
-            if key in seen and seen[key]!=fingerprint:
-                raise ValueError("conflicting duplicate outcome for same asset/variant setup")
-            seen[key]=fingerprint
             verified.append({
                 "asset":asset,"variant":variant,"side":raw["side"],
                 "watchKnownUTC":raw["watchKnownUTC"],"retestKnownUTC":raw["retestKnownUTC"],
@@ -378,11 +372,20 @@ def audit(history_root, inventory_path, dest, binance_history=None):
         except (OSError,ValueError,TypeError,KeyError,OverflowError) as exc:
             rejected.append({"asset":asset,"variant":variant,"reason":str(exc),
                              "snapshotPath":item.get("snapshotPath")})
-    # Identical duplicates of one strategy outcome are retained once.
-    unique={}
+    # Deduplicate exact copies; if one strategy/setup has conflicting outcomes,
+    # remove every copy of that setup from learning (fail closed).
+    grouped=defaultdict(list)
     for row in verified:
         key=(row["asset"],row["variant"],row["watchKnownUTC"],row["retestKnownUTC"],row["entryOpenUTC"],row["side"])
-        unique[key]=row
+        grouped[key].append(row)
+    unique={}
+    for key,group in grouped.items():
+        fingerprints={(x["exitKnownUTC"],x["exitReason"],x["targetCount"],x["realizedR"],x["netRIllustrative"]) for x in group}
+        if len(fingerprints)>1:
+            rejected.append({"asset":key[0],"variant":key[1],
+                             "reason":"conflicting duplicate outcomes; all copies excluded"})
+            continue
+        unique[key]=group[0]
     verified=list(unique.values())
     by_variant={}
     for variant in VARIANTS:
