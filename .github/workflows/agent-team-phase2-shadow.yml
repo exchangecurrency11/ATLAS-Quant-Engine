@@ -80,6 +80,13 @@ jobs:
             forward/snapshots
             forward/eth/snapshots
 
+      - name: Download checksum-verified Binance November 2026 replay candles
+        if: steps.paper.outputs.revision != ''
+        continue-on-error: true
+        working-directory: hybrid
+        run: |
+          python3 ../download_binance_um_history.py --start 2026-11 --end 2026-11 --output-dir binance_replay_history --workers 4
+
       - name: Build data, repair, audit and shared-memory roles
         working-directory: hybrid
         env:
@@ -96,7 +103,11 @@ jobs:
             python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 paper_exit_inventory.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 paper_outcome_review.py --history "$archive" --inventory "$dest/paper_exit_inventory.json" --out "$dest/paper_outcome_review.json"
-            python3 paper_independent_audit.py --history "$archive" --inventory "$dest/paper_exit_inventory.json" --out "$dest/independent_audit.json"
+            if [[ -f binance_replay_history/history_1hour.json && -f binance_replay_history/source_manifest.json ]]; then
+              python3 paper_independent_audit.py --history "$archive" --inventory "$dest/paper_exit_inventory.json" --out "$dest/independent_audit.json" --binance-history binance_replay_history
+            else
+              python3 paper_independent_audit.py --history "$archive" --inventory "$dest/paper_exit_inventory.json" --out "$dest/independent_audit.json"
+            fi
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
             python3 agent_orchestrator.py --dest "$dest" --revision "$actual" --memory-path agent-memory/agent_memory.sqlite3
