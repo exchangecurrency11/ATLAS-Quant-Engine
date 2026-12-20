@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from paper_independent_audit import _geometry, _verify_net_r, _replay_path
+from paper_independent_audit import _geometry, _verify_net_r, _replay_path, _verify_retest
 
 
 class IndependentAuditTests(unittest.TestCase):
@@ -48,6 +48,42 @@ class IndependentAuditTests(unittest.TestCase):
             self.assertEqual(result["replayedTargetCount"],0)
             self.assertAlmostEqual(result["replayedGrossR"],-1.0)
             self.assertEqual(result["replayedCandles"],1)
+
+
+    def test_reconstructs_exact_variant_retest_and_atr_stop(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); snap=root/"forward"/"snapshots"; snap.mkdir(parents=True)
+            def write(ts, candle, atr=None, event=False):
+                from datetime import datetime, timezone, timedelta
+                close=datetime.fromtimestamp(ts,timezone.utc)
+                context={"timeframes":{"1hour":{"closeTimeUTC":close.isoformat().replace("+00:00","Z"),"candle":candle}}}
+                if atr is not None: context["atr14_1H"]=atr
+                doc={"status":"VERIFIED_PAPER_OBSERVATION","brokerOrders":False,"productionSystemModified":False,
+                     "targetClosed1HUTC":close.isoformat().replace("+00:00","Z"),
+                     "observedAtUTC":(close+timedelta(minutes=15)).isoformat().replace("+00:00","Z"),
+                     "inputSHA256":{"main":"a"*64,"1hour":"b"*64,"4hour":"c"*64,"daily":"d"*64},
+                     "marketContext":{"SOLUSDT_PERP.A":context}}
+                if event:
+                    doc["results"]={"SOLUSDT_PERP.A":{"V7_signal_filter":{"newWatchAtThisClose":[{
+                        "knownUTC":ts,"side":"bearish","BOSLevel":101.2,
+                        "higherTimeframes":["bearish","bearish"],"RSI14":40.0,"volumeChangePct":30.0
+                    }]}}}
+                name=close.strftime("%Y-%m-%dT%H-00Z.json")
+                (snap/name).write_text(json.dumps(doc))
+            write(1767229200,{"open":101,"high":102,"low":100,"close":101.5},event=True)
+            write(1767232800,{"open":101.1,"high":101.3,"low":100.9,"close":101.0})
+            write(1767236400,{"open":101.0,"high":101.5,"low":100.5,"close":100.8},atr=2.0)
+            raw={"side":"bearish","watchKnownUTC":1767229200,"retestKnownUTC":1767236400,"stop":102.2}
+            result=_verify_retest(root,"SOL","V7_signal_filter",raw)
+        self.assertAlmostEqual(result["BOSLevel"],101.2)
+        self.assertAlmostEqual(result["reconstructedStop"],102.2)
+
+    def test_rejects_retest_without_exact_variant_watch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); snap=root/"forward"/"snapshots"; snap.mkdir(parents=True)
+            raw={"side":"bearish","watchKnownUTC":1767229200,"retestKnownUTC":1767236400,"stop":102.2}
+            with self.assertRaisesRegex(ValueError,"exact variant BOS watch event"):
+                _verify_retest(root,"SOL","V7_signal_filter",raw)
 
     def test_missing_hourly_candle_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
