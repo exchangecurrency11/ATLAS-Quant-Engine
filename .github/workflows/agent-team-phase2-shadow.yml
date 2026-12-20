@@ -128,6 +128,12 @@ jobs:
                       f.write(f"- {a}: SMC {d['smcAgent'][a]['status']}; trend {d['trendAgent'][a]['alignment']}\n")
                   f.write(f"- Macro: {d['macroAgent']['status']}\n")
                   f.write("- Trade signal authority: disabled\n")
+              for p in Path("phase2_result").glob("*/phase6_gate.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Phase 6 promotion gate\\n")
+                  f.write(f"- Status: {d['status']}\\n")
+                  f.write(f"- Valid shadow runs: {d['validShadowRuns']}/{d['requiredShadowRuns']}\\n")
+                  f.write("- Production promotion: not authorized\\n")
               for p in Path("phase2_result").glob("*/phase5_report.json"):
                   d=json.loads(p.read_text())
                   f.write("\\n## Phase 5 Research / Backtest / Optimizer\\n")
