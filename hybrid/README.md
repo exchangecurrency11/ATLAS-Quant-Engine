@@ -108,3 +108,6 @@ These records are explicitly classified as hypothetical paper exits, not broker 
 
 
 `paper_outcome_review.py` joins each validated exit to the immutable snapshot at its original BOS-watch timestamp, extracts only information known at that time, and deduplicates repeated V4/V7 variant records by underlying watch/retest/entry identity. It reports illustrative outcomes and per-asset summaries. Fewer than 30 unique outcomes are explicitly labelled insufficient for pattern claims. It does not reconstruct missing exit prices or costs, tune thresholds, or create a Phase 5 dataset. The Research Agent receives this review as context, but no strategy is changed.
+
+
+`learning_engine.py` evaluates a predeclared set of watch-time features against deduplicated illustrative paper outcomes. It requires at least 30 unique outcomes with verified watch-time context before reporting exploratory associations. Any detected relationship is marked `CANDIDATE_UNTESTED` and requires a separately pre-registered chronological holdout using complete entry/exit prices and decomposed costs. Small samples are reported as insufficient; the engine cannot modify strategy parameters or production.
