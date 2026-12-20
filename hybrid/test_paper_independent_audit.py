@@ -36,7 +36,7 @@ class IndependentAuditTests(unittest.TestCase):
             ]
             for name,close,candle in candles:
                 doc={"status":"VERIFIED_PAPER_OBSERVATION","brokerOrders":False,"productionSystemModified":False,
-                     "targetClosed1HUTC":close,"observedAtUTC":close.replace(":00Z",":15:00Z"),
+                     "targetClosed1HUTC":close,"observedAtUTC":close[:13]+":15:00Z",
                      "inputSHA256":{"main":"a"*64,"1hour":"b"*64,"4hour":"c"*64,"daily":"d"*64},
                      "marketContext":{"SOLUSDT_PERP.A":{"timeframes":{"1hour":{"closeTimeUTC":close,"candle":candle}}}}}
                 (snap/name).write_text(json.dumps(doc))
