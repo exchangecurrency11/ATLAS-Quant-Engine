@@ -90,6 +90,7 @@ jobs:
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
             python3 analysis_agents.py --dest "$dest"
             python3 risk_audit.py --dest "$dest" --revision "$actual"
+            python3 agent_orchestrator.py --dest "$dest" --revision "$actual"
           done
 
       - name: Publish read-only run summary
