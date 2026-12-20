@@ -71,7 +71,8 @@ def run(dest, revision, memory_path=None):
         ("audit",{"phase1":phase1_audit,"independent":governance["independentAuditAgent"]}),
         ("research",{"hypotheses":_load(dest/"research_hypotheses.json"),
                      "paperOutcomeEvidence":_load(dest/"paper_exit_inventory.json"),
-                     "outcomeReview":_load(dest/"paper_outcome_review.json")}),
+                     "outcomeReview":_load(dest/"paper_outcome_review.json"),
+                     "learningReview":_load(dest/"learning_review.json")}),
         ("backtest",_load(dest/"backtest_result.json")),
         ("optimizer",_load(dest/"optimizer_result.json")),
     ):
@@ -120,7 +121,8 @@ def run(dest, revision, memory_path=None):
             limitations=["No order or live permission"],correlation_id=run_id))
 
     messages.append(make_message("research","backtest","ALL","NA","HYPOTHESIS_HANDOFF",
-        {"status":phase5["research"],"hypotheses":len(_load(dest/"research_hypotheses.json").get("hypotheses",[])),
+        {"status":phase5["research"],"learningStatus":phase5.get("learning","UNAVAILABLE"),
+         "hypotheses":len(_load(dest/"research_hypotheses.json").get("hypotheses",[])),
          "paperExits":_load(dest/"paper_exit_inventory.json").get("validatedHypotheticalExitCount",0),
          "uniqueOutcomes":_load(dest/"paper_outcome_review.json").get("uniqueHypotheticalOutcomes",0),
          "learningStatus":_load(dest/"paper_outcome_review.json").get("learningStatus","UNAVAILABLE")},
