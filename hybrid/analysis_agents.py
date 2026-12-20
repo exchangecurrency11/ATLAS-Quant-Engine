@@ -126,7 +126,9 @@ def macro_agent(dest, target_utc):
     return {
         "status": "CONTEXT_ONLY", "bias": "UNKNOWN",
         "asOfUTC": doc["asOfUTC"], "sources": sources,
-        "observations": observations, "tradeSignal": False,
+        "sourceStatus": doc.get("sourceStatus", {}),
+        "observations": observations, "limitations": doc.get("limitations", []),
+        "tradeSignal": False,
     }
 
 
