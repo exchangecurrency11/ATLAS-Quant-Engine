@@ -4,6 +4,7 @@ No pooled cross-strategy observations. Each variant has its own chronological
 train/validation split. Small samples never produce candidate patterns.
 """
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -57,7 +58,9 @@ def run(dest):
         (dest/"learning_review.json").write_text(json.dumps(result,indent=2)+"\n")
         print(json.dumps({"mode":result["mode"],"status":result["status"],"productionChange":False}))
         return result
-    audit=json.loads(audit_path.read_text(encoding="utf-8"))
+    audit_bytes=audit_path.read_bytes()
+    audit=json.loads(audit_bytes)
+    audit_sha256=hashlib.sha256(audit_bytes).hexdigest()
     if audit.get("mode")!="INDEPENDENT_PAPER_OUTCOME_AUDIT":
         raise ValueError("learning refuses non-independent audit input")
     revision=audit.get("sourceRevision")
@@ -145,6 +148,9 @@ def run(dest):
     result={
         "schemaVersion":2,"mode":"VARIANT_ISOLATED_PAPER_LEARNING","status":overall,
         "sourceRevision":revision,"inputAuditStatus":"INDEPENDENT_PAPER_OUTCOME_AUDIT",
+        "independentAuditSha256":audit_sha256,
+        "independentAuditVerifiedRows":len(rows),
+        "independentAuditRejectedRows":audit.get("rejectedRecords",0),
         "minimumTotalPerVariant":MIN_TOTAL,"minimumTrainingPerVariant":MIN_TRAIN,
         "minimumChronologicalValidationPerVariant":MIN_HOLDOUT,
         "split":"chronological 70/30; earlier outcomes train, later outcomes validation",
