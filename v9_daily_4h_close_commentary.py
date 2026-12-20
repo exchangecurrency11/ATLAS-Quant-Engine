@@ -245,7 +245,7 @@ def markdown(report):
            ""]
     for a in ("BTC","ETH","SOL"):
         x=report["assets"][a]
-        parts+=["",f"## {a}"]
+        parts+=["",f"## {a}", "", f"![{a} Smart Money map](visuals/{a.lower()}_smc_map.svg)", ""]
         for tf,cap in (("daily","Daily"),("4hour","4H")):
             v=x["timeframes"][tf]
             c=v["OHLCV"]
