@@ -8,6 +8,7 @@ This does NOT establish exchange fills, funding, executable liquidity, or
 realized P&L. Missing candles make an outcome ineligible for learning.
 """
 import argparse
+import calendar
 import hashlib
 import json
 import math
@@ -21,6 +22,7 @@ from paper_exit_inventory import epoch, _valid_snapshot, VARIANTS, ASSETS
 HASH=re.compile(r"^[0-9a-f]{40}$")
 TOL=1e-8
 MAX_HOLD_BARS=24
+_BINANCE_CACHE={}
 
 
 def _finite(value):
@@ -55,6 +57,68 @@ def _load_snapshot(root, asset, close_ts):
     if not all(_finite(x) and x>0 for x in (o,h,l,c)) or h<max(o,c,l) or l>min(o,c,h):
         raise ValueError("invalid OHLC geometry")
     return doc,candle,hashlib.sha256(raw).hexdigest(),path.relative_to(Path(root)).as_posix()
+
+
+def _official_binance_bar(history_dir, asset, close_ts):
+    if asset not in ("BTC","SOL"):
+        raise ValueError("official fallback archive supports BTC/SOL only")
+    folder=Path(history_dir)
+    cache_key=str(folder.resolve())
+    if cache_key not in _BINANCE_CACHE:
+        manifest=json.loads((folder/"source_manifest.json").read_text(encoding="utf-8"))
+        if manifest.get("source")!="Binance official data.binance.vision FUTURES/UM monthly 1h klines":
+            raise ValueError("official Binance source manifest mismatch")
+        packed=json.loads((folder/"history_1hour.json").read_text(encoding="utf-8"))
+        data={}
+        for item in packed:
+            symbol=item.get("symbol")
+            bars=item.get("history")
+            if symbol not in ("BTCUSDT_PERP.A","SOLUSDT_PERP.A") or not isinstance(bars,list):
+                raise ValueError("official Binance history schema mismatch")
+            mapping={row.get("t"):row for row in bars if isinstance(row,dict)}
+            if len(mapping)!=len(bars):
+                raise ValueError("official Binance history has duplicate or malformed timestamps")
+            data[symbol]=mapping
+        _BINANCE_CACHE[cache_key]=(manifest,data)
+    manifest,data=_BINANCE_CACHE[cache_key]
+    open_ts=close_ts-3600
+    month=datetime.fromtimestamp(open_ts,timezone.utc).strftime("%Y-%m")
+    exchange_symbol=asset+"USDT"
+    proofs=[x for x in manifest.get("inputFiles",[])
+            if x.get("symbol")==exchange_symbol and x.get("month")==month]
+    if len(proofs)!=1:
+        raise ValueError("official Binance monthly checksum proof missing")
+    proof=proofs[0]
+    digest=proof.get("sha256")
+    if not isinstance(digest,str) or not re.fullmatch(r"[0-9a-f]{64}",digest):
+        raise ValueError("official Binance monthly SHA256 proof invalid")
+    expected_bars=calendar.monthrange(int(month[:4]),int(month[5:]))[1]*24
+    if proof.get("bars")!=expected_bars:
+        raise ValueError("official Binance month is not complete")
+    row=data.get(asset+"USDT_PERP.A",{}).get(open_ts)
+    if not isinstance(row,dict):
+        raise ValueError("official Binance candle missing at required hour")
+    o,h,l,cl=(row.get(k) for k in ("o","h","l","c"))
+    if not all(_finite(x) and x>0 for x in (o,h,l,cl)) or h<max(o,cl,l) or l>min(o,cl,h):
+        raise ValueError("official Binance OHLC geometry invalid")
+    history_sha=hashlib.sha256((folder/"history_1hour.json").read_bytes()).hexdigest()
+    return {"open":o,"high":h,"low":l,"close":cl,"volume":row.get("v")},{
+        "source":"BINANCE_OFFICIAL_MONTHLY_1H_KLINE_SHA256_VERIFIED",
+        "symbol":exchange_symbol,"month":month,"monthlyZipSha256":digest,
+        "historyFileSha256":history_sha,"archiveUrl":proof.get("url"),
+        "openTimeUTC":open_ts,"closeTimeUTC":close_ts,
+    }
+
+
+def _load_replay_candle(root, asset, close_ts, binance_history=None):
+    try:
+        _,candle,sha,path=_load_snapshot(root,asset,close_ts)
+        return candle,{"source":"IMMUTABLE_PAPER_SNAPSHOT","snapshotPath":path,"snapshotSha256":sha}
+    except FileNotFoundError:
+        if binance_history is None:
+            raise
+        candle,proof=_official_binance_bar(binance_history,asset,close_ts)
+        return candle,proof
 
 
 def _find_exit_record(doc, asset, variant, raw_exit):
@@ -184,7 +248,7 @@ def _geometry(raw):
     return entry,stop,risk,targets
 
 
-def _replay_path(root, asset, raw):
+def _replay_path(root, asset, raw, binance_history=None):
     entry_ts=raw["entryOpenUTC"]
     exit_ts=raw["exitKnownUTC"]
     side=raw["side"]
@@ -202,8 +266,8 @@ def _replay_path(root, asset, raw):
     candles=[]
     for bar_start in range(entry_ts,exit_ts,3600):
         close_ts=bar_start+3600
-        _,bar,sha,path=_load_snapshot(root,asset,close_ts)
-        candles.append({"closeUTC":close_ts,"snapshotPath":path,"snapshotSha256":sha,"ohlc":bar})
+        bar,proof=_load_replay_candle(root,asset,close_ts,binance_history)
+        candles.append({"closeUTC":close_ts,"provenance":proof,"ohlc":bar})
         o,h,l,c=(bar[k] for k in ("open","high","low","close"))
         is_short=side=="bearish"
         hit_stop=h>=stop if is_short else l<=stop
@@ -254,7 +318,7 @@ def _verify_net_r(raw):
     return expected
 
 
-def audit(history_root, inventory_path, dest):
+def audit(history_root, inventory_path, dest, binance_history=None):
     root=Path(history_root)
     inv=json.loads(Path(inventory_path).read_text(encoding="utf-8"))
     revision=inv.get("sourceRevision")
@@ -281,7 +345,7 @@ def audit(history_root, inventory_path, dest):
             _find_exit_record(exit_doc,asset,variant,raw)
             watch=_watch_features(root,asset,variant,raw)
             setup=_verify_retest(root,asset,variant,raw)
-            replay=_replay_path(root,asset,raw)
+            replay=_replay_path(root,asset,raw,binance_history)
             first_candle=replay["candles"][0]["ohlc"]
             if not math.isclose(first_candle["open"],raw["entry"],rel_tol=1e-8,abs_tol=1e-8):
                 raise ValueError("recorded entry price differs from next 1H candle open")
@@ -362,5 +426,6 @@ if __name__=="__main__":
     p.add_argument("--history",type=Path,required=True)
     p.add_argument("--inventory",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--binance-history",type=Path,default=None)
     a=p.parse_args()
-    audit(a.history,a.inventory,a.out)
+    audit(a.history,a.inventory,a.out,a.binance_history)
