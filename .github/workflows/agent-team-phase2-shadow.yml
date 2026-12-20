@@ -89,6 +89,7 @@ jobs:
             python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
             python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
             python3 analysis_agents.py --dest "$dest"
+            python3 risk_audit.py --dest "$dest" --revision "$actual"
           done
 
       - name: Publish read-only run summary
@@ -100,7 +101,7 @@ jobs:
           from pathlib import Path
           p = next(Path("phase2_result").glob("*/health.json"), None)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write("# ATLAS Agent Team Phase 3\n\n")
+              f.write("# ATLAS Agent Team Phase 4\n\n")
               f.write("Isolated shadow run only; production, alerts and orders are untouched.\n\n")
               if p:
                   d=json.loads(p.read_text())
@@ -120,6 +121,13 @@ jobs:
                       f.write(f"- {a}: SMC {d['smcAgent'][a]['status']}; trend {d['trendAgent'][a]['alignment']}\n")
                   f.write(f"- Macro: {d['macroAgent']['status']}\n")
                   f.write("- Trade signal authority: disabled\n")
+              for p in Path("phase2_result").glob("*/risk_audit.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\n## Phase 4 independent risk and audit\n")
+                  f.write(f"- Risk: {d[\"riskAgent\"][\"status\"]}\n")
+                  f.write(f"- Independent audit: {d[\"independentAuditAgent\"][\"status\"]}\n")
+                  f.write(f"- Failed checks: {len(d[\"independentAuditAgent\"][\"failedChecks\"])}\n")
+                  f.write("- Live permission: disabled\n")
           PY
 
       - name: Store Agent Team shadow artifacts
