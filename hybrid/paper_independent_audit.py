@@ -95,6 +95,11 @@ def _official_binance_bar(history_dir, asset, close_ts):
     expected_bars=calendar.monthrange(int(month[:4]),int(month[5:]))[1]*24
     if proof.get("bars")!=expected_bars:
         raise ValueError("official Binance month is not complete")
+    expected_url=f"https://data.binance.vision/data/futures/um/monthly/klines/{exchange_symbol}/1h/{exchange_symbol}-1h-{month}.zip"
+    if proof.get("url")!=expected_url:
+        raise ValueError("official Binance archive URL does not match symbol/month")
+    if type(manifest.get("checksumsVerified")) is not int or manifest["checksumsVerified"]<1:
+        raise ValueError("official Binance checksum verification count missing")
     row=data.get(asset+"USDT_PERP.A",{}).get(open_ts)
     if not isinstance(row,dict):
         raise ValueError("official Binance candle missing at required hour")
