@@ -124,9 +124,12 @@ jobs:
               for p in Path("phase2_result").glob("*/risk_audit.json"):
                   d=json.loads(p.read_text())
                   f.write("\n## Phase 4 independent risk and audit\n")
-                  f.write(f"- Risk: {d[\"riskAgent\"][\"status\"]}\n")
-                  f.write(f"- Independent audit: {d[\"independentAuditAgent\"][\"status\"]}\n")
-                  f.write(f"- Failed checks: {len(d[\"independentAuditAgent\"][\"failedChecks\"])}\n")
+                  risk_status = d["riskAgent"]["status"]
+                  audit_status = d["independentAuditAgent"]["status"]
+                  failed_count = len(d["independentAuditAgent"]["failedChecks"])
+                  f.write(f"- Risk: {risk_status}\n")
+                  f.write(f"- Independent audit: {audit_status}\n")
+                  f.write(f"- Failed checks: {failed_count}\n")
                   f.write("- Live permission: disabled\n")
           PY
 
