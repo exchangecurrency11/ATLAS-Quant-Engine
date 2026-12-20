@@ -1,0 +1,124 @@
+name: ATLAS Agent Team Phase 2 shadow integration (READ ONLY)
+on:
+  push:
+    branches: [feat/agent-team-phase2-shared-memory]
+    paths:
+      - "hybrid/**"
+      - ".github/workflows/agent-team-phase2-shadow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-agent-team-phase2-shadow
+  cancel-in-progress: false
+
+jobs:
+  phase2-shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated Phase 2 branch
+        uses: actions/checkout@v5
+        with:
+          ref: feat/agent-team-phase2-shared-memory
+          persist-credentials: false
+
+      - name: Run complete hybrid and agent test suite
+        working-directory: hybrid
+        run: python3 -m unittest -v
+
+      - name: Build current closed-hour shadow snapshot
+        working-directory: hybrid
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target="$(date -u +%Y-%m-%dT%H:00:00Z)"
+          python3 shadow.py --target "$target" --out phase2_result
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p, = Path("phase2_result").glob("*/health.json")
+          d = json.loads(p.read_text())
+          print(json.dumps({"targetUTC": d.get("targetUTC"), "health": d.get("health"),
+                            "availablePairs": d.get("availablePairs")}, indent=2))
+          PY
+
+      - name: Resolve immutable paper archive revision
+        id: paper
+        working-directory: hybrid
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          d=json.loads(next(Path("phase2_result").glob("*/health.json")).read_text())
+          rev=d.get("refs",{}).get("experiment","")
+          if re.fullmatch("[0-9a-f]{40}",rev):
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                  f.write("revision="+rev+"\n")
+          PY
+
+      - name: Checkout immutable paper observation archive
+        if: steps.paper.outputs.revision != ''
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.paper.outputs.revision }}
+          path: paper_archive
+          persist-credentials: false
+          sparse-checkout: |
+            forward/snapshots
+            forward/eth/snapshots
+
+      - name: Build research and Phase 1 role decisions
+        working-directory: hybrid
+        env:
+          EXPECTED_REVISION: ${{ steps.paper.outputs.revision }}
+        run: |
+          set -euo pipefail
+          archive=../paper_archive
+          actual="$(git -C "$archive" rev-parse HEAD 2>/dev/null || true)"
+          if [[ -z "$EXPECTED_REVISION" || "$actual" != "$EXPECTED_REVISION" ]]; then
+            archive=../missing_paper_archive
+            actual=UNAVAILABLE
+          fi
+          for dest in phase2_result/*; do
+            python3 integrate.py --history "$archive" --dest "$dest" --revision "$actual"
+            python3 agent_team.py --history "$archive" --dest "$dest" --revision "$actual"
+            python3 phase2_supervisor.py --dest "$dest" --revision "$actual"
+          done
+
+      - name: Publish read-only run summary
+        if: always()
+        working-directory: hybrid
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = next(Path("phase2_result").glob("*/health.json"), None)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("# ATLAS Agent Team Phase 2\n\n")
+              f.write("Isolated shadow run only; production, alerts and orders are untouched.\n\n")
+              if p:
+                  d=json.loads(p.read_text())
+                  f.write("## Data health\n")
+                  for a,s in d.get("health",{}).items(): f.write(f"- {a}: {s}\n")
+              for p in Path("phase2_result").glob("*/shared_memory.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\n## Shared memory\n")
+                  f.write(f"- incidents: {len(d.get('incidents', []))}\n")
+                  for a,v in d.get("assetSummary",{}).items():
+                      f.write(f"- {a}: {v['supervisorDecision']} ({v['incidents']} incidents)\n")
+                  f.write(f"- live permission: {d['decisionContext']['livePermission']}\n")
+          PY
+
+      - name: Store Phase 2 shadow artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-agent-team-phase2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: hybrid/phase2_result/
+          if-no-files-found: warn
+          retention-days: 90
