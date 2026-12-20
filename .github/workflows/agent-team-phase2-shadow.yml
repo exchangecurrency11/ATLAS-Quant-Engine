@@ -136,6 +136,18 @@ jobs:
                   f.write(f"- Status: {d['status']}\\n")
                   f.write(f"- Valid shadow runs: {d['validShadowRuns']}/{d['requiredShadowRuns']}\\n")
                   f.write("- Production promotion: not authorized\\n")
+              for p in Path("phase2_result").glob("*/paper_exit_inventory.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Paper outcome inventory\\n")
+                  f.write(f"- Validated hypothetical exit records: {d['validatedHypotheticalExitCount']}\\n")
+                  f.write("- Executed fills inferred: no\\n")
+                  f.write("- Research dataset created: no\\n")
+              for p in Path("phase2_result").glob("*/paper_outcome_review.json"):
+                  d=json.loads(p.read_text())
+                  f.write("\\n## Deduplicated learning review\\n")
+                  f.write(f"- Unique hypothetical outcomes: {d['uniqueHypotheticalOutcomes']}\\n")
+                  f.write(f"- Learning status: {d['learningStatus']}\\n")
+                  f.write("- Strategy changes: none\\n")
               for p in Path("phase2_result").glob("*/phase5_report.json"):
                   d=json.loads(p.read_text())
                   f.write("\\n## Phase 5 Research / Backtest / Optimizer\\n")
