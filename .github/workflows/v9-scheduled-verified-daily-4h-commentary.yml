@@ -155,9 +155,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_v9_daily_4h_close_commentary.py' -q
-          python3 render_v9_visual_dashboard.py \\
-            --input forward/v9_close_commentary/latest.json \\
-            --outdir forward/v9_close_commentary/visuals
+          python3 render_v9_visual_dashboard.py --input forward/v9_close_commentary/latest.json --outdir forward/v9_close_commentary/visuals
 
       - name: Attest matching candle times and append-only 4H interpretation history
         if: steps.retry_gate.outputs.capture == 'true' && steps.eth_ready.outputs.run == 'true'
