@@ -28,3 +28,23 @@ Her 4 saatlik kapanışta üç varlık için ortak rapor, UTC 00 kapanışında 
 5. Haber kontrolü Bitcoin Core, Ethereum, Solana durumu ve Fed kaynaklarında sınırlı başlık taraması yapar. Erişim hatası ve kritik olay yeni kararı engeller. Geçmiş örneğe güncel haber katılmaz.
 6. Karar için güncel V7 bekleyen sanal giriş, üç dönem uyumu ve risk onayı gerekir. Bu ATLAS Desk araştırma kuralıdır, mevcut strateji veya ChatGPT görevlerini değiştirmez.
 7. Rapor ve olay bildirimleri ayrı kimlikle saklanır. GitHub okuma sınırlarında gerekirse yalnız içerik okuma yetkili GITHUB_TOKEN ortam değişkeni kullan. Kaynaklar ve bildirimler dış hizmetlere bağlıdır.
+
+## TP araştırması · 0.2
+
+LONG veya SHORT teyidinde referans olarak kapanışı kullanır. R, giriş ile stop arasındaki mutlak mesafedir. TP1, TP2 ve TP3 olumlu yönde sırasıyla 1R, 2R ve 3R uzaklıktadır. Bunlar maliyet öncesi mekanik seviyelerdir. BEKLE ve doğrulanmamış durumlarda yeni hedef yoktur.
+
+Sanal işlem izleme sonraki saatlik açılışla hedefleri tekrar hesaplar. Bu, izleyicinin bildirimi geldiğinde o fiyattan işlem yapılabildiği anlamına gelmez. Stop yönü veya mesafesi geçersizse işlem iptal olur. Her hedefte üçte bir çıkış, sabit stop, aynı mumda stop önceliği, stopun ötesinde açılırsa daha kötü açılış, 24 saat sonunda kalan kısmın kapanıştan çıkışı uygulanır. Ücret ve kayma toplamı yön başına 9 baz puan varsayılır. Fonlama hariçtir. BTC-tp.json, ETH-tp.json ve SOL-tp.json yerel sonuçlardır. İlk saat tanı testi ayrı gösterilir.
+
+Arşiv deneyi için ZIP içindeki AtlasDesk klasöründen macOS/Linux üzerinde:
+```sh
+export PYTHONPATH="$PWD/archive_engine"
+for s in BTCUSDT ETHUSDT SOLUSDT; do python3 compare_tp.py "$s"; done
+python3 verify_tp.py .
+```
+Windows PowerShell:
+```powershell
+$env:PYTHONPATH = "$PWD/archive_engine"
+foreach ($s in "BTCUSDT","ETHUSDT","SOLUSDT") { python compare_tp.py $s }
+python verify_tp.py .
+```
+İndirme Binance USD-M aylık arşivlerine ağ erişimi gerektirir. A dönemi Aralık 2024–Kasım 2025, B dönemi Aralık 2025–Kasım 2026. Öncesinde üç aylık gösterge geçmişi var. Dönem sonunu aşan 24 saatlik pencereler dışarıda kalır. Girişler V7_signal_filter geçmiş simülasyonuna sabitlenir. Çıkış değişince yeniden giriş değişmez. strict=1 üç zaman diliminde EMA ve kapanıştaki stop mesafesi filtresidir. Geçmiş haber, eşzamanlı portföy veto koşulları ve yayın gecikmesi modellenmez. Bu canlı işlem raporu veya tam bir portföy testi değildir.
