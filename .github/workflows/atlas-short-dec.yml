@@ -1,0 +1,63 @@
+name: ATLAS December holdout archive
+on:
+  push:
+    branches: [research/atlas-desk-tp-20261221]
+    paths: ['.github/workflows/atlas-short-dec.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c60e691e69a27d45b0c014b729c68c0792fd757e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /download_binance_um_history.py
+      - name: Verify daily archives and extract complete hours
+        run: |
+          python3 - <<'PY'
+          from download_binance_um_history import get
+          import hashlib, io, csv, json, math
+          from zipfile import ZipFile
+          from datetime import datetime, timezone
+          from concurrent.futures import ThreadPoolExecutor
+          def download(job):
+              s,day=job
+              date=f'2026-12-{day:02d}'
+              url=f'https://data.binance.vision/data/futures/um/daily/klines/{s}/1h/{s}-1h-{date}.zip'
+              try:
+                  blob=get(url)
+                  chk=get(url+'.CHECKSUM',max_size=2000).decode('utf-8-sig').split()[0].lower()
+                  assert hashlib.sha256(blob).hexdigest()==chk
+                  with ZipFile(io.BytesIO(blob)) as z:
+                      files=[f for f in z.namelist() if f.endswith('.csv')]
+                      assert len(files)==1 and files[0].split('/')[-1]==f'{s}-1h-{date}.csv'
+                      rows=[]
+                      for a in csv.reader(io.StringIO(z.read(files[0]).decode('utf-8-sig'))):
+                          if not a or a[0].lower().replace('_',' ')=='open time':continue
+                          t=int(a[0]);t=t//1000000 if t>=10**15 else t//1000
+                          values=list(map(float,a[1:6]));o,h,l,c,v=values
+                          assert all(map(math.isfinite,values)) and 0<l<=min(o,c)<=max(o,c)<=h and v>=0
+                          rows.append(dict(zip(['o','h','l','c','v'],values),t=t))
+                  start=int(datetime(2026,12,day,tzinfo=timezone.utc).timestamp())
+                  assert len(rows)==24 and all(r['t']==start+i*3600 for i,r in enumerate(rows))
+                  return s,day,dict(url=url,sha256=chk,bars=rows)
+              except Exception as e:
+                  return s,day,dict(error=str(e)[:250])
+          jobs=[(s,d) for s in ('BTCUSDT','ETHUSDT','SOLUSDT') for d in range(1,21)]
+          with ThreadPoolExecutor(8) as pool:results=list(pool.map(download,jobs))
+          out={}
+          for s,day,data in results:out.setdefault(s,{})[day]=data
+          for s,d in out.items():print(s,sum('bars' in x for x in d.values()),'/20')
+          with open('december.json','w') as f:json.dump(out,f)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-december-verified
+          path: december.json
+          retention-days: 2
+          if-no-files-found: error
