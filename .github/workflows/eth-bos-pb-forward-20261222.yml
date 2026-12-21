@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: research/eth-bos-pb-forward-20261222
-      - run: python3 eth_bos_pb_forward.py
+      - run: PYTHONPATH=research/eth_bos_pb_lib python3 eth_bos_pb_forward.py
       - name: Save research ledger only
         run: |
           git config user.name "ATLAS Paper Research"
