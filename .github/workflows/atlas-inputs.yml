@@ -33,16 +33,16 @@ jobs:
           import json
           for symbol in ['BTCUSDT','ETHUSDT','SOLUSDT']:
               with ThreadPoolExecutor(4) as pool:
-                  a=list(pool.map(lambda m:download_month(symbol,m),months_inclusive('2024-09','2026-11')))
+                  a=list(pool.map(lambda m:download_month(symbol,m),months_inclusive('2022-09','2024-11')))
               bars=[b for row in a for b in row[2]]
-              assert len(bars)==19704 and all(b['t']==bars[0]['t']+3600*i for i,b in enumerate(bars))
+              assert len(bars)==19728 and all(b['t']==bars[0]['t']+3600*i for i,b in enumerate(bars))
               with open(symbol+'.json','w') as f:
                   json.dump(dict(bars=bars,archives=[row[3] for row in a]),f,separators=(',',':'))
               print(symbol,len(bars))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: atlas-historical-inputs
+          name: atlas-historical-prior
           path: '*USDT.json'
           retention-days: 2
           if-no-files-found: error
