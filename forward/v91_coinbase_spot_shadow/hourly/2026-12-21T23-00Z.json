@@ -1,0 +1,91 @@
+{
+  "mode": "V91_COINBASE_HOURLY_SPOT_INDEPENDENT_SHADOW_READ_ONLY",
+  "targetClosed1HUTC": "2026-12-21T23:00:00Z",
+  "observedAtUTC": "2026-12-21T23:16:49.892770Z",
+  "venue": "COINBASE_EXCHANGE_SPOT_USD_NOT_BINANCE_USDM_FUTURES",
+  "assets": {
+    "BTC": {
+      "coinbaseSpotClosed1H": {
+        "status": "VALID_COINBASE_SPOT_CLOSED_1H",
+        "httpCode": 200,
+        "candle": {
+          "openTimeUTC": "2026-12-21T22:00:00Z",
+          "closeTimeUTC": "2026-12-21T23:00:00Z",
+          "open": 44871.74,
+          "high": 45152.0,
+          "low": 44861.0,
+          "close": 45073.14,
+          "spotBaseVolume": 516.4385354
+        }
+      },
+      "sameHourSpotVsPerpetualContext": {
+        "coinbaseSpot1HReturnBps": 44.8835,
+        "coinalyzePerpetual1HReturnBps": 44.7015,
+        "returnDifferenceBps": 0.182,
+        "sameHourlyCandleDirection": true,
+        "comparisonType": "DIRECTION_AND_RETURN_ONLY_DIFFERENT_MARKETS",
+        "notDirectPriceOrVolumeParity": true,
+        "notAnEntryFilterOrSignal": true
+      }
+    },
+    "ETH": {
+      "coinbaseSpotClosed1H": {
+        "status": "VALID_COINBASE_SPOT_CLOSED_1H",
+        "httpCode": 200,
+        "candle": {
+          "openTimeUTC": "2026-12-21T22:00:00Z",
+          "closeTimeUTC": "2026-12-21T23:00:00Z",
+          "open": 1475.56,
+          "high": 1494.04,
+          "low": 1474.8,
+          "close": 1483.05,
+          "spotBaseVolume": 4984.25021002
+        }
+      },
+      "sameHourSpotVsPerpetualContext": {
+        "coinbaseSpot1HReturnBps": 50.7604,
+        "coinalyzePerpetual1HReturnBps": 52.1489,
+        "returnDifferenceBps": -1.3886,
+        "sameHourlyCandleDirection": true,
+        "comparisonType": "DIRECTION_AND_RETURN_ONLY_DIFFERENT_MARKETS",
+        "notDirectPriceOrVolumeParity": true,
+        "notAnEntryFilterOrSignal": true
+      }
+    },
+    "SOL": {
+      "coinbaseSpotClosed1H": {
+        "status": "VALID_COINBASE_SPOT_CLOSED_1H",
+        "httpCode": 200,
+        "candle": {
+          "openTimeUTC": "2026-12-21T22:00:00Z",
+          "closeTimeUTC": "2026-12-21T23:00:00Z",
+          "open": 57.53,
+          "high": 58.16,
+          "low": 57.52,
+          "close": 57.93,
+          "spotBaseVolume": 54360.90137996
+        }
+      },
+      "sameHourSpotVsPerpetualContext": {
+        "coinbaseSpot1HReturnBps": 69.5289,
+        "coinalyzePerpetual1HReturnBps": 69.5048,
+        "returnDifferenceBps": 0.0242,
+        "sameHourlyCandleDirection": true,
+        "comparisonType": "DIRECTION_AND_RETURN_ONLY_DIFFERENT_MARKETS",
+        "notDirectPriceOrVolumeParity": true,
+        "notAnEntryFilterOrSignal": true
+      }
+    }
+  },
+  "coinalyzeComparisonStatus": "V9_SAME_HOUR_AVAILABLE",
+  "successAllThreeCoinbaseSpotClosed1H": true,
+  "allThreeSameHourV9Comparisons": true,
+  "noIndependentLiveBinancePerpetualOHLCParity": true,
+  "noCoinalyzeVolumeParityClaim": true,
+  "noEntrySignalOrVeto": true,
+  "originalV7Unmodified": true,
+  "v91RulesUnmodified": true,
+  "noBrokerOrders": true,
+  "noNotifications": true,
+  "noPaperTradesSynthesized": true
+}
