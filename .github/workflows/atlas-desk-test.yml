@@ -1,0 +1,31 @@
+name: ATLAS Desk isolated verification
+on:
+  push:
+    branches: [research/atlas-desk-20261221]
+    paths: ['AtlasDesk/**', '.github/workflows/atlas-desk-test.yml']
+permissions:
+  contents: read
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: AtlasDesk
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: AtlasDesk
+      - name: Rebuild pinned data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 replay.py
+      - name: Tests and historical run
+        run: |
+          python3 -m unittest -v
+          python3 desk.py
+      - name: Live read-only check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 desk.py --live
