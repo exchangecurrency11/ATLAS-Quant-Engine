@@ -42,3 +42,30 @@ def simulate(p,bars,levels=(1,2,3),limit=24,bps=9):
     return dict(net=net,hits=hits,reason=reason,hours=i+1)
 
 MODES={'desk1h':((),1),'tp1':((1,),24),'tp2':((2,),24),'tp3':((3,),24),'scale':((1,2,3),24)}
+
+def levels_text(p):
+    def f(n):return f'{n:,.2f}'.translate(str.maketrans('.,',',.'))
+    return ' · '.join([f"Giriş {f(p['entry'])}",f"SL {f(p['stop'])}"]+
+        [f'TP{i} {f(x)} ({i}R)' for i,x in enumerate(p['targets'],1)])
+
+def track(samples):
+    """Reference the first recorded decision only, with the following 1H open."""
+    out=[]
+    for idx,(t,a) in enumerate(samples[:-1]):
+        if a['verdict'] not in ('LONG','SHORT'):continue
+        bars=[]
+        for j,(u,b) in enumerate(samples[idx+1:idx+25]):
+            if u!=t+(j+1)*3600 or 'error' in b:break
+            bars.append(dict(zip(('o','h','l','c','v'),b['frames']['1hour']['c']),t=u-3600))
+        rec={'signal':t,'status':'GAP','actual':None}
+        out.append(rec)
+        if not bars:continue
+        try:p=plan(bars[0]['o'],a['pending']['stop'],a['verdict'])
+        except ValueError:
+            rec['status']='CANCEL'
+            continue
+        rec['actual']=p
+        rec['result']=simulate(p,bars)
+        if rec['result']:rec['status']=rec['result']['reason']
+        elif len(bars)==len(samples)-idx-1:rec['status']='OPEN'
+    return out
