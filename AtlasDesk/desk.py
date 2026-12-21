@@ -2,6 +2,7 @@
 import argparse, webbrowser, secrets, sys
 from concurrent.futures import ThreadPoolExecutor
 from panel import *
+from targets import levels_text, track
 
 HOME=Path(__file__).resolve().parent
 
@@ -41,7 +42,7 @@ def notify(db,t,rows,page,folder,send=False):
     if errors and not routine:notices.append(('veri',errors))
     for kind,assets in notices:
         name=f'{t}-{kind}'
-        text=f'ATLAS · {kind} · {tr(t)} TSİ\n'+'\n'.join(s[:3]+' '+rows[s]['verdict'] for s in assets)
+        text=f'ATLAS · {kind} · {tr(t)} TSİ\n'+'\n'.join(s[:3]+' '+rows[s]['verdict']+('\nKoşullu · '+levels_text(rows[s]['plan']) if 'plan' in rows[s] else '') for s in assets)
         (folder/(name+'.txt')).write_text(text,encoding='utf8')
         if not send:continue
         with db:
@@ -82,6 +83,10 @@ def cycle(folder,t,fixture=None,send=False,retries=0):
     # Keep first observations immutable in the performance record.
     history=[(u,read(v)['rows']) for u,v in db.execute('SELECT t,payload FROM runs WHERE t<=? ORDER BY t',(t,))]
     stats={s:backtest([(u,data[s]) for u,data in history]) for s in PAIRS}
+    for s in PAIRS:
+        ledger=track([(u,data[s]) for u,data in history])
+        stats[s]['ledger']=ledger
+        (folder/(s[:3]+'-tp.json')).write_text(json.dumps(ledger),encoding='utf8')
     page=panel(t,rows,feeds,stats,source.refs,bool(fixture))
     out=folder/'ATLAS.html'
     tmp=out.with_suffix('.tmp')
