@@ -1,0 +1,48 @@
+name: ATLAS historical inputs for exit study
+on:
+  push:
+    branches: [research/atlas-desk-tp-20261221]
+    paths: ['.github/workflows/atlas-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: AtlasDesk
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c60e691e69a27d45b0c014b729c68c0792fd757e
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /market_structure.py
+            /signal_quality_v7.py
+            /download_binance_um_history.py
+            /backtest_retest_long_v4.py
+      - name: Check futures source continuity and archive hashes
+        run: |
+          PYTHONPATH=source python3 - <<'PY'
+          from download_binance_um_history import download_month, months_inclusive
+          from concurrent.futures import ThreadPoolExecutor
+          import json
+          for symbol in ['BTCUSDT','ETHUSDT','SOLUSDT']:
+              with ThreadPoolExecutor(4) as pool:
+                  a=list(pool.map(lambda m:download_month(symbol,m),months_inclusive('2024-09','2026-11')))
+              bars=[b for row in a for b in row[2]]
+              assert len(bars)==19704 and all(b['t']==bars[0]['t']+3600*i for i,b in enumerate(bars))
+              with open(symbol+'.json','w') as f:
+                  json.dump(dict(bars=bars,archives=[row[3] for row in a]),f,separators=(',',':'))
+              print(symbol,len(bars))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-historical-inputs
+          path: '*USDT.json'
+          retention-days: 2
+          if-no-files-found: error
