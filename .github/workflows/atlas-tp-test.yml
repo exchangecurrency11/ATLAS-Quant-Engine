@@ -1,0 +1,38 @@
+name: ATLAS TP validation
+on:
+  push:
+    branches: [research/atlas-desk-tp-20261221]
+    paths: ['.github/workflows/atlas-tp-test.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: AtlasDesk
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c60e691e69a27d45b0c014b729c68c0792fd757e
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /market_structure.py
+            /signal_quality_v7.py
+            /download_binance_um_history.py
+            /backtest_retest_long_v4.py
+      - name: Compare V7 exits
+        run: |
+          export PYTHONPATH="$PWD/source"
+          for sym in BTCUSDT ETHUSDT SOLUSDT; do
+            python3 -u AtlasDesk/compare_tp.py "$sym"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-tp-audit
+          path: '*USDT.json'
+          if-no-files-found: error
