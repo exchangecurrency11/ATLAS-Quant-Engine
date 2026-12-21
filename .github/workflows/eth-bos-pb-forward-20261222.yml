@@ -1,4 +1,4 @@
-name: ETH BOS PB forward ledger
+name: ETH V4 Adaptive Momentum forward ledger
 on:
   push:
     branches: [research/eth-bos-pb-forward-20261222]
@@ -13,18 +13,18 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: research/eth-bos-pb-forward-20261222
-      - run: PYTHONPATH=research/eth_bos_pb_lib python3 eth_bos_pb_forward.py
+      - run: PYTHONPATH=research/eth_bos_pb_lib python3 eth_v4_forward.py
       - name: Save research ledger only
         run: |
           git config user.name "ATLAS Paper Research"
           git config user.email "atlas-paper@users.noreply.github.com"
-          git add forward/eth_bos_pb_20261222/
+          git add forward/eth_v4_20261222/
           if ! git diff --cached --quiet; then
-            git commit -m "ETH frozen paper archive and statistics"
+            git commit -m "ETH V4 frozen paper archive and statistics"
             git push origin HEAD:research/eth-bos-pb-forward-20261222
           fi
