@@ -1,5 +1,6 @@
 from html import escape as esc
 from engine import *
+from targets import levels_text
 from datetime import timedelta
 
 def tr(t):
@@ -71,7 +72,9 @@ def card(s,a):
         state_text=f'{n} test' if n is not None else esc(state)
         body+=f'<div class="row zone"><span style="color:{color(kind,side)}">{name} {kind}</span>{fmt(l)} – {fmt(h)}<small>{state_text}</small></div>'
     body+='<p>'+esc(a['reason'])+'</p>'
-    if isinstance(a.get('pending'),dict) and number(a['pending'].get('stop')):body+='Sanal stop '+fmt(a['pending']['stop'])
+    if 'plan' in a:
+        body+='<h4>Koşullu seviyeler · son 1H kapanışı</h4>'+levels_text(a['plan'])+'<p>Sonraki açılışta yeniden hesaplanır. Her hedefte üçte bir çıkış.</p>'
+    else:body+='<small>Yeni giriş teyidi yok · TP oluşturulmadı</small>'
     return '<article>'+body+'</article>'
 
 def panel(t,rows,feeds,stats,refs,replay):
@@ -87,6 +90,19 @@ def panel(t,rows,feeds,stats,refs,replay):
     for s,d in stats.items():
         desc=f"{d['count']} işlem · {d['wins']} kazanç · Net %{d['net']*100:.2f} · Maks. düşüş %{d['drawdown']*100:.2f}" if d['count'] else 'Yeterli kapanmış işlem yok'
         page+=s[:3]+' · '+desc+f" · {d['gaps']} veri boşluğu<br>"
+    page+='</section><section><strong>TP takibi · 24 saat / sabit stop</strong><br>'
+    for s,d in stats.items():
+        ledger=d['ledger']
+        closed=[r['result'] for r in ledger if r.get('result')]
+        page+=s[:3]+' · '
+        if not ledger:
+            page+='Kayıtlı sinyal yok<br>'
+            continue
+        last=ledger[-1]
+        page+=tr(last['signal'])+' TSİ · '+last['status']+'<br>'
+        if last['actual']:page+=levels_text(last['actual'])+'<br>'
+        if closed:
+            page+=f"{len(closed)} kapanış · Toplam {sum(x['net'] for x in closed):+.2f}R · TP1/2/3 "+'/'.join(str(sum(x['hits']>=j for x in closed)) for j in [1,2,3])+'<br>'
     page+='</section><footer>Emir verilmez. Zamanlar TSİ. Kaynak sürümleri<br>'+esc(str(refs))+'</footer>'
     if not replay:page=page.replace('<title>', '<meta http-equiv="refresh" content="180"><title>')
     return page+"""<script>function pick(i){document.querySelectorAll('article').forEach((a,j)=>a.hidden=i>0&&j!==i-1);document.querySelector('main').style.gridTemplateColumns=i?'1fr':'';document.querySelector('main').style.maxWidth=i?'620px':''}</script></html>"""
