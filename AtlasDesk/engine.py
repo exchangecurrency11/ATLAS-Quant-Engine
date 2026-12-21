@@ -3,6 +3,7 @@ import functools, sqlite3, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from checks import *
+from targets import plan
 
 API='https://api.github.com/repos/exchangecurrency11/ATLAS-Quant-Engine/'
 TF=('daily','4hour','1hour')
@@ -176,6 +177,7 @@ def decide(rows,t,feeds):
         else:
             a.update(verdict='LONG' if a['pending']['side']=='bullish' else 'SHORT',
                      reason='V7 teyidi ve üç dönem uyumlu · sanal')
+            a['plan']=plan(a['frames']['1hour']['c'][3],a['pending']['stop'],a['verdict'])
 
 def backtest(samples,bps=9):
     # One-hour diagnostic only. Enter at next open, stop first, else exit at close.
