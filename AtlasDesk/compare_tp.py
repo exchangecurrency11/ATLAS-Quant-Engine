@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from targets import plan,simulate,MODES
 from download_binance_um_history import download_month,aggregate,months_inclusive,month_start,month_end
 from backtest_retest_long_v4 import replay_pair,ema
-from signal_quality_v7 import evaluate_bos_quality,evaluate_retest_quality
+from signal_quality_v7 import evaluate_bos_quality
 
 def main(symbol):
     months=months_inclusive("2024-09","2026-11")
@@ -15,8 +15,7 @@ def main(symbol):
     end=month_end(months[-1])
     assert all(b['t']==month_start(months[0])+i*3600 for i,b in enumerate(h))
     f,d=[aggregate(h,n) for n in (14400,86400)]
-    r=replay_pair(h,f,d,as_of=end,bos_quality_filter=evaluate_bos_quality,
-                  retest_quality_filter=evaluate_retest_quality)
+    r=replay_pair(h,f,d,as_of=end,bos_quality_filter=evaluate_bos_quality)
     out=[]
     for trade in r['trades']:
         t=trade['entryOpenUTC']
