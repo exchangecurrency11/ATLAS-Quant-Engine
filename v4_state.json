@@ -1,0 +1,352 @@
+{
+ "schemaVersion": 1,
+ "engine": "ATLAS V4 Adaptive Momentum",
+ "generatedAtUTC": "2026-12-22T11:09:26Z",
+ "targetCloseUTC": "2026-12-22T11:00:00Z",
+ "minimumScore": 75,
+ "maximumPoints": {
+  "weekly": 10,
+  "daily": 15,
+  "trend4H": 15,
+  "bos": 20,
+  "volume4H": 15,
+  "momentum4H": 10,
+  "fvg": 5,
+  "orderBlock": 5,
+  "pullback": 5
+ },
+ "earlyWarningThresholds": {
+  "minRelativeVolume20": 1.2,
+  "minBodyShare": 0.5,
+  "minMoveATR": 0.5,
+  "validated": false
+ },
+ "stages": {
+  "A1": "early warning, not an entry",
+  "A2": "setup developing, not an entry",
+  "A3": "paper entry confirmed",
+  "WAIT": "nothing active",
+  "ZONE_WAIT": "paper order near FVG/OB waiting",
+  "ZONE_ENTRY": "paper zone entry filled",
+  "ZONE_EXIT": "paper zone trade closed",
+  "EXIT": "V4 paper trade closed"
+ },
+ "patternsAreContextOnly": true,
+ "zoneEntriesValidated": false,
+ "paperOnly": true,
+ "brokerOrders": false,
+ "fundingIncluded": false,
+ "scoreIsNotWinProbability": true,
+ "assets": {
+  "BTCUSDT": {
+   "status": "READY",
+   "closeUTC": "2026-12-22T11:00:00Z",
+   "close": 45593.4,
+   "stage": "WAIT",
+   "sourceQuality": {
+    "overlapHours": 204,
+    "volumeConflictHoursUTC": [
+     "2026-12-15T16:00:00Z",
+     "2026-12-17T10:00:00Z"
+    ],
+    "liveHoursNotYetArchived": 11
+   },
+   "setup": null,
+   "openPaperTrade": null,
+   "context": {
+    "weekly": {
+     "EMA20": 66090.7544604473,
+     "EMA50": 73187.28591690742,
+     "RSI14": 27.25,
+     "MACDHistogram": -3650.3399724802157,
+     "bias": -1,
+     "trend": -1
+    },
+    "daily": {
+     "EMA20": 48649.69011584611,
+     "EMA50": 56957.08997828711,
+     "RSI14": 33.77,
+     "MACDHistogram": 681.2263811307757,
+     "bias": 0,
+     "trend": -1
+    },
+    "4H": {
+     "EMA20": 45721.15819695545,
+     "EMA50": 46095.933116102504,
+     "RSI14": 42.81,
+     "MACDHistogram": -157.93428587238213,
+     "bias": -1,
+     "trend": -1
+    },
+    "1H": {
+     "EMA20": 45267.58000871315,
+     "EMA50": 45537.72205165296,
+     "RSI14": 54.56,
+     "MACDHistogram": 86.12503148161386,
+     "bias": 1,
+     "trend": 0
+    }
+   },
+   "events": [],
+   "forward": {
+    "since": "2026-12-23T00:00:00Z",
+    "trades": 0,
+    "wins": 0,
+    "netR": 0,
+    "maxDD_R": 0,
+    "profitFactor": null,
+    "trades_list": []
+   },
+   "zoneEntries": {
+    "FVG": {
+     "waitingOrder": null,
+     "openPaperTrade": null,
+     "forward": {
+      "since": "2026-12-23T00:00:00Z",
+      "trades": 0,
+      "wins": 0,
+      "netR": 0,
+      "maxDD_R": 0,
+      "profitFactor": null,
+      "trades_list": []
+     }
+    },
+    "OB": {
+     "waitingOrder": null,
+     "openPaperTrade": null,
+     "forward": {
+      "since": "2026-12-23T00:00:00Z",
+      "trades": 0,
+      "wins": 0,
+      "netR": 0,
+      "maxDD_R": 0,
+      "profitFactor": null,
+      "trades_list": []
+     }
+    }
+   },
+   "patterns": [
+    {
+     "name": "ROUNDED_TOP",
+     "side": "SHORT",
+     "closeUTC": "2026-12-21T08:00:00Z",
+     "new": false
+    },
+    {
+     "name": "DOUBLE_TOP",
+     "side": "SHORT",
+     "closeUTC": "2026-12-21T12:00:00Z",
+     "new": false
+    }
+   ]
+  },
+  "ETHUSDT": {
+   "status": "READY",
+   "closeUTC": "2026-12-22T11:00:00Z",
+   "close": 1478.15,
+   "stage": "WAIT",
+   "sourceQuality": {
+    "overlapHours": 204,
+    "volumeConflictHoursUTC": [
+     "2026-12-15T16:00:00Z",
+     "2026-12-17T10:00:00Z"
+    ],
+    "liveHoursNotYetArchived": 11
+   },
+   "setup": null,
+   "openPaperTrade": null,
+   "context": {
+    "weekly": {
+     "EMA20": 1979.5140076596097,
+     "EMA50": 2228.534368611005,
+     "RSI14": 33.79,
+     "MACDHistogram": -98.08267756197347,
+     "bias": -1,
+     "trend": -1
+    },
+    "daily": {
+     "EMA20": 1509.8580393362547,
+     "EMA50": 1706.754272668929,
+     "RSI14": 44.35,
+     "MACDHistogram": 30.42074426686547,
+     "bias": 0,
+     "trend": -1
+    },
+    "4H": {
+     "EMA20": 1501.7158963919458,
+     "EMA50": 1486.0625324552416,
+     "RSI14": 41.33,
+     "MACDHistogram": -11.767485806215069,
+     "bias": -1,
+     "trend": 0
+    },
+    "1H": {
+     "EMA20": 1480.5123088816047,
+     "EMA50": 1496.4765587552884,
+     "RSI14": 47.13,
+     "MACDHistogram": 0.39050922402616095,
+     "bias": 0,
+     "trend": -1
+    }
+   },
+   "events": [],
+   "forward": {
+    "since": "2026-12-23T00:00:00Z",
+    "trades": 0,
+    "wins": 0,
+    "netR": 0,
+    "maxDD_R": 0,
+    "profitFactor": null,
+    "trades_list": []
+   },
+   "zoneEntries": {
+    "FVG": {
+     "waitingOrder": null,
+     "openPaperTrade": null,
+     "forward": {
+      "since": "2026-12-23T00:00:00Z",
+      "trades": 0,
+      "wins": 0,
+      "netR": 0,
+      "maxDD_R": 0,
+      "profitFactor": null,
+      "trades_list": []
+     }
+    },
+    "OB": {
+     "waitingOrder": null,
+     "openPaperTrade": null,
+     "forward": {
+      "since": "2026-12-23T00:00:00Z",
+      "trades": 0,
+      "wins": 0,
+      "netR": 0,
+      "maxDD_R": 0,
+      "profitFactor": null,
+      "trades_list": []
+     }
+    }
+   },
+   "patterns": [
+    {
+     "name": "DOUBLE_TOP",
+     "side": "SHORT",
+     "closeUTC": "2026-12-21T04:00:00Z",
+     "new": false
+    },
+    {
+     "name": "ROUNDED_TOP",
+     "side": "SHORT",
+     "closeUTC": "2026-12-21T08:00:00Z",
+     "new": false
+    }
+   ]
+  },
+  "SOLUSDT": {
+   "status": "READY",
+   "closeUTC": "2026-12-22T11:00:00Z",
+   "close": 57.8,
+   "stage": "WAIT",
+   "sourceQuality": {
+    "overlapHours": 204,
+    "volumeConflictHoursUTC": [
+     "2026-12-15T16:00:00Z"
+    ],
+    "liveHoursNotYetArchived": 11
+   },
+   "setup": null,
+   "openPaperTrade": null,
+   "context": {
+    "weekly": {
+     "EMA20": 82.32019259743187,
+     "EMA50": 96.45077547461192,
+     "RSI14": 33.37,
+     "MACDHistogram": -4.609688113547659,
+     "bias": -1,
+     "trend": -1
+    },
+    "daily": {
+     "EMA20": 60.410172520074504,
+     "EMA50": 70.10147038024212,
+     "RSI14": 39.85,
+     "MACDHistogram": 0.9940502559219393,
+     "bias": 0,
+     "trend": -1
+    },
+    "4H": {
+     "EMA20": 58.30996865004088,
+     "EMA50": 58.16079576047069,
+     "RSI14": 41.69,
+     "MACDHistogram": -0.3539073513094017,
+     "bias": -1,
+     "trend": 0
+    },
+    "1H": {
+     "EMA20": 57.61452597966483,
+     "EMA50": 58.1260375918835,
+     "RSI14": 50.4,
+     "MACDHistogram": 0.06275869571173354,
+     "bias": 0,
+     "trend": 0
+    }
+   },
+   "events": [
+    {
+     "stage": "A1",
+     "event": "BOS",
+     "level": 57.36,
+     "side": "SHORT",
+     "close": "2026-12-22T06:00:00Z",
+     "relativeVolume20": 1.94,
+     "id": "SOLUSDT|A1|BOS|SHORT|2026-12-22T06:00:00Z",
+     "new": false
+    }
+   ],
+   "forward": {
+    "since": "2026-12-23T00:00:00Z",
+    "trades": 0,
+    "wins": 0,
+    "netR": 0,
+    "maxDD_R": 0,
+    "profitFactor": null,
+    "trades_list": []
+   },
+   "zoneEntries": {
+    "FVG": {
+     "waitingOrder": null,
+     "openPaperTrade": null,
+     "forward": {
+      "since": "2026-12-23T00:00:00Z",
+      "trades": 0,
+      "wins": 0,
+      "netR": 0,
+      "maxDD_R": 0,
+      "profitFactor": null,
+      "trades_list": []
+     }
+    },
+    "OB": {
+     "waitingOrder": null,
+     "openPaperTrade": null,
+     "forward": {
+      "since": "2026-12-23T00:00:00Z",
+      "trades": 0,
+      "wins": 0,
+      "netR": 0,
+      "maxDD_R": 0,
+      "profitFactor": null,
+      "trades_list": []
+     }
+    }
+   },
+   "patterns": [
+    {
+     "name": "ROUNDED_TOP",
+     "side": "SHORT",
+     "closeUTC": "2026-12-21T12:00:00Z",
+     "new": false
+    }
+   ]
+  }
+ }
+}
