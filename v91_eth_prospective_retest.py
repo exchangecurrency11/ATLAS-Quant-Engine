@@ -14,9 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from backtest_retest_long_v4 import replay_pair
-from eth_v7_hourly_observer import (
-    RESEARCH_PAIR, PERIODS, coinalyze_klines, validate_sources
-)
+from eth_v7_hourly_observer import RESEARCH_PAIR, validate_sources
+from eth_verified_source import load_verified_eth_sources
 from signal_quality_v7 import evaluate_bos_quality
 from v7_forward_observer import iso, epoch, latest_events
 from v91_prospective_retest import (
@@ -224,8 +223,10 @@ def main():
     if not key:
         print("ETH_V91_SKIP_MISSING_READONLY_ETH_PROVIDER_CREDENTIAL_NO_SIGNAL",flush=True)
         return
-    raw={tf:coinalyze_klines(tf,now,key) for tf in PERIODS}
+    raw,recovery=load_verified_eth_sources(target,now,key)
     sample,path=capture(saved,raw,now=now,folder=folder)
+    if recovery is not None:
+        sample["historicalDayRecovery"]=recovery
     record=scoreboard(folder,current=sample)
     folder.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(sample,indent=2,ensure_ascii=False)+"\n")

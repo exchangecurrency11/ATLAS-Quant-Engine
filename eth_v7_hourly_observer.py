@@ -152,6 +152,73 @@ def same_price(a,b):
     return abs(a-b)<=max(0.000001,abs(a)*0.000002)
 
 
+class DailyVolumeMismatch(ValueError):
+    def __init__(self, message, start):
+        super().__init__(message)
+        self.start=start
+
+
+def verify_past_day(candidate,start,target,now):
+    """Use a complete published USD-M archive day only for an isolated historical
+    daily volume mismatch. Never overwrite a snapshot or the current hourly bar."""
+    from eth_archive_pipeline import verify_chunk
+    if start%86400 or start+86400>=target:
+        raise ValueError("Archive must precede current observation")
+    day=iso(start)[:10]
+    evidence={}
+    data={}
+    for tf,interval,step in (("1hour","1h",3600),("4hour","4h",14400),("daily","1d",86400)):
+        _,rows,meta=verify_chunk(("daily",interval,day),step)
+        if [x["t"] for x in rows]!=list(range(start,start+86400,step)):
+            raise ValueError("Incomplete ETH archive "+interval)
+        evidence[tf]=meta
+        data[tf]=rows
+    for tf,step in (("4hour",14400),("daily",86400)):
+        # Check ALL six archived 4H bars and the daily bar.
+        for row in data[tf]:
+            reconcile(data["1hour"],[row],step)
+    # Independently rebuild every official interval from the 1,440 closed
+    # 1m klines. Require exact price agreement across official packages.
+    _,minutes,evidence["1minute"]=verify_chunk(("daily","1m",day),60)
+    if [r["t"] for r in minutes]!=list(range(start,start+86400,60)):
+        raise ValueError("Incomplete ETH archive 1m")
+    for r in minutes:
+        if r["l"]<=0 or r["v"]<0 or r["l"]>min(r["o"],r["c"]) or r["h"]<max(r["o"],r["c"]):
+            raise ValueError("Invalid archive minute")
+    verified={}
+    conflicts=[]
+    for tf,rows in data.items():
+        width=PERIODS[tf][1]//60
+        for i,row in enumerate(rows):
+            bars=minutes[i*width:(i+1)*width]
+            prices=[bars[0]["o"],max(x["h"] for x in bars),min(x["l"] for x in bars),bars[-1]["c"]]
+            if prices!=[row[k] for k in "ohlc"] or not same_price(math.fsum(x["v"] for x in bars),row["v"]):
+                raise ValueError("ETH archive minute conflict "+tf+" "+iso(row["t"]))
+        original,signature=candidate[tf]
+        by_time={r["t"]:r for r in rows}
+        out=[]
+        replaced=0
+        for bar in original:
+            row=by_time.get(int(bar[0])//1000)
+            if row is None:
+                out.append(bar)
+                continue
+            for i,k in enumerate("ohlcv",1):
+                if not same_price(float(bar[i]),row[k]):
+                    conflicts.append([tf,iso(row["t"]),k,float(bar[i]),row[k]])
+            out.append([bar[0],*(row[k] for k in "ohlcv"),bar[6]])
+            replaced+=1
+        if replaced!=len(rows):
+            raise ValueError("Incomplete primary overlap "+tf)
+        verified[tf]=(out,hashlib.sha256(json.dumps(out,separators=(",",":")).encode()).hexdigest())
+    validate_sources(verified,target,now)
+    return verified,{"dateUTC":day,"archive":evidence,
+                     "official1H":data["1hour"],"discrepancies":conflicts,
+                     "minuteReconstruction":"exact OHLC, standard volume threshold",
+                     "originalSHA256":{tf:v[1] for tf,v in candidate.items()},
+                     "effectiveHash":"SHA256 compact JSON rows per timeframe"}
+
+
 def reconcile(base,sub,seconds):
     """Compare last five 4H/1D bars with aggregated actual closed 1H bars."""
     by_hour={bar["t"]:bar for bar in base}
@@ -168,7 +235,14 @@ def reconcile(base,sub,seconds):
         }
         for k,v in expected.items():
             if not same_price(float(v),float(candle[k])):
-                raise ValueError("Binance ETH timeframe OHLCV divergence "+str(seconds)+" "+k)
+                delta=abs(v-candle[k])
+                message=(
+                    f"ETH timeframe OHLCV divergence {seconds} {k} openUTC={iso(t)} "
+                    f"from1H={v:.14g} reported={candle[k]:.14g} "
+                    f"absDiff={delta:.12g} limit={max(1e-6,abs(v)*2e-6):.12g}")
+                if seconds==86400 and k=="v":
+                    raise DailyVolumeMismatch(message,t)
+                raise ValueError(message)
         checked+=1
     return checked
 
@@ -210,6 +284,7 @@ def context_for_eth(h,f,d,target):
         votes[tf]=direction
         prior=candles[-2]["v"]
         rows[tf]={
+            "structureData":structural if tf=="1hour" else analyze(candles[-250:],tf,as_of=target),
             "closeTimeUTC":iso(candles[-1]["t"]+PERIODS[tf][1]),
             "candle":{
                 "open":close if False else candles[-1]["o"],
@@ -279,6 +354,7 @@ def build_observation(raw_map,target,now,source=None):
         outcomes[name]=latest_events(simulation,target)
     return {
         "status":"VERIFIED_PAPER_OBSERVATION",
+        "closedDailyOHLCV":d[-250:],
         "marketContext":{RESEARCH_PAIR:context_for_eth(h,f,d,target)},
         "results":{RESEARCH_PAIR:outcomes},
         "dataSource":source or "Binance official USD-M futures public GET /fapi/v1/klines",
@@ -345,19 +421,39 @@ def run(output,report,target,now):
     }
     try:
         check_time(target,now)
-        raw={}
         api_key=os.environ.get("ETH_V7_COINALYZE_API_KEY","").strip()
+        raw=None
+        past_day=None
         if api_key:
             source="Coinalyze ETHUSDT_PERP.A / Binance perpetual read-only API"
-            for tf in PERIODS:
-                raw[tf]=coinalyze_klines(tf,now,api_key)
-        else:
+            result["attemptedSource"]=source
+            try:
+                candidate={tf:coinalyze_klines(tf,now,api_key) for tf in PERIODS}
+                validate_sources(candidate,target,now)
+                raw=candidate
+            except (RuntimeError, ValueError, TypeError, KeyError, IndexError, OSError, OverflowError) as exc:
+                # A complete independent source is preferred.
+                result["primaryFailure"]=(type(exc).__name__+": "+str(exc).replace(api_key,"[redacted]"))[:220]
+                print("ETH primary rejected", result["primaryFailure"])
+                if isinstance(exc,DailyVolumeMismatch):
+                    past_day=exc.start
+        if raw is None:
             source="Binance official USD-M futures public GET /fapi/v1/klines"
-            for tf,(binance_interval,_,limit) in PERIODS.items():
-                raw[tf]=public_klines(binance_interval,limit)
+            result["attemptedSource"]=source
+            try:
+                raw={tf:public_klines(interval,limit)
+                     for tf,(interval,_,limit) in PERIODS.items()}
+                validate_sources(raw,target,now)
+            except (RuntimeError,OSError) as unavailable:
+                if past_day is None:
+                    raise
+                result["restFailure"]=str(unavailable)[:160]
+                source="Coinalyze ETHUSDT_PERP.A / Binance perpetual + verified historical Binance USD-M day"
+                result["attemptedSource"]=source
+                raw,result["historicalEvidence"]=verify_past_day(candidate,past_day,target,now)
         result.update(build_observation(raw,target,now,source=source))
         result["paperForwardObservation"]=True
-    except (RuntimeError,ValueError,TypeError,KeyError,IndexError,ZeroDivisionError) as e:
+    except (RuntimeError,ValueError,TypeError,KeyError,IndexError,ZeroDivisionError,OSError,OverflowError) as e:
         result["status"]="SOURCE_UNAVAILABLE_NO_SIGNAL"
         result["rejectionReason"]=type(e).__name__+": "+str(e)[:220]
         result.pop("results",None)
