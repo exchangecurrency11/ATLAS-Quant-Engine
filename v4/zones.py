@@ -39,8 +39,9 @@ def zone_list(e, i, s, atr):
             "FVG+OB ust uste": nearest(both)}
 
 
-def enter(e, k, s, zone, atr, how):
-    edge = zone[1] if s == 1 else zone[0]
+def enter(e, k, s, zone, atr, how, margin=0):
+    """margin: how many ATR short of the zone already counts as "came back"."""
+    edge = (zone[1] if s == 1 else zone[0]) + s * margin * atr
     stop = zone[2] - .1 * atr if s == 1 else zone[3] + .1 * atr
     touched = False
     for u in range(k, min(k + WAIT, len(e.h) - 1)):

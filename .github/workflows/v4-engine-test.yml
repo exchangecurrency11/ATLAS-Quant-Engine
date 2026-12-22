@@ -22,7 +22,7 @@ jobs:
       - name: Live state and full-history paper backtest
         env:
           COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY || secrets.ETH_V7_COINALYZE_API_KEY }}
-        run: python3 v4/zones.py
+        run: python3 v4/near.py
       - uses: actions/upload-artifact@v4
         with:
           name: v4-engine-test
