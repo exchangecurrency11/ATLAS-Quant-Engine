@@ -1,0 +1,68 @@
+name: ATLAS V4 live state (paper only)
+on:
+  workflow_run:
+    workflows: ["Publish BTC SOL Market Structure"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '9,19,34 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['v4/**', '.github/workflows/v4-live-state.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atlas-v4-live-state
+  cancel-in-progress: false
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Skip when this hour is already complete
+        id: gate
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from datetime import datetime, timezone
+          hour = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:00:00Z")
+          done = False
+          if os.path.exists("v4_state.json") and os.environ["GITHUB_EVENT_NAME"] != "push":
+              s = json.load(open("v4_state.json"))
+              done = s["targetCloseUTC"] == hour and all(
+                  a["status"] == "READY" for a in s["assets"].values())
+          print("run=" + ("false" if done else "true"))
+          print("day=" + hour[:10])
+          PY
+      - name: Tests (only when the code changes)
+        if: github.event_name == 'push'
+        run: python3 -W ignore -m unittest discover -s v4/tests -p 'test_*.py' -v
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: .v4_cache
+          key: v4-live-${{ steps.gate.outputs.day }}
+          restore-keys: v4-live-
+      - name: Calculate BTC, ETH and SOL
+        if: steps.gate.outputs.run == 'true'
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY || secrets.ETH_V7_COINALYZE_API_KEY }}
+        run: python3 v4/run.py --out v4_state.json
+      - name: Save only the V4 state file
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v4_state.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "V4 live state (paper only)"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            git pull -q --rebase origin main
+          done
+          exit 1
