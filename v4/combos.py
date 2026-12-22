@@ -7,7 +7,7 @@ import itertools
 import json
 import statistics
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import run
@@ -71,6 +71,34 @@ def line(records):
             "dd": round(s["maxDD_R"], 1)}
 
 
+def history(symbol, now):
+    """Official archive; a broken month is rebuilt from daily files or skipped, never filled in."""
+    cache = Path(".v4_cache")
+    monthly = run.download_month
+
+    def month(sym, ym):
+        try:
+            return monthly(sym, ym)
+        except ValueError as broken:
+            print("BROKEN", broken)
+            day = datetime.strptime(ym + "-01", "%Y-%m-%d").date()
+            rows = []
+            while day.strftime("%Y-%m") == ym:
+                rows += run.archive_day(sym, day.isoformat())
+                day += timedelta(days=1)
+            print("REBUILT", sym, ym, len(rows))
+            return sym, ym, rows, {}
+    run.download_month, first = month, run.FIRST_MONTH
+    try:
+        return run.archive(symbol, now, cache)
+    except (ValueError, RuntimeError) as gap:
+        print("RESTART", symbol, "2022-03:", str(gap)[:120])
+        run.FIRST_MONTH = "2022-03"
+        return run.archive(symbol, now, cache)
+    finally:
+        run.download_month, run.FIRST_MONTH = monthly, first
+
+
 def ranks(v):
     order = sorted(range(len(v)), key=v.__getitem__)
     out = [0] * len(v)
@@ -82,7 +110,7 @@ def ranks(v):
 def main():
     now, rows, v4 = int(time.time()), {}, {}
     for s in run.ASSETS:
-        h = run.archive(s, now, Path(".v4_cache"))
+        h = history(s, now)
         e = Engine(s, h, 0)
         rows[s] = setups(e)
         v4[s] = e.replay()["records"]
