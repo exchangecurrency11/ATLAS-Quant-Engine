@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-22T10:00:00Z",
+      "lastCloseTimeUTC": "2026-12-22T11:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -247,7 +247,7 @@
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "retested",
-          "retests": 3,
+          "retests": 4,
           "invalidatedAt": null
         },
         {
@@ -423,6 +423,13 @@
         },
         {
           "kind": "equal_lows",
+          "level": 47424.0,
+          "firstPivotAt": 1797116400,
+          "secondPivotAt": 1797163200,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
           "level": 47440.4,
           "firstPivotAt": 1797163200,
           "secondPivotAt": 1797177600,
@@ -439,7 +446,7 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-22T10:00:00Z",
+      "lastCloseTimeUTC": "2026-12-22T11:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -612,8 +619,8 @@
           "volumeRatio": 1.944,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
-          "state": "fresh",
-          "retests": 0,
+          "state": "retested",
+          "retests": 1,
           "invalidatedAt": null
         }
       ],
@@ -735,14 +742,6 @@
           "fullyFilledAt": null
         },
         {
-          "side": "bearish",
-          "formedAt": 1797919200,
-          "low": 57.02,
-          "high": 57.78,
-          "state": "open",
-          "fullyFilledAt": null
-        },
-        {
           "side": "bullish",
           "formedAt": 1797930000,
           "low": 57.04,
@@ -804,7 +803,7 @@
       ],
       "counts": {
         "activeCandidateOB": 4,
-        "openFVG": 8,
+        "openFVG": 7,
         "structureEventsInLookback": 20
       }
     },
