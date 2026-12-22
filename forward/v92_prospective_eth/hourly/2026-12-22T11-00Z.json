@@ -1,0 +1,184 @@
+{
+  "mode": "V92_ETH_VERIFIED_HOURLY_CANDLES_OBSERVATIONAL_PAPER",
+  "symbol": "ETHUSDT",
+  "targetClosed1HUTC": "2026-12-22T11:00:00Z",
+  "capturedAtUTC": "2026-12-22T11:16:59Z",
+  "originalV91CapturedAtUTC": "2026-12-22T11:16:33Z",
+  "originalV7ObservedAtUTC": "2026-12-22T11:12:08Z",
+  "verifiedSourceAndExactV7AndV91Replay": true,
+  "sourceIntegrity": {
+    "1hour": {
+      "closeUTC": "2026-12-22T11:00:00Z",
+      "verified": true,
+      "relativeDifference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 0.0
+      },
+      "notIndependentBinanceExchangeTruth": true
+    },
+    "4hour": {
+      "closeUTC": "2026-12-22T08:00:00Z",
+      "verified": true,
+      "relativeDifference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 0.0
+      },
+      "notIndependentBinanceExchangeTruth": true
+    },
+    "daily": {
+      "closeUTC": "2026-12-22T00:00:00Z",
+      "verified": true,
+      "relativeDifference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 0.0
+      },
+      "notIndependentBinanceExchangeTruth": true
+    }
+  },
+  "sourceHashesIndependentRead": {
+    "1hour": "607885870e56f88b9fc1dbbe40e3e3d43eff5928fd578ee1f82959c3707f12f4",
+    "4hour": "ac7d9e1c186341f6c4bfdfc450f1223a79dcdf561a6058415542f0e7e31c555a",
+    "daily": "9083e9f7e0b8c6454a85815663142df73c7c363eaffe2e3907963628f126cc35"
+  },
+  "crossTimeframeOHLCV": {
+    "1H_matches_4H": 5,
+    "1H_matches_daily": 5
+  },
+  "independentBinanceTruthNotEstablished": true,
+  "ethReversalPatternRecognition1H4H": {
+    "1H": {
+      "lastCompletedCandleCloseUTC": "2026-12-22T11:00:00Z",
+      "confirmedReversalPatterns": [
+        {
+          "family": "ENGULFING",
+          "name": "BULLISH_ENGULFING",
+          "direction": "bullish",
+          "firstUTC": "2026-12-22T09:00:00Z",
+          "confirmedUTC": "2026-12-22T11:00:00Z",
+          "prior20LiquiditySweepAndReentry": false,
+          "internalHikkakeFalseBreakConfirmed": false,
+          "crypto24hNoGapRequirement": true,
+          "signalIsNotStandaloneTrade": true,
+          "onlyClosedCandlesUsed": true,
+          "tf": "1H"
+        }
+      ],
+      "ethObservationalOnlyNoAutoVeto": true
+    },
+    "4H": {
+      "lastCompletedCandleCloseUTC": "2026-12-22T08:00:00Z",
+      "confirmedReversalPatterns": [],
+      "ethObservationalOnlyNoAutoVeto": true
+    }
+  },
+  "ethHigherTimeframeRecognition1D3D": {
+    "1D": {
+      "lastClosedCandleUTC": "2026-12-22T00:00:00Z",
+      "closedCandlesAvailable": 259,
+      "close": 1486.66,
+      "EMA20": 1509.85803934,
+      "EMA50": 1706.76534172,
+      "trendByCloseVsEMA20EMA50": "bearish",
+      "observedReversalsAtLastCompletedCandle": [
+        {
+          "family": "HARAMI_CONFIRMED",
+          "name": "BEARISH_HARAMI_CONFIRMED",
+          "direction": "bearish",
+          "firstUTC": "2026-12-19T00:00:00Z",
+          "confirmedUTC": "2026-12-22T00:00:00Z",
+          "prior20LiquiditySweepAndReentry": false,
+          "internalHikkakeFalseBreakConfirmed": false,
+          "crypto24hNoGapRequirement": true,
+          "signalIsNotStandaloneTrade": true,
+          "onlyClosedCandlesUsed": true,
+          "tf": "1D"
+        }
+      ],
+      "onlyFullyClosedCandlesUsed": true,
+      "informationOnlyNotAutomaticNewTrade": true,
+      "notVetoOrEntryFilter": true,
+      "threeDaySource": "VERIFIED_ORIGINAL_DAILY_CLOSED_OHLCV",
+      "exchangeNative3DParityNotProven": false
+    },
+    "3D": {
+      "lastClosedCandleUTC": "2026-12-21T00:00:00Z",
+      "closedCandlesAvailable": 86,
+      "close": 1540.74,
+      "EMA20": 1752.20279749,
+      "EMA50": 1977.31231919,
+      "trendByCloseVsEMA20EMA50": "bearish",
+      "observedReversalsAtLastCompletedCandle": [],
+      "onlyFullyClosedCandlesUsed": true,
+      "informationOnlyNotAutomaticNewTrade": true,
+      "notVetoOrEntryFilter": true,
+      "threeDaySource": "DERIVED_UTC_UNIX_EPOCH_ALIGNED_3_COMPLETE_DAILY_OHLCV_BARS",
+      "exchangeNative3DParityNotProven": true
+    }
+  },
+  "originalV7": {
+    "newWatchAtThisClose": [],
+    "paperTradeExitsObservedAtThisClose": [],
+    "currentPaperState": {
+      "activeBOSWatch": null,
+      "pendingNextOpenPaperEntry": null,
+      "openHypotheticalPosition": null
+    },
+    "diagnosticTotalRollingWindowAlerts": 0,
+    "diagnosticTotalRollingWindowClosedTrades": 0
+  },
+  "originalV91": {
+    "newWatchAtThisClose": [],
+    "paperTradeExitsObservedAtThisClose": [],
+    "currentPaperState": {
+      "activeBOSWatch": null,
+      "pendingNextOpenPaperEntry": null,
+      "openHypotheticalPosition": null
+    },
+    "diagnosticTotalRollingWindowAlerts": 0,
+    "diagnosticTotalRollingWindowClosedTrades": 0
+  },
+  "selectedV92": {
+    "newWatchAtThisClose": [],
+    "paperTradeExitsObservedAtThisClose": [],
+    "currentPaperState": {
+      "activeBOSWatch": null,
+      "pendingNextOpenPaperEntry": null,
+      "openHypotheticalPosition": null
+    },
+    "diagnosticTotalRollingWindowAlerts": 0,
+    "diagnosticTotalRollingWindowClosedTrades": 0
+  },
+  "ethV92RetestVetoEnabled": false,
+  "ethPatternObservationsOnly": true,
+  "sameV91Max4hEntryStopTPAndExitLogic": true,
+  "notNewETHTradeFromCandleAlone": true,
+  "noRetroactiveBackfill": true,
+  "originalBTCAndSOLV92RulesUnchanged": true,
+  "noBrokerOrders": true,
+  "noUserNotifications": true,
+  "historicalDayRecovery": {
+    "reason": "ETH timeframe OHLCV divergence 86400 v openUTC=2026-12-18T00:00:00Z from1H=6298075.962 reported=6298118.8199998 absDiff=42.8579998044 limit=12.596151924",
+    "dateUTC": "2026-12-18",
+    "archiveZipSHA256": {
+      "1hour": "2df49ca320b6c43eb48a3307a4bb3c9641c1b351eec723eeaa6ab27b15737137",
+      "4hour": "f28b77ca166932296d389659f1d07bc927f423b545edf943cd1bdd64052088ec",
+      "daily": "86c3c1aea6a7099b8234b1e55c0116f461975ddc8574eba53196e0f31344d877",
+      "1minute": "2cd2bd805b36e628f7e93d27795c55be7a4b090efd6a8fa637a43bb450dd3031"
+    },
+    "originalSHA256": {
+      "1hour": "72e703b53ab3ce792d3d7aa1eb0cf821e1fc998b66486837b2b79cadff4f911c",
+      "4hour": "483d60ccbf6d1078892375fe2cdcf72147c45be12ec23a17d762436203546604",
+      "daily": "99cacd0a060ed8e8e3ec9ffc7784f977ee0cc42c830c9d36736ba6a571b2cde6"
+    },
+    "discrepancyCount": 17
+  }
+}
