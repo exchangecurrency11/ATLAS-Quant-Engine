@@ -22,9 +22,8 @@ from pathlib import Path
 import time
 
 from backtest_retest_long_v4 import replay_pair
-from eth_v7_hourly_observer import (
-    RESEARCH_PAIR, PERIODS, coinalyze_klines, validate_sources
-)
+from eth_v7_hourly_observer import RESEARCH_PAIR, PERIODS, validate_sources
+from eth_verified_source import load_verified_eth_sources
 from signal_quality_v7 import evaluate_bos_quality
 from v7_forward_observer import iso, epoch, latest_events
 from v91_eth_prospective_retest import verify_eth_source
@@ -310,9 +309,11 @@ def main():
     if not key:
         print("ETH_V92_SKIP_NO_READONLY_PROVIDER_KEY",flush=True)
         return
-    raw={tf:coinalyze_klines(tf,now,key) for tf in PERIODS}
+    raw,recovery=load_verified_eth_sources(target,now,key)
     snapshot=capture(fetch_json(srcpath),fetch_json(origpath),raw,
          now=now,v91_source_path=srcpath,v91_repo=a.source_dir)
+    if recovery is not None:
+        snapshot["historicalDayRecovery"]=recovery
     path=Path(a.hours)
     book=eth_component(load_hours(path,current=snapshot),path)
     path.mkdir(parents=True,exist_ok=True)
