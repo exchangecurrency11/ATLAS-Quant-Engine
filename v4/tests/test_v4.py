@@ -87,8 +87,15 @@ class V4(unittest.TestCase):
         h = self.markets[3][:240]
         now = h[-1]["t"] + H + 600
         forming = {**h[-1], "t": h[-1]["t"] + H, "o": 7.}
-        out, opening, checked = run.merge(h[:200], h[150:] + [forming], now)
-        self.assertEqual((out, opening, checked), (h, 7., 50))
+        out, opening, q = run.merge(h[:200], h[150:] + [forming], now)
+        self.assertEqual((out, opening, q["overlapHours"]), (h, 7., 50))
+        one = [dict(b) for b in h[150:]]
+        one[3]["v"] *= .9
+        out, _, q = run.merge(h[:200], one, now)
+        self.assertEqual(out, h)  # the archived volume wins
+        self.assertEqual(len(q["volumeConflictHoursUTC"]), 1)
+        with self.assertRaisesRegex(ValueError, "VOLUME_CONFLICT"):
+            run.merge(h[:200], [{**b, "v": b["v"] * .9} for b in h[150:]], now)
         bad = [dict(b) for b in h[150:]]
         bad[3]["c"] *= 1.01
         with self.assertRaisesRegex(ValueError, "PRICE_CONFLICT"):

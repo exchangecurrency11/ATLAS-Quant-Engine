@@ -22,7 +22,9 @@ from download_binance_um_history import BASE, download_month, get, months_inclus
 ASSETS = ("BTCUSDT", "ETHUSDT", "SOLUSDT")
 FIRST_MONTH = "2022-09"
 FORWARD_START = int(datetime(2026, 12, 23, tzinfo=timezone.utc).timestamp())
-PRICE_TOLERANCE, VOLUME_TOLERANCE = .001, .05
+# Measured 2026-12-13..21: prices agree within 0.01%; the live source under-reports
+# volume by 5-11% in about 1% of hours. Archived hours always use the archive value.
+PRICE_TOLERANCE, VOLUME_TOLERANCE, MAX_VOLUME_CONFLICT_SHARE = .001, .05, .05
 DAILY = BASE.replace("/monthly/", "/daily/")
 
 
@@ -104,7 +106,7 @@ def merge(old, new, now):
     """Closed bars only. Returns bars, the forming bar's open, and overlap count."""
     target = now // H * H
     known = {b["t"]: b for b in old[-240:]}
-    checked = 0
+    checked, conflicts = 0, []
     for b in new:
         a = known.get(b["t"])
         if a:
@@ -112,15 +114,19 @@ def merge(old, new, now):
                 if abs(a[k] - b[k]) > PRICE_TOLERANCE * a[k]:
                     raise ValueError("SOURCE_PRICE_CONFLICT %s %s" % (iso(b["t"]), k))
             if abs(a["v"] - b["v"]) > VOLUME_TOLERANCE * max(a["v"], 1e-9):
-                raise ValueError("SOURCE_VOLUME_CONFLICT " + iso(b["t"]))
+                conflicts.append(iso(b["t"]))
             checked += 1
     if not checked:
         raise ValueError("SOURCES_DO_NOT_OVERLAP")
+    if len(conflicts) > max(1, MAX_VOLUME_CONFLICT_SHARE * checked):
+        raise ValueError("SOURCE_VOLUME_CONFLICT in %d of %d hours" % (len(conflicts), checked))
     last = old[-1]["t"]
     out = old + [b for b in new if last < b["t"] < target]
     if out[-1]["t"] + H != target:
         raise ValueError("LATEST_HOUR_MISSING: last close " + iso(out[-1]["t"] + H))
-    return out, next((b["o"] for b in new if b["t"] == target), None), checked
+    quality = {"overlapHours": checked, "volumeConflictHoursUTC": conflicts,
+               "liveHoursNotYetArchived": len(out) - len(old)}
+    return out, next((b["o"] for b in new if b["t"] == target), None), quality
 
 
 def clean(setup):
@@ -136,7 +142,7 @@ def trade(r):
     return out
 
 
-def evaluate(symbol, h, next_open, start=FORWARD_START):
+def evaluate(symbol, h, next_open, quality=None, start=FORWARD_START):
     e = Engine(symbol, h, start=0)
     end = e.end
     e.start = max(start, e.start)
@@ -184,6 +190,7 @@ def evaluate(symbol, h, next_open, start=FORWARD_START):
         return {"EMA20": x["EMA20"], "EMA50": x["EMA50"], "RSI14": round(x["RSI14"], 2),
                 "MACDHistogram": x["hist"], "bias": x["bias"], "trend": x["trend"]}
     out = {"status": "READY", "closeUTC": iso(end), "close": h[-1]["c"], "stage": stage,
+           "sourceQuality": quality,
            "setup": clean(setup) if setup else None,
            "openPaperTrade": trade(now["open"]) if now["open"] else None,
            "context": {"weekly": show(xw), "daily": show(xd), "4H": show(x4), "1H": show(x1)},
@@ -224,10 +231,10 @@ def main():
     loaded = {}
 
     def histories(symbol):
-        h, opening, checked = merge(archive(symbol, now, cache), recent[symbol], now)
+        h, opening, quality = merge(archive(symbol, now, cache), recent[symbol], now)
         loaded[symbol] = h
-        print(symbol, "bars", len(h), "overlap checked", checked)
-        return h, opening
+        print(symbol, "bars", len(h), "quality", json.dumps(quality))
+        return h, opening, quality
     state = build(now, histories)
     Path(a.out).write_text(json.dumps(state, indent=1) + "\n")
     for s, x in state["assets"].items():
