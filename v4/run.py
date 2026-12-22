@@ -16,6 +16,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zipfile import ZipFile
 
+import near_entry
+import patterns
 from engine import D, EARLY, F, H, MIN_SCORE, POINTS, Engine, stats
 from download_binance_um_history import BASE, download_month, get, months_inclusive
 
@@ -133,13 +135,50 @@ def clean(setup):
     return {k: iso(v) if k in ("bosClose", "confirmedAt") else v for k, v in setup.items()}
 
 
-def trade(r):
-    out = {"id": "%s|%s|%s" % (r["asset"], r["side"], iso(r["t"])), "entryUTC": iso(r["t"]),
-           **{k: r[k] for k in ("side", "entry", "stop", "target", "score")}}
+def trade(r, e):
+    side = 1 if r["side"] == "LONG" else -1
+    out = {"id": "|".join((r["asset"], r.get("zone", "V4"), r["side"], iso(r["t"]))),
+           "entryUTC": iso(r["t"]), **{k: r[k] for k in ("side", "entry", "stop", "target")},
+           "supportingPattern": recent_pattern(e, r["t"], side)}
+    out.update({k: r[k] for k in ("score", "zone", "zoneLow", "zoneHigh") if k in r})
     if "net" in r:
         out.update(exitUTC=iso(r["t"] + r["hours"] * H), exit=r["exit"],
                    reason=r["reason"], netR=round(r["net"], 4))
     return out
+
+
+def recent_pattern(e, t, side):
+    """Same-direction top/bottom formation in the last 48 hours. A note, not a rule."""
+    last = (t - e.f[0]["t"]) // F - 1
+    for i in range(last, last - 13, -1):
+        for name, s, _ in patterns.detect(e.f, i):
+            if s == side:
+                return name
+    return None
+
+
+def zone_books(e, start, end):
+    out, events = {}, []
+    for kind in ("FVG", "OB"):
+        b = near_entry.book(e, kind, start)
+        w = b["waiting"]
+        out[kind] = {
+            "waitingOrder": {**{k: v for k, v in w.items() if k not in ("asset", "zone")},
+                             "bosClose": iso(w["bosClose"]), "expires": iso(w["expires"])} if w else None,
+            "openPaperTrade": trade(b["open"], e) if b["open"] else None,
+            "forward": {"since": iso(start), **stats(b["records"]),
+                        "trades_list": [trade(r, e) for r in b["records"]]}}
+        if w:
+            events.append({"stage": "ZONE_WAIT", "event": kind, "level": w["entry"],
+                           "side": w["side"], "close": w["bosClose"]})
+        for r in b["records"] + ([b["open"]] if b["open"] else []):
+            events.append({"stage": "ZONE_ENTRY", "event": kind, "level": r["entry"],
+                           "side": r["side"], "close": r["t"]})
+            if "net" in r:
+                events.append({"stage": "ZONE_EXIT", "event": kind + "_" + r["reason"],
+                               "level": r["exit"], "side": r["side"],
+                               "close": r["t"] + r["hours"] * H, "netR": round(r["net"], 4)})
+    return out, [x for x in events if x["close"] > end - D]
 
 
 def evaluate(symbol, h, next_open, quality=None, start=FORWARD_START):
@@ -169,6 +208,11 @@ def evaluate(symbol, h, next_open, quality=None, start=FORWARD_START):
         if closed > end - D:
             events.append({"stage": "EXIT", "event": r["reason"], "level": r["exit"],
                            "side": r["side"], "close": closed, "netR": round(r["net"], 4)})
+    books, more = zone_books(e, max(start, e.start), end)
+    events += more
+    shapes = [{"name": z["name"], "side": "LONG" if z["s"] == 1 else "SHORT", "closeUTC": iso(z["t"]),
+               "new": z["t"] == end} for z in patterns.signals(e, len(e.f) - 40)
+              if z["t"] > end - 2 * D]
     setup = now["setup"]
     if now["open"] or (setup and setup["state"] == "CONFIRMED_WAITING_NEXT_OPEN"):
         stage = "A3"
@@ -192,11 +236,12 @@ def evaluate(symbol, h, next_open, quality=None, start=FORWARD_START):
     out = {"status": "READY", "closeUTC": iso(end), "close": h[-1]["c"], "stage": stage,
            "sourceQuality": quality,
            "setup": clean(setup) if setup else None,
-           "openPaperTrade": trade(now["open"]) if now["open"] else None,
+           "openPaperTrade": trade(now["open"], e) if now["open"] else None,
            "context": {"weekly": show(xw), "daily": show(xd), "4H": show(x4), "1H": show(x1)},
            "events": unique,
            "forward": {"since": iso(e.start), **stats(now["records"]),
-                       "trades_list": [trade(r) for r in now["records"]]}}
+                       "trades_list": [trade(r, e) for r in now["records"]]},
+           "zoneEntries": books, "patterns": shapes}
     if setup and setup["state"] == "CONFIRMED_WAITING_NEXT_OPEN" and next_open:
         out["setup"]["provisionalEntry"] = next_open
     return out
@@ -215,7 +260,10 @@ def build(now, histories):
             "minimumScore": MIN_SCORE, "maximumPoints": POINTS,
             "earlyWarningThresholds": {**EARLY, "validated": False},
             "stages": {"A1": "early warning, not an entry", "A2": "setup developing, not an entry",
-                       "A3": "paper entry confirmed", "WAIT": "nothing active"},
+                       "A3": "paper entry confirmed", "WAIT": "nothing active",
+                       "ZONE_WAIT": "paper order near FVG/OB waiting", "ZONE_ENTRY": "paper zone entry filled",
+                       "ZONE_EXIT": "paper zone trade closed", "EXIT": "V4 paper trade closed"},
+            "patternsAreContextOnly": True, "zoneEntriesValidated": False,
             "paperOnly": True, "brokerOrders": False, "fundingIncluded": False,
             "scoreIsNotWinProbability": True, "assets": assets}
 
@@ -251,7 +299,7 @@ def main():
                          "byYear": {y: stats([r for r in records if iso(r["t"])[:4] == y])
                                     for y in years},
                          "earlyWarningsPerWeek": round(len(early) / weeks, 2),
-                         "trades": [trade(r) for r in records]}
+                         "trades": [trade(r, e) for r in records]}
             print("BACKTEST", s, json.dumps({k: v for k, v in report[s].items() if k != "trades"}))
         Path(a.backtest).write_text(json.dumps(report, indent=1) + "\n")
     if all(x["status"] != "READY" for x in state["assets"].values()):

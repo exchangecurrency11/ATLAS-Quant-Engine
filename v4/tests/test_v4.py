@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "lib"), str(ROOT / "tests")]
 import engine  # noqa: E402
 import frozen_eth_v4_reference as frozen  # noqa: E402
+import near_entry  # noqa: E402
+import patterns  # noqa: E402
 import run  # noqa: E402
 
 H, D = 3600, 86400
@@ -82,6 +84,34 @@ class V4(unittest.TestCase):
         self.assertEqual(s["assets"]["BTCUSDT"]["status"], "READY")
         ids = [e["id"] for e in s["assets"]["BTCUSDT"]["events"]]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_zone_book_uses_only_past_bars_for_both_sides(self):
+        sides, checked = set(), 0
+        for h in self.markets:
+            e = engine.Engine("X", h, 0)
+            for kind in ("FVG", "OB"):
+                records = near_entry.book(e, kind, 0)["records"]
+                sides |= {r["side"] for r in records}
+                for r in records[:2]:
+                    n = (r["t"] - h[0]["t"]) // H
+                    part = engine.Engine("X", h[:n], 0)
+                    now = near_entry.book(part, kind, 0)
+                    got = now["open"] or now["records"][-1]
+                    self.assertEqual([got[k] for k in ("t", "entry", "stop", "side")],
+                                     [r[k] for k in ("t", "entry", "stop", "side")])
+                    s = 1 if r["side"] == "LONG" else -1
+                    self.assertGreater(s * (r["entry"] - r["stop"]), 0)
+                    self.assertGreater(s * (r["target"] - r["entry"]), 0)
+                    checked += 1
+        self.assertEqual(sides, {"LONG", "SHORT"})
+        self.assertGreater(checked, 4)
+
+    def test_rounded_shapes(self):
+        n = 30
+        bottom = [100 + .05 * (i - 15) ** 2 for i in range(n)]
+        self.assertEqual(patterns.rounded(bottom, 1), 1)
+        self.assertEqual(patterns.rounded([200 - x for x in bottom], 1), -1)
+        self.assertIsNone(patterns.rounded([100 + i for i in range(n)], 1))
 
     def test_merge_rejects_conflict_and_stale_source(self):
         h = self.markets[3][:240]

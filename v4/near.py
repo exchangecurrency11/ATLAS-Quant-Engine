@@ -8,7 +8,8 @@ import time
 import run
 from combos import SPLIT, history, line, pick
 from engine import F, FEE, H, Engine, average_true_range
-from zones import FILTERS, WAIT, enter, zone_list
+from near_entry import WAIT, enter, zone_list
+from zones import FILTERS
 
 MARGINS = (0, .25, .5, 1)
 

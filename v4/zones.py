@@ -15,50 +15,10 @@ import time
 import run
 from combos import SPLIT, history, line, pick
 from engine import F, FEE, H, Engine, average_true_range
+from near_entry import enter, zone_list
 
-WAIT, REACH = 48, 3
 FILTERS = {"filtresiz": (), "gunluk": ("daily",),
            "gunluk+hacim+RSI/MACD": ("daily", "volume4H", "momentum4H")}
-
-
-def zone_list(e, i, s, atr):
-    z, side = e.structure(i), "bullish" if s == 1 else "bearish"
-    fvg = [(q["low"], q["high"], q["low"], q["high"]) for q in z["fvg"]
-           if q["side"] == side and q["state"] != "filled"]
-    ob = [(q["body"]["low"], q["body"]["high"], q["wick"]["low"], q["wick"]["high"])
-          for q in z["orderBlocks"] if q["side"] == side and q["state"] != "invalidated"]
-    both = [(max(a[0], b[0]), min(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]))
-            for a in fvg for b in ob if max(a[0], b[0]) < min(a[1], b[1])]
-    close = e.f[i]["c"]
-
-    def nearest(zs):
-        near = (lambda q: q[1]) if s == 1 else (lambda q: q[0])
-        zs = [q for q in zs if 0 < s * (close - near(q)) <= REACH * atr]
-        return min(zs, key=lambda q: s * (close - near(q))) if zs else None
-    return {"FVG": nearest(fvg), "OB": nearest(ob), "FVG veya OB": nearest(fvg + ob),
-            "FVG+OB ust uste": nearest(both)}
-
-
-def enter(e, k, s, zone, atr, how, margin=0):
-    """margin: how many ATR short of the zone already counts as "came back"."""
-    edge = (zone[1] if s == 1 else zone[0]) + s * margin * atr
-    stop = zone[2] - .1 * atr if s == 1 else zone[3] + .1 * atr
-    touched = False
-    for u in range(k, min(k + WAIT, len(e.h) - 1)):
-        b = e.h[u]
-        reach = b["l"] <= edge if s == 1 else b["h"] >= edge
-        if how == "touch":
-            if reach:
-                price = min(edge, b["o"]) if s == 1 else max(edge, b["o"])
-                hit = b["l"] <= stop if s == 1 else b["h"] >= stop
-                return price, stop, u + 1, hit
-            continue
-        touched = touched or reach
-        if s * (b["c"] - stop) <= 0:
-            return None
-        if (touched and s * (b["c"] - b["o"]) > 0 and s * (b["c"] - edge) > 0):
-            return e.h[u + 1]["o"], stop, u + 1, False
-    return None
 
 
 def trades(e):
