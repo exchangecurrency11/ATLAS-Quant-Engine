@@ -19,6 +19,7 @@ from zipfile import ZipFile
 import near_entry
 import patterns
 from engine import D, EARLY, F, H, MIN_SCORE, POINTS, Engine, stats
+from market_structure import analyze
 from download_binance_um_history import BASE, download_month, get, months_inclusive
 
 ASSETS = ("BTCUSDT", "ETHUSDT", "SOLUSDT")
@@ -181,6 +182,27 @@ def zone_books(e, start, end):
     return out, [x for x in events if x["close"] > end - D]
 
 
+def zones_now(bars, name, seconds):
+    """Latest structure events and the nearest still-valid zone on each side of price."""
+    z = analyze(bars[-250:], name, as_of=bars[-1]["t"] + seconds)
+    price, out = bars[-1]["c"], {}
+    for kind in ("BOS", "CHoCH"):
+        hit = [q for q in z["structure"] if q["event"] == kind]
+        out["last" + kind] = {"side": hit[-1]["direction"], "level": hit[-1]["brokenLevel"],
+                              "closeUTC": iso(hit[-1]["at"] + seconds),
+                              "new": hit[-1]["at"] == bars[-1]["t"]} if hit else None
+    pools = {"FVG": [(q["low"], q["high"], q["side"]) for q in z["fvg"] if q["state"] != "filled"],
+             "OB": [(q["body"]["low"], q["body"]["high"], q["side"]) for q in z["orderBlocks"]
+                    if q["state"] != "invalidated"]}
+    for kind, pool in pools.items():
+        for where, inside in (("support", [q for q in pool if q[2] == "bullish" and q[0] <= price]),
+                              ("resistance", [q for q in pool if q[2] == "bearish" and q[1] >= price])):
+            best = min(inside, key=lambda q: abs(price - (q[1] if where == "support" else q[0])),
+                       default=None)
+            out[kind + "_" + where] = [best[0], best[1]] if best else None
+    return out
+
+
 def evaluate(symbol, h, next_open, quality=None, start=FORWARD_START):
     e = Engine(symbol, h, start=0)
     end = e.end
@@ -230,14 +252,28 @@ def evaluate(symbol, h, next_open, quality=None, start=FORWARD_START):
             seen.add(ev["id"])
             unique.append({**ev, "new": isnew})
 
-    def show(x):
-        return {"EMA20": x["EMA20"], "EMA50": x["EMA50"], "RSI14": round(x["RSI14"], 2),
+    def show(x, bars=None, seconds=0):
+        extra = {}
+        if bars:
+            b, prev = bars[-1], bars[-2]
+            base = sum(q["v"] for q in bars[-21:-1]) / 20
+            extra = {"closeUTC": iso(b["t"] + seconds), "open": b["o"], "high": b["h"],
+                     "low": b["l"], "close": b["c"],
+                     "changePct": round(100 * (b["c"] / prev["c"] - 1), 3),
+                     "volumeChangePct": round(100 * (b["v"] / prev["v"] - 1), 1) if prev["v"] else None,
+                     "relativeVolume20": round(b["v"] / base, 2) if base else None}
+        return {**extra, "EMA20": x["EMA20"], "EMA50": x["EMA50"], "RSI14": round(x["RSI14"], 2),
                 "MACDHistogram": x["hist"], "bias": x["bias"], "trend": x["trend"]}
     out = {"status": "READY", "closeUTC": iso(end), "close": h[-1]["c"], "stage": stage,
            "sourceQuality": quality,
            "setup": clean(setup) if setup else None,
            "openPaperTrade": trade(now["open"], e) if now["open"] else None,
-           "context": {"weekly": show(xw), "daily": show(xd), "4H": show(x4), "1H": show(x1)},
+           "context": {"weekly": show(xw), "daily": show(xd, e.d, D),
+                       "4H": show(x4, e.f, F), "1H": show(x1, h, H)},
+           "levels": {"daily": zones_now(e.d, "daily", D), "4H": zones_now(e.f, "4hour", F),
+                      "1H": zones_now(h, "1hour", H)},
+           "candles4H": [[iso(b["t"]), b["o"], b["h"], b["l"], b["c"], round(b["v"], 1)]
+                         for b in e.f[-30:]],
            "events": unique,
            "forward": {"since": iso(e.start), **stats(now["records"]),
                        "trades_list": [trade(r, e) for r in now["records"]]},
@@ -264,6 +300,7 @@ def build(now, histories):
                        "ZONE_WAIT": "paper order near FVG/OB waiting", "ZONE_ENTRY": "paper zone entry filled",
                        "ZONE_EXIT": "paper zone trade closed", "EXIT": "V4 paper trade closed"},
             "patternsAreContextOnly": True, "zoneEntriesValidated": False,
+            "candleColumns": ["openUTC", "open", "high", "low", "close", "volume"],
             "paperOnly": True, "brokerOrders": False, "fundingIncluded": False,
             "scoreIsNotWinProbability": True, "assets": assets}
 
@@ -284,7 +321,7 @@ def main():
         print(symbol, "bars", len(h), "quality", json.dumps(quality))
         return h, opening, quality
     state = build(now, histories)
-    Path(a.out).write_text(json.dumps(state, indent=1) + "\n")
+    Path(a.out).write_text(json.dumps(state, separators=(",", ":")) + "\n")
     for s, x in state["assets"].items():
         print(s, x["status"], x["stage"], x.get("reason", ""), json.dumps(x.get("setup")))
     if a.backtest:

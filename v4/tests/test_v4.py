@@ -82,6 +82,14 @@ class V4(unittest.TestCase):
         self.assertIsNone(s["assets"]["ETHUSDT"]["stage"])
         self.assertNotIn("setup", s["assets"]["ETHUSDT"])
         self.assertEqual(s["assets"]["BTCUSDT"]["status"], "READY")
+        btc = s["assets"]["BTCUSDT"]
+        self.assertEqual(btc["context"]["1H"]["close"], h[-1]["c"])
+        self.assertEqual(btc["context"]["1H"]["closeUTC"], btc["closeUTC"])
+        self.assertEqual(len(btc["candles4H"]), 30)
+        for tf in ("daily", "4H", "1H"):
+            for kind in ("FVG", "OB"):
+                low = btc["levels"][tf][kind + "_support"]
+                self.assertTrue(low is None or low[0] <= h[-1]["c"])
         ids = [e["id"] for e in s["assets"]["BTCUSDT"]["events"]]
         self.assertEqual(len(ids), len(set(ids)))
 
