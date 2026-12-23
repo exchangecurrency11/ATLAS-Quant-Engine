@@ -24,6 +24,8 @@ jobs:
   state:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -91,3 +93,30 @@ jobs:
           python3 -c 'import PIL' 2>/dev/null || python3 -m pip install -q pillow || true
           fc-list 2>/dev/null | grep -q DejaVuSans-Bold || sudo apt-get install -y -qq fonts-dejavu-core >/dev/null || true
           python3 v4/notify.py --test --new v4_state.json
+  news:
+    needs: state
+    if: ${{ !cancelled() && needs.state.outputs.run == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Collect headlines (context only)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 v4/news.py --state v4_state.json --out v4_news.json
+      - name: Save only the news file
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v4_news.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "V4 news (context only)"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            git pull -q --rebase origin main
+          done
+          exit 1

@@ -1,6 +1,6 @@
 /* ATLAS V4 4H report. Draws one pinned v4_state.json; it never recalculates a score.
    Host page: <div id="atlas" data-sha="..." data-prev="A2 LONG,WAIT,WAIT"></div>
-              window.ATLAS = {ozet, BTC, ETH, SOL}  (written comments, shown as text) */
+              window.ATLAS = {ozet, BTC, ETH, SOL, haber: [[index in v4_news.json, summary]]}  (written comments, shown as text) */
 (async () => {
   const root = document.getElementById("atlas"), note = window.ATLAS || {};
   const REPO = "exchangecurrency11/ATLAS-Quant-Engine", sha = root.dataset.sha;
@@ -18,6 +18,12 @@
     if (!r.ok) throw 0;
     s = await r.json();
   } catch { root.textContent = "Rapor verisi yüklenemedi. Yazılı özet mesajın metninde."; return; }
+  let news = [];
+  if ((note.haber || []).length) try {
+    const r = await fetch(`https://cdn.jsdelivr.net/gh/${REPO}@${sha}/v4_news.json`);
+    const items = r.ok ? (await r.json()).items : [];
+    news = note.haber.filter(q => items[q[0]]).map(q => ({ ...items[q[0]], ozet: q[1] }));
+  } catch { /* the report stands without news */ }
   const all = Object.entries(s.assets).map(([k, a]) => ({ n: k.slice(0, -4), k, ...a }));
   const on = all.filter(a => a.status === "READY");
   const prev = (root.dataset.prev || "").split(",");
@@ -85,6 +91,7 @@ ${note.ozet ? `<p>${esc(note.ozet)}</p>` : ""}
 <h3>5. Sanal işlem takibi</h3>${table(["Coin", "V4", "FVG yakını", "OB yakını"], on.map(a => [a.n, order(a.openPaperTrade), zone(a.zoneEntries.FVG), zone(a.zoneEntries.OB)]))}
 ${total ? `<h3>Sanal karne</h3>${table(["Yöntem", "İşlem", "Kazanan", "Toplam"], record)}${total < 30 ? "<small>Henüz sonuç çıkarmak için az işlem var.</small>" : ""}` : ""}
 <h3>6. Yorum</h3>${all.filter(a => note[a.n]).map(a => `<p><b>${a.n}:</b> ${esc(note[a.n])}</p>`).join("")}
+${news.length ? `<h3>7. Haberler</h3>${news.map(n => `<p>${esc(n.ozet)}<br><small>${esc(n.sources.join(", "))} · ${tsi(n.publishedUTC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${/^https?:\/\//.test(n.link) ? ` · <a href="${esc(n.link)}" target="_blank" rel="noopener">Habere git</a>` : ""}</small></p>`).join("")}<small>Haberler bilgi içindir, V4 kararını değiştirmez.</small>` : ""}
 <hr><p><small>Yalnızca sanal işlem takibi, gerçek emir yok. Yatırım tavsiyesi değildir. <a href="https://github.com/${REPO}/blob/${sha}/v4_state.json" target="_blank" rel="noopener">GitHub verisi</a></small></p>`;
 
   const box = root.querySelector("#chart");
