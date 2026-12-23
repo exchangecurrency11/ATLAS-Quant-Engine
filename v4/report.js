@@ -1,8 +1,13 @@
 /* ATLAS V4 4H report. Draws one pinned v4_state.json; it never recalculates a score.
-   Host page: <div id="atlas" data-sha="..." data-prev="A2 LONG,WAIT,WAIT"></div>
-              window.ATLAS = {ozet, BTC, ETH, SOL, haber: [[index in v4_news.json, summary]]}  (written comments, shown as text) */
+   Host page: <div id="atlas" data-sha="..." data-prev="A2 LONG,WAIT,WAIT">
+                <p data-k="ozet">...</p> <p data-k="BTC">...</p> <p data-haber="index in v4_news.json">...</p></div>
+   The written comments are plain elements, not an inline script: they reach the report in every app, and stay readable if it fails.
+   Older posts set window.ATLAS = {ozet, BTC, ETH, SOL, haber: [[index, summary]]} instead. */
 (async () => {
-  const root = document.getElementById("atlas"), note = window.ATLAS || {};
+  const root = document.getElementById("atlas"), note = { ...window.ATLAS };
+  root.querySelectorAll("[data-k]").forEach(e => { note[e.dataset.k] = e.textContent.trim(); });
+  const told = [...root.querySelectorAll("[data-haber]")].map(e => [+e.dataset.haber, e.textContent.trim()]);
+  if (told.length) note.haber = told;
   const REPO = "exchangecurrency11/ATLAS-Quant-Engine", sha = root.dataset.sha;
   const esc = x => String(x).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const num = (x, d) => x == null ? "–" : Number(x).toLocaleString("tr-TR", { maximumFractionDigits: d ?? (Math.abs(x) >= 10000 ? 1 : 2) });
@@ -17,7 +22,7 @@
     const r = await fetch(`https://cdn.jsdelivr.net/gh/${REPO}@${sha}/v4_state.json`);
     if (!r.ok) throw 0;
     s = await r.json();
-  } catch { root.textContent = "Rapor verisi yüklenemedi. Yazılı özet mesajın metninde."; return; }
+  } catch { root.insertAdjacentHTML("afterbegin", "<p>Rapor verisi yüklenemedi.</p>"); return; }
   let news = [];
   if ((note.haber || []).length) try {
     const r = await fetch(`https://cdn.jsdelivr.net/gh/${REPO}@${sha}/v4_news.json`);
@@ -85,15 +90,15 @@
 <span style="color:${on.length === all.length ? OK : BAD}">${on.length}/${all.length} coinin verisi hazır</span> <small>· Üretim ${tsi(s.generatedAtUTC, { hour: "2-digit", minute: "2-digit" })}</small></p>
 ${note.ozet ? `<p>${esc(note.ozet)}</p>` : ""}
 <h3>1. Piyasa görünümü (4H)</h3><div class="cards">${cards}</div>
-${said ? `<h3>2. Yorum</h3><div class="box say">${said}</div>` : ""}
+<h3>2. Yorum</h3><div class="box say">${said || "Yorum yüklenemedi."}</div>
 <h3>3. Zaman dilimi karşılaştırması</h3>${table(["Gösterge", ...on.map(a => a.n)], rows)}
-<h3>4H hacim değişimi</h3>${volume}
-<h3>4. 4H mum grafiği</h3><div class="box" id="chart"></div>
-<h3>5. V4 sinyal motoru</h3><div class="box">${engine}</div>
-<h3>Son yapısal seviyeler</h3>${table(["Coin", "4H", "1H"], on.map(a => [`<b>${a.n}</b>`, pair(a.levels["4H"]), pair(a.levels["1H"])]))}
-<h3>6. Sanal işlem takibi</h3>${table(["Coin", "V4", "FVG yakını", "OB yakını"], on.map(a => [a.n, order(a.openPaperTrade), zone(a.zoneEntries.FVG), zone(a.zoneEntries.OB)]))}
+<h3>4. 4H hacim değişimi</h3>${volume}
+<h3>5. 4H mum grafiği</h3><div class="box" id="chart"></div>
+<h3>6. V4 sinyal motoru</h3><div class="box">${engine}</div>
+<h3>7. Son yapısal seviyeler</h3>${table(["Coin", "4H", "1H"], on.map(a => [`<b>${a.n}</b>`, pair(a.levels["4H"]), pair(a.levels["1H"])]))}
+<h3>8. Sanal işlem takibi</h3>${table(["Coin", "V4", "FVG yakını", "OB yakını"], on.map(a => [a.n, order(a.openPaperTrade), zone(a.zoneEntries.FVG), zone(a.zoneEntries.OB)]))}
 ${total ? `<h3>Sanal karne</h3>${table(["Yöntem", "İşlem", "Kazanan", "Toplam"], record)}${total < 30 ? "<small>Henüz sonuç çıkarmak için az işlem var.</small>" : ""}` : ""}
-${news.length ? `<h3>7. Haberler</h3>${news.map(n => `<p>${esc(n.ozet)}<br><small>${esc(n.sources.join(", "))} · ${tsi(n.publishedUTC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${/^https?:\/\//.test(n.link) ? ` · <a href="${esc(n.link)}" target="_blank" rel="noopener">Habere git</a>` : ""}</small></p>`).join("")}<small>Haberler bilgi içindir, V4 kararını değiştirmez.</small>` : ""}
+${news.length ? `<h3>9. Haberler</h3>${news.map(n => `<p>${esc(n.ozet)}<br><small>${esc(n.sources.join(", "))} · ${tsi(n.publishedUTC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${/^https?:\/\//.test(n.link) ? ` · <a href="${esc(n.link)}" target="_blank" rel="noopener">Habere git</a>` : ""}</small></p>`).join("")}<small>Haberler bilgi içindir, V4 kararını değiştirmez.</small>` : ""}
 <hr><p><small>Yalnızca sanal işlem takibi, gerçek emir yok. Yatırım tavsiyesi değildir. <a href="https://github.com/${REPO}/blob/${sha}/v4_state.json" target="_blank" rel="noopener">GitHub verisi</a></small></p>`;
 
   const box = root.querySelector("#chart");
