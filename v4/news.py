@@ -49,7 +49,7 @@ TOPICS = {
 }
 # Proposed starting values, not validated.
 MOVE = {"BTC": 1.0, "ETH": 1.5, "SOL": 2.0}
-MIN_VOLUME, ALERT_SCORE, ALERT_HOURS = 1.5, 5, 3
+MIN_VOLUME, ALERT_SCORE, ALERT_HOURS = 1.5, 4, 3
 
 
 def iso(t):
