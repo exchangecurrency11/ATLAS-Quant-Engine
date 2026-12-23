@@ -50,6 +50,14 @@ class Notify(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertIsNone(notify.chart_png({"assets": {}}, "BTCUSDT"))
 
+    def test_reminder_once_per_4h_close(self):
+        asset = {"context": {**CONTEXT, "4H": {**CONTEXT["4H"], "changePct": -1.17}}}
+        text = notify.reminder(state(T0), state(T1, **asset))
+        self.assertIn("🔴 BTC 46.577 | -%1,17 | BEKLE", text)
+        self.assertIn("19:15", text)
+        self.assertIsNone(notify.reminder(state(T1), state(T1, **asset)))
+        self.assertIsNone(notify.reminder(state("2026-12-23T14:00:00Z"), state(T0, **asset)))
+
     def test_sample_is_marked(self):
         self.assertIn("GERÇEK SİNYAL DEĞİL", notify.sample(state(T1))[1])
 
