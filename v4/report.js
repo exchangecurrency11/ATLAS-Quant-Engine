@@ -57,6 +57,8 @@
   }).join("<hr>");
 
   const lev = q => q ? `${num(q.level)} ${q.side === "bullish" ? "↑" : "↓"}${q.new ? " <b>yeni</b>" : ""}` : "–";
+  const pair = l => `<div class="nw"><span class="lv">BOS</span>${lev(l.lastBOS)}</div><div class="nw"><span class="lv">CHoCH</span>${lev(l.lastCHoCH)}</div>`;
+  const said = all.filter(a => note[a.n]).map(a => `<p><b>${a.n}</b><br>${esc(note[a.n])}</p>`).join("<hr>");
   const order = (t, wait) => t ? `<b>${t.side}</b>${wait ? " bekliyor" : ""}<br><small>Giriş ${num(t.entry)}<br>Stop ${num(t.stop)}<br>Hedef ${num(t.target)}</small>` : "Yok";
   const zone = z => z.openPaperTrade ? order(z.openPaperTrade) : order(z.waitingOrder, true);
   const books = a => [["V4", a.forward], ["FVG yakını", a.zoneEntries.FVG.forward], ["OB yakını", a.zoneEntries.OB.forward]];
@@ -64,41 +66,42 @@
   const total = record.reduce((q, r) => q + r[1], 0);
 
   root.innerHTML = `<style>
-#atlas{color:var(--text-primary);font-size:14px;line-height:1.5}#atlas *{box-sizing:border-box;min-width:0}
+#atlas{color:var(--text-primary);font-size:14px;line-height:1.5;padding:12px 16px}#atlas *{box-sizing:border-box;min-width:0}
 #atlas h2{font-size:18px;margin:0}#atlas h3{font-size:15px;margin:22px 0 8px}#atlas p{margin:8px 0}
 #atlas small,#atlas .mu,#atlas dt{color:var(--text-secondary)}#atlas hr{border:0;border-top:1px solid var(--border);margin:8px 0}
 #atlas .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#atlas .card,#atlas .box{border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 #atlas .big{font-size:20px;font-weight:600}#atlas dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 6px;margin:0}#atlas dd{margin:0;text-align:right}
 #atlas i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-#atlas .sc{overflow-x:auto}#atlas table{border-collapse:collapse;width:100%;color:inherit;font:inherit}#atlas a{color:var(--text-accent)}#atlas th,#atlas td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--border);vertical-align:top}
+#atlas .sc{overflow-x:auto}#atlas .lv{display:inline-block;width:58px;color:var(--text-secondary)}#atlas .nw{white-space:nowrap}#atlas .say p{margin:0}#atlas table{border-collapse:collapse;width:100%;color:inherit;font:inherit}#atlas a{color:var(--text-accent)}#atlas th,#atlas td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--border);vertical-align:top}#atlas th:last-child,#atlas td:last-child{padding-right:0}
 #atlas .vol{display:grid;grid-template-columns:38px 1fr 76px;gap:10px;align-items:start;margin:8px 0}#atlas .vol>:last-child{text-align:right}
 #atlas .bar{height:6px;margin-top:7px;border-radius:3px;background:var(--border)}#atlas .bar span{display:block;height:6px;border-radius:3px}
 #atlas button{font:inherit;color:var(--text-secondary);background:none;border:0;border-radius:14px;padding:6px 14px;cursor:pointer}#atlas button[aria-pressed=true]{color:var(--text-primary);background:var(--surface-1);font-weight:600}
 #atlas .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}#atlas svg{width:100%;height:auto;display:block}
 #atlas .key{display:flex;flex-wrap:wrap;gap:4px 12px}#atlas .key i{border-radius:2px;margin-right:4px}
-@media(max-width:460px){#atlas{font-size:13px}#atlas .card{padding:8px}#atlas .big{font-size:15px}#atlas dl{display:block}#atlas dd{text-align:left}}
+@media(max-width:460px){#atlas{font-size:13px;padding:12px 14px}#atlas .cards{gap:6px}#atlas .card{padding:8px}#atlas .big{font-size:15px}#atlas dl{display:block}#atlas dd{text-align:left}}
 </style>
 <h2>ATLAS V4 | Daily + 4H</h2>
 <p><b>${tsi(s.targetCloseUTC, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })} TSİ kapanışı</b><br>
 <span style="color:${on.length === all.length ? OK : BAD}">${on.length}/${all.length} coinin verisi hazır</span> <small>· Üretim ${tsi(s.generatedAtUTC, { hour: "2-digit", minute: "2-digit" })}</small></p>
 ${note.ozet ? `<p>${esc(note.ozet)}</p>` : ""}
 <h3>1. Piyasa görünümü (4H)</h3><div class="cards">${cards}</div>
-<h3>2. Zaman dilimi karşılaştırması</h3>${table(["Gösterge", ...on.map(a => a.n)], rows)}
+${said ? `<h3>2. Yorum</h3><div class="box say">${said}</div>` : ""}
+<h3>3. Zaman dilimi karşılaştırması</h3>${table(["Gösterge", ...on.map(a => a.n)], rows)}
 <h3>4H hacim değişimi</h3>${volume}
-<h3>3. 4H mum grafiği</h3><div class="box" id="chart"></div>
-<h3>4. V4 sinyal motoru</h3><div class="box">${engine}</div>
-<h3>Son yapısal seviyeler</h3>${table(["Coin", "4H BOS", "4H CHoCH", "1H BOS", "1H CHoCH"], on.map(a => [a.n, lev(a.levels["4H"].lastBOS), lev(a.levels["4H"].lastCHoCH), lev(a.levels["1H"].lastBOS), lev(a.levels["1H"].lastCHoCH)]))}
-<h3>5. Sanal işlem takibi</h3>${table(["Coin", "V4", "FVG yakını", "OB yakını"], on.map(a => [a.n, order(a.openPaperTrade), zone(a.zoneEntries.FVG), zone(a.zoneEntries.OB)]))}
+<h3>4. 4H mum grafiği</h3><div class="box" id="chart"></div>
+<h3>5. V4 sinyal motoru</h3><div class="box">${engine}</div>
+<h3>Son yapısal seviyeler</h3>${table(["Coin", "4H", "1H"], on.map(a => [`<b>${a.n}</b>`, pair(a.levels["4H"]), pair(a.levels["1H"])]))}
+<h3>6. Sanal işlem takibi</h3>${table(["Coin", "V4", "FVG yakını", "OB yakını"], on.map(a => [a.n, order(a.openPaperTrade), zone(a.zoneEntries.FVG), zone(a.zoneEntries.OB)]))}
 ${total ? `<h3>Sanal karne</h3>${table(["Yöntem", "İşlem", "Kazanan", "Toplam"], record)}${total < 30 ? "<small>Henüz sonuç çıkarmak için az işlem var.</small>" : ""}` : ""}
-<h3>6. Yorum</h3>${all.filter(a => note[a.n]).map(a => `<p><b>${a.n}:</b> ${esc(note[a.n])}</p>`).join("")}
 ${news.length ? `<h3>7. Haberler</h3>${news.map(n => `<p>${esc(n.ozet)}<br><small>${esc(n.sources.join(", "))} · ${tsi(n.publishedUTC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${/^https?:\/\//.test(n.link) ? ` · <a href="${esc(n.link)}" target="_blank" rel="noopener">Habere git</a>` : ""}</small></p>`).join("")}<small>Haberler bilgi içindir, V4 kararını değiştirmez.</small>` : ""}
 <hr><p><small>Yalnızca sanal işlem takibi, gerçek emir yok. Yatırım tavsiyesi değildir. <a href="https://github.com/${REPO}/blob/${sha}/v4_state.json" target="_blank" rel="noopener">GitHub verisi</a></small></p>`;
 
   const box = root.querySelector("#chart");
   let pick = 0, wide = false;
+  const chartWidth = () => Math.min(640, Math.max(260, box.clientWidth - 24));  // 1 unit = 1 px, so axis text stays readable on phones
   const draw = () => {
     const a = on[pick]; if (!a) return;
-    const c = a.candles4H, z = a.levels["4H"], W = 640, H = 330, R = 560, T = 12, B = 296;
+    const c = a.candles4H, z = a.levels["4H"], W = chartWidth(), H = W < 460 ? 270 : 330, R = W - 64, T = 12, B = H - 34;
     const zones = [["FVG_support", "FVG destek", FVG], ["FVG_resistance", "FVG direnç", FVG], ["OB_support", "OB destek", OB], ["OB_resistance", "OB direnç", OB]].filter(q => z[q[0]]);
     let lo = Math.min(...c.map(q => q[3])), hi = Math.max(...c.map(q => q[2]));
     const span = hi - lo, near = zones.filter(([k]) => wide || (z[k][0] < hi + .15 * span && z[k][1] > lo - .15 * span));
@@ -123,4 +126,6 @@ ${zones.map(([k, n]) => `<div class="row"><span>${n}</span><b>${num(z[k][0])} �
     box.querySelector("input").onchange = e => { wide = e.target.checked; draw(); };
   };
   draw();
+  let last = chartWidth();
+  addEventListener("resize", () => { const w = chartWidth(); if (w !== last) { last = w; draw(); } });
 })();
