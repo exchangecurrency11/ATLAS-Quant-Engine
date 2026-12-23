@@ -13,3 +13,9 @@ Her saat BTC, ETH ve SOL için ayrı ayrı V4 durumunu hesaplar ve ana dizindeki
 
 İleriye dönük kayıt 23 Aralık 2026 03:00 TSİ'de (00:00 UTC) başlar. Son saatlerin hacmi
 arşiv dosyası çıkınca kesinleşir, bu yüzden çok yeni bir kayıt sonradan düzeltilebilir.
+
+## Telegram
+
+`notify.py`, her hesaplamadan sonra yalnızca yeni olayları Telegram'a yollar. Yeni olay yoksa susar.
+Depo ayarlarında iki gizli değer ister: `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID`. İkisi yoksa
+motor aynen çalışır, mesaj gönderilmez. Deneme için iş akışı elle `telegram_test` işaretlenerek başlatılır.
