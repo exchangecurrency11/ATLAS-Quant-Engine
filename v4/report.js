@@ -63,7 +63,11 @@
 
   const lev = q => q ? `${num(q.level)} ${q.side === "bullish" ? "↑" : "↓"}${q.new ? " <b>yeni</b>" : ""}` : "–";
   const pair = l => `<div class="nw"><span class="lv">BOS</span>${lev(l.lastBOS)}</div><div class="nw"><span class="lv">CHoCH</span>${lev(l.lastCHoCH)}</div>`;
-  const said = all.filter(a => note[a.n]).map(a => `<p><b>${a.n}</b><br>${esc(note[a.n])}</p>`).join("<hr>");
+  // "Ana senaryo:" and "Karşıt senaryo:" in a comment become outlined boxes; any other text stays as written
+  const scenario = text => { const [intro, ...q] = text.split(/(Ana senaryo|Karşıt senaryo):\s*/); let h = esc(intro.trim());
+    for (let i = 0; i < q.length; i += 2) { const t = q[i + 1].trim(); h += `<span class="sn" style="border-color:${q[i] === "Ana senaryo" ? FVG : OB}"><b style="color:${q[i] === "Ana senaryo" ? FVG : OB}">${q[i]}</b><br>${esc(t.charAt(0).toLocaleUpperCase("tr-TR") + t.slice(1))}</span>`; }
+    return h; };
+  const said = all.filter(a => note[a.n]).map(a => `<p><b>${a.n}</b><br>${scenario(note[a.n])}</p>`).join("<hr>");
   const order = (t, wait) => t ? `<b>${t.side}</b>${wait ? " bekliyor" : ""}<br><small>Giriş ${num(t.entry)}<br>Stop ${num(t.stop)}<br>Hedef ${num(t.target)}</small>` : "Yok";
   const zone = z => z.openPaperTrade ? order(z.openPaperTrade) : order(z.waitingOrder, true);
   const books = a => [["V4", a.forward], ["FVG yakını", a.zoneEntries.FVG.forward], ["OB yakını", a.zoneEntries.OB.forward]];
@@ -77,7 +81,7 @@
 #atlas .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#atlas .card,#atlas .box{border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 #atlas .big{font-size:20px;font-weight:600}#atlas dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 6px;margin:0}#atlas dd{margin:0;text-align:right}
 #atlas i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-#atlas .sc{overflow-x:auto}#atlas .lv{display:inline-block;width:58px;color:var(--text-secondary)}#atlas .nw{white-space:nowrap}#atlas .say p{margin:0}#atlas table{border-collapse:collapse;width:100%;color:inherit;font:inherit}#atlas a{color:var(--text-accent)}#atlas th,#atlas td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--border);vertical-align:top}#atlas th:last-child,#atlas td:last-child{padding-right:0}
+#atlas .sc{overflow-x:auto}#atlas .lv{display:inline-block;width:58px;color:var(--text-secondary)}#atlas .nw{white-space:nowrap}#atlas .say p{margin:0}#atlas .sn{display:block;border:1.5px solid;border-radius:8px;padding:6px 10px;margin-top:8px}#atlas table{border-collapse:collapse;width:100%;color:inherit;font:inherit}#atlas a{color:var(--text-accent)}#atlas th,#atlas td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--border);vertical-align:top}#atlas th:last-child,#atlas td:last-child{padding-right:0}
 #atlas .vol{display:grid;grid-template-columns:38px 1fr 76px;gap:10px;align-items:start;margin:8px 0}#atlas .vol>:last-child{text-align:right}
 #atlas .bar{height:6px;margin-top:7px;border-radius:3px;background:var(--border)}#atlas .bar span{display:block;height:6px;border-radius:3px}
 #atlas button{font:inherit;color:var(--text-secondary);background:none;border:0;border-radius:14px;padding:6px 14px;cursor:pointer}#atlas button[aria-pressed=true]{color:var(--text-primary);background:var(--surface-1);font-weight:600}
