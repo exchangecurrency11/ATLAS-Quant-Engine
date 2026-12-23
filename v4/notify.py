@@ -149,27 +149,6 @@ def message(symbol, asset, events):
     return "\n\n".join(blocks + ["Sanal kayıt, gerçek emir değil."])
 
 
-DECISION = {"WAIT": "BEKLE", "A1": "BEKLE, erken uyarı", "A2": "BEKLE, hazırlanıyor", "A3": "sanal giriş"}
-
-
-def reminder(old, new):
-    """One short line-up per 4H close, so the phone rings for the detailed report."""
-    target = new["targetCloseUTC"]
-    if when(target).hour % 4 or old.get("targetCloseUTC", "") >= target:
-        return None
-    lines = [f"📊 {tsi(target)} | 4 saatlik kapanış", ""]
-    for symbol, a in new["assets"].items():
-        if a["status"] != "READY":
-            lines.append(f"⚪ {symbol[:-4]}: veri doğrulanamadı")
-            continue
-        change = a["context"]["4H"]["changePct"]
-        side = f" {a['setup']['side']}" if a.get("setup") else ""
-        lines.append(f"{'🟢' if change >= 0 else '🔴'} {symbol[:-4]} {num(a['close'])} | "
-                     f"{'+' if change >= 0 else '-'}%{num(abs(change))} | {DECISION[a['stage']]}{side}")
-    ready = (when(target) + timedelta(hours=3, minutes=15)).strftime("%H:%M")
-    return "\n".join(lines + ["", f"Detaylı ve grafikli rapor {ready} gibi Claude'da."])
-
-
 def test_message(state):
     lines = ["✅ ATLAS V4 Telegram bağlantısı çalışıyor", f"Son veri: {tsi(state['targetCloseUTC'])} TSİ"]
     for symbol, a in state["assets"].items():
@@ -253,11 +232,7 @@ def main():
         if not (a.old and Path(a.old).exists()):
             print("No previous state: nothing to compare")
             return
-        old = json.loads(Path(a.old).read_text())
-        messages = compose(old, new)
-        note = reminder(old, new)
-        if note:
-            messages.append((None, note))
+        messages = compose(json.loads(Path(a.old).read_text()), new)
     if not messages:
         print("No new event")
         return

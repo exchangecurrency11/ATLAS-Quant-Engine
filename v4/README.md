@@ -18,6 +18,5 @@ arşiv dosyası çıkınca kesinleşir, bu yüzden çok yeni bir kayıt sonradan
 
 `notify.py`, her hesaplamadan sonra yalnızca yeni olayları, bağlamı ve
 `chart.py` ile çizilen 4H mum grafiğiyle Telegram'a yollar. Yeni olay yoksa susar.
-Her 4H kapanışında ayrıca üç coinin tek satırlık özetini yollar.
 Depo ayarlarında iki gizli değer ister: `TELEGRAM_BOT_TOKEN` ve `TELEGRAM_CHAT_ID`. İkisi yoksa
 motor aynen çalışır, mesaj gönderilmez. Deneme için iş akışı elle `telegram_test` işaretlenerek başlatılır.
