@@ -78,10 +78,16 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 v4/notify.py --old "$RUNNER_TEMP/v4_previous.json" --new v4_state.json
+        run: |
+          python3 -c 'import PIL' 2>/dev/null || python3 -m pip install -q pillow || true
+          fc-list 2>/dev/null | grep -q DejaVuSans-Bold || sudo apt-get install -y -qq fonts-dejavu-core >/dev/null || true
+          python3 v4/notify.py --old "$RUNNER_TEMP/v4_previous.json" --new v4_state.json
       - name: Send a Telegram test message
         if: github.event_name == 'workflow_dispatch' && inputs.telegram_test
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 v4/notify.py --test --new v4_state.json
+        run: |
+          python3 -c 'import PIL' 2>/dev/null || python3 -m pip install -q pillow || true
+          fc-list 2>/dev/null | grep -q DejaVuSans-Bold || sudo apt-get install -y -qq fonts-dejavu-core >/dev/null || true
+          python3 v4/notify.py --test --new v4_state.json

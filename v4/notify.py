@@ -6,6 +6,7 @@ The bot token and chat id come from repository secrets and are never printed.
 import argparse
 import json
 import os
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -13,6 +14,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+CAPTION = 1000  # Telegram allows 1024 characters under a photo
 LATE_HOURS = 5  # an event found this late is still sent, older ones are revisions
 TITLES = {"A1": "Erken uyarı (giriş değil)", "A2": "Sinyal gelişiyor (giriş değil)",
           "A3": "V4 sanal giriş", "EXIT": "V4 sanal işlem kapandı",
@@ -69,8 +71,6 @@ def describe(e, asset):
     stage, lines = e["stage"], []
     if stage in ("A1", "A2"):
         lines.append(f"{EVENTS.get(e['event'], e['event'])}, seviye {num(e['level'])}")
-        if "relativeVolume20" in e:
-            lines.append(f"Hacim: ortalamanın {num(e['relativeVolume20'])} katı")
         s = asset.get("setup")
         if stage == "A2" and s and s["side"] == e["side"] and s["bosClose"] == e["close"]:
             lines.append(f"Puan: {s['score']}/100 (eşik 75)")
@@ -96,17 +96,57 @@ def describe(e, asset):
     return lines
 
 
+WAY = {1: "yukarı", -1: "aşağı", 0: "karışık"}
+
+
+def span(z):
+    return f"{num(z[0])} – {num(z[1])}"
+
+
+def background(asset, sides):
+    """Context lines: direction, momentum, volume, nearest 4H zones and plain cautions."""
+    c, levels, price = asset["context"], asset["levels"]["4H"], asset["close"]
+    frames = (("Günlük", "daily"), ("4H", "4H"), ("1H", "1H"))
+    lines = ["Yön: " + " | ".join(f"{n} {WAY[c[k]['bias']]}" for n, k in frames),
+             "RSI: " + " | ".join(f"{n} {c[k]['RSI14']:.0f}" for n, k in frames)]
+    if c["1H"].get("relativeVolume20") is not None:
+        lines.append(f"1H hacim: ortalamanın {num(c['1H']['relativeVolume20'])} katı")
+    for title, where, edge in (("Destek", "support", 1), ("Direnç", "resistance", 0)):
+        zones = [(k, levels[f"{k}_{where}"]) for k in ("FVG", "OB") if levels.get(f"{k}_{where}")]
+        if zones:
+            kind, z = min(zones, key=lambda q: abs(price - q[1][edge]))
+            lines.append(f"{title}: {span(z)} (4H {kind})")
+    for side in sorted(sides):
+        s = 1 if side == "LONG" else -1
+        against = [n for n, k in frames if c[k]["bias"] == -s]
+        if against:
+            lines.append(f"⚠️ {', '.join(against)} yönü {side} ile çelişiyor")
+        elif c["daily"]["bias"] == 0:
+            lines.append(f"⚠️ Günlük yön {side} tarafını henüz onaylamıyor")
+    return lines
+
+
 def compose(old, new):
-    blocks = []
+    """One (symbol, text) per asset that has something new."""
+    out = []
     for symbol, asset in new["assets"].items():
         before = old.get("assets", {}).get(symbol, {})
-        for e in new_events(before, asset, old.get("targetCloseUTC"), new["targetCloseUTC"]):
-            icon = "🟢" if e["side"] == "LONG" else "🔴"
-            blocks.append("\n".join([
-                f"{icon} {symbol[:-4]} | {e['stage'].replace('ZONE_', 'BÖLGE ')} {e['side']}",
-                TITLES[e["stage"]], *describe(e, asset),
-                f"Fiyat: {num(asset['close'])} | {tsi(e['close'])} TSİ"]))
-    return "\n\n".join(blocks + ["Sanal kayıt, gerçek emir değil."]) if blocks else None
+        events = new_events(before, asset, old.get("targetCloseUTC"), new["targetCloseUTC"])
+        if events:
+            out.append((symbol, message(symbol, asset, events)))
+    return out
+
+
+def message(symbol, asset, events):
+    blocks = []
+    for e in events:
+        icon = "🟢" if e["side"] == "LONG" else "🔴"
+        blocks.append("\n".join([
+            f"{icon} {symbol[:-4]} | {e['stage'].replace('ZONE_', 'BÖLGE ')} {e['side']}",
+            TITLES[e["stage"]], *describe(e, asset), f"Saat: {tsi(e['close'])} TSİ"]))
+    blocks.append("\n".join([f"Fiyat: {num(asset['close'])}",
+                             *background(asset, {e["side"] for e in events})]))
+    return "\n\n".join(blocks + ["Sanal kayıt, gerçek emir değil."])
 
 
 def test_message(state):
@@ -117,14 +157,38 @@ def test_message(state):
     return "\n".join(lines)
 
 
-def send(text, token, chat, tries=3):
-    body = urllib.parse.urlencode({"chat_id": chat, "text": text[:4000]}).encode()
+def chart_png(state, symbol):
+    """PNG bytes, or None: a drawing problem must never stop the signal itself."""
+    try:
+        import chart as drawing
+        path = Path(tempfile.mkdtemp()) / "chart.png"
+        drawing.render(state, [symbol], path)
+        return path.read_bytes()
+    except Exception as exc:
+        print("Chart skipped:", type(exc).__name__)
+        return None
+
+
+def request(token, method, fields, photo=None):
+    url = f"https://api.telegram.org/bot{token}/{method}"
+    if photo is None:
+        return urllib.request.Request(url, urllib.parse.urlencode(fields).encode())
+    mark = "atlas" + os.urandom(12).hex()
+    parts = [f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+             for k, v in fields.items()]
+    parts += [f'--{mark}\r\nContent-Disposition: form-data; name="photo"; filename="chart.png"\r\n'
+              "Content-Type: image/png\r\n\r\n".encode(), photo, f"\r\n--{mark}--\r\n".encode()]
+    return urllib.request.Request(url, b"".join(parts),
+                                  {"Content-Type": "multipart/form-data; boundary=" + mark})
+
+
+def attempt(make, tries=3):
+    """None when delivered, otherwise a short reason without the token."""
     problem = ""
     for i in range(tries):
         try:
-            url = f"https://api.telegram.org/bot{token}/sendMessage"
-            with urllib.request.urlopen(url, body, timeout=20):
-                return
+            with urllib.request.urlopen(make(), timeout=30):
+                return None
         except urllib.error.HTTPError as exc:
             problem = f"HTTP {exc.code}"
             if exc.code in (400, 401, 403, 404):
@@ -133,24 +197,43 @@ def send(text, token, chat, tries=3):
             problem = type(exc).__name__
         if i + 1 < tries:
             time.sleep(5 * (i + 1))
-    raise SystemExit("Telegram message not sent: " + problem)
+    return problem
+
+
+def send(text, token, chat, photo=None):
+    if photo and len(text) <= CAPTION:
+        if attempt(lambda: request(token, "sendPhoto", {"chat_id": chat, "caption": text}, photo)) is None:
+            return
+        print("Photo not accepted, sending text only")
+    problem = attempt(lambda: request(token, "sendMessage", {"chat_id": chat, "text": text[:4000]}))
+    if problem is not None:
+        raise SystemExit("Telegram message not sent: " + problem)
+
+
+def sample(state):
+    """A clearly marked example built from the live context, not a signal."""
+    symbol, asset = next((k, a) for k, a in state["assets"].items() if a["status"] == "READY")
+    level = asset["levels"]["1H"]["lastBOS"] or {"level": asset["close"]}
+    e = {"stage": "A1", "event": "BOS", "side": "LONG", "level": level["level"],
+         "close": state["targetCloseUTC"], "relativeVolume20": asset["context"]["1H"]["relativeVolume20"]}
+    return symbol, "🧪 ÖRNEK MESAJ, GERÇEK SİNYAL DEĞİL\n\n" + message(symbol, asset, [e])
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--old", help="state before this run")
     p.add_argument("--new", default="v4_state.json")
-    p.add_argument("--test", action="store_true", help="send a connection test instead")
+    p.add_argument("--test", action="store_true", help="send a connection test and a marked example")
     a = p.parse_args()
     new = json.loads(Path(a.new).read_text())
     if a.test:
-        text = test_message(new)
+        messages = [(None, test_message(new)), sample(new)]
     else:
         if not (a.old and Path(a.old).exists()):
             print("No previous state: nothing to compare")
             return
-        text = compose(json.loads(Path(a.old).read_text()), new)
-    if not text:
+        messages = compose(json.loads(Path(a.old).read_text()), new)
+    if not messages:
         print("No new event")
         return
     token, chat = (os.environ.get(k, "").strip() for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
@@ -159,8 +242,15 @@ def main():
             raise SystemExit("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID secret is missing")
         print("Telegram is not set up yet: message skipped")
         return
-    send(text, token, chat)
-    print("Telegram message sent")
+    failed = []
+    for symbol, text in messages:  # one asset failing never stops the others
+        try:
+            send(text, token, chat, chart_png(new, symbol) if symbol else None)
+            print("Telegram message sent")
+        except SystemExit as exc:
+            failed.append(str(exc))
+    if failed:
+        raise SystemExit("; ".join(failed))
 
 
 if __name__ == "__main__":
