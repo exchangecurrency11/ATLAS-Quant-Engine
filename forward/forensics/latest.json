@@ -1,8 +1,8 @@
 {
   "mode": "V7_RETROSPECTIVE_REJECTED_BOS_PAPER_STUDY_NO_ORDERS",
-  "asOfClosed1HUTC": "2026-12-24T07:00:00Z",
-  "forwardSnapshotsVerified": 1130,
-  "historicalRawCandlesSourceSHA256": "2ddc6de7c0e2e82b20b64aa7d003a48aaaa2e167976d0829251358c95e9dc944",
+  "asOfClosed1HUTC": "2026-12-25T08:00:00Z",
+  "forwardSnapshotsVerified": 1154,
+  "historicalRawCandlesSourceSHA256": "d6729f30f99044e250632b13eedfbb0425285c358af48830ced7a6ff661c2da4",
   "historicalRawSourceNote": "Current Coinalyze historical 1H feed, checked against original BOS OHLC values",
   "method": "Frozen forward-observed BOS and filters at original close; later fully closed 1H candles for 1..6h retest, next-open simulated entry, 24h maximum hold, stop-first collision, TP1/TP2/TP3 thirds, 6bps fees + 3bps slippage per side. Diagnostic independent counterfactuals (not mutually exclusive positions).",
   "limitations": [
@@ -16,25 +16,25 @@
     "No V7 threshold tuning on this inspected sample; tiny samples are not efficacy proof."
   ],
   "summary": {
-    "forwardObservedBOS": 79,
+    "forwardObservedBOS": 80,
     "v4AcceptedBOS": 17,
     "v7AcceptedBOS": 8,
-    "v7RejectedBOS": 71,
+    "v7RejectedBOS": 72,
     "incrementalV7VetoOfV4AcceptedBOS": 10,
     "incrementalV7AvoidedNegativePaper": 0,
     "incrementalV7MissedPositivePaper": 0,
     "rejectedWithClosedCounterfactualPaperTrade": 8,
     "avoidedNegativeOrFlatPaper": 6,
     "potentiallyMissedPositivePaper": 2,
-    "rejectedWithoutCompletedActionableCounterfactual": 63,
+    "rejectedWithoutCompletedActionableCounterfactual": 64,
     "rejectedCounterfactualStatuses": {
-      "HISTORY_COVERAGE_MISSING_BOS": 52,
+      "HISTORY_COVERAGE_MISSING_BOS": 53,
       "INSUFFICIENT_ATR_LOOKBACK": 1,
       "EXPIRED_WITHOUT_V4_RETEST": 10,
       "CLOSED_COUNTERFACTUAL_PAPER": 8
     },
     "overlappingRejectionFactors": {
-      "4H_DAILY_ALIGNMENT_VETO": 58,
+      "4H_DAILY_ALIGNMENT_VETO": 59,
       "PREVIOUS_HOUR_VOLUME_VETO": 12,
       "V7_QUALITY_EMA20_OVEREXTENDED": 14,
       "V7_QUALITY_LOW_RELATIVE_VOLUME": 24,
@@ -56,13 +56,13 @@
         "notActionableOrUnresolved": 36
       },
       "SOLUSDT_PERP.A": {
-        "observedBOS": 36,
+        "observedBOS": 37,
         "acceptedByV7": 5,
-        "rejectedBOS": 31,
+        "rejectedBOS": 32,
         "rejectedWithClosedCounterfactualPaperTrade": 4,
         "avoidedNegativeOrFlatPaper": 3,
         "potentiallyMissedPositivePaper": 1,
-        "notActionableOrUnresolved": 27
+        "notActionableOrUnresolved": 28
       }
     },
     "sumNetROfRejectedIndependentSetupsNotPortfolio": -3.168318
@@ -2542,7 +2542,7 @@
       },
       "sourceSnapshot": "2026-12-12T15-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -2580,8 +2580,7 @@
       },
       "sourceSnapshot": "2026-12-13T00-00Z.json",
       "counterfactual": {
-        "status": "EXPIRED_WITHOUT_V4_RETEST",
-        "note": "No eligible entry; subsequent directional price move does NOT count as missed trade"
+        "status": "INSUFFICIENT_ATR_LOOKBACK"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -3420,6 +3419,45 @@
         "close": 59.53
       },
       "sourceSnapshot": "2026-12-23T19-00Z.json",
+      "counterfactual": {
+        "status": "EXPIRED_WITHOUT_V4_RETEST",
+        "note": "No eligible entry; subsequent directional price move does NOT count as missed trade"
+      },
+      "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
+    },
+    {
+      "pair": "SOLUSDT_PERP.A",
+      "bosClosedUTC": "2026-12-24T09:00:00Z",
+      "bosCloseEpoch": 1798102800,
+      "side": "bullish",
+      "brokenLevel": 59.87,
+      "acceptedByV4": false,
+      "acceptedByV7": false,
+      "rejectionFactors": [
+        "4H_DAILY_ALIGNMENT_VETO"
+      ],
+      "v7Quality": {
+        "passed": true,
+        "reasons": [],
+        "warnings": [],
+        "features": {
+          "breakATR": 0.641064,
+          "relativeVolume20": 1.452431,
+          "ema20ExtensionATR": 1.91182
+        }
+      },
+      "context": {
+        "higherTFaligned": false,
+        "momentumAligned": true,
+        "priorHourVolumeUp20Pct": true
+      },
+      "frozenBosCandle": {
+        "open": 59.77,
+        "high": 60.45,
+        "low": 59.72,
+        "close": 60.18
+      },
+      "sourceSnapshot": "2026-12-24T09-00Z.json",
       "counterfactual": {
         "status": "EXPIRED_WITHOUT_V4_RETEST",
         "note": "No eligible entry; subsequent directional price move does NOT count as missed trade"
