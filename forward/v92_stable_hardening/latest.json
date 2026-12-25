@@ -1,5 +1,5 @@
 {
-  "status": "V92_STABLE_SHADOW_AUDIT_READY_FOR_NEW_ADMISSION_REVIEW",
+  "status": "V92_STABLE_SHADOW_AUDIT_FAIL_CLOSED",
   "mode": "V92_STABLE_SHADOW_HARDENING_ONLY",
   "sharedVirtualInitialUSDT": 1000,
   "policy": {
@@ -19,8 +19,8 @@
   "noRetroactiveTradesOrRewrittenCandles": true,
   "coverage": {
     "BTC_SOL": {
-      "expected": 1043,
-      "saved": 938,
+      "expected": 1044,
+      "saved": 939,
       "missingHoursUTC": [
         "2026-11-12T14:00:00Z",
         "2026-11-13T02:00:00Z",
@@ -128,11 +128,11 @@
         "2026-12-23T16:00:00Z",
         "2026-12-23T22:00:00Z"
       ],
-      "latestUTC": "2026-12-25T21:00:00Z",
-      "consecutiveRecentHours": 47
+      "latestUTC": "2026-12-25T22:00:00Z",
+      "consecutiveRecentHours": 48
     },
     "ETH": {
-      "expected": 1042,
+      "expected": 1043,
       "saved": 869,
       "missingHoursUTC": [
         "2026-11-12T13:00:00Z",
@@ -307,13 +307,14 @@
         "2026-12-22T07:00:00Z",
         "2026-12-22T08:00:00Z",
         "2026-12-22T15:00:00Z",
-        "2026-12-23T21:00:00Z"
+        "2026-12-23T21:00:00Z",
+        "2026-12-25T22:00:00Z"
       ],
       "latestUTC": "2026-12-25T21:00:00Z",
-      "consecutiveRecentHours": 48
+      "consecutiveRecentHours": 0
     }
   },
-  "latestCommonHourUTC": "2026-12-25T21:00:00Z",
+  "latestCommonHourUTC": null,
   "matchedVerifiedHours": 849,
   "matchedAssetChecks": 2547,
   "actualObservedOpenPositionSnapshots": 14,
@@ -329,27 +330,8 @@
   "crossAssetLastClosed1H4HDailyAlignmentChecked": true,
   "missingHourNotBackfilled": true,
   "parityErrors": [],
-  "newEntryAdmissionReadiness": true,
-  "latestShadowEntryDecisions": [
-    {
-      "symbol": "BTCUSDT",
-      "status": "NO_NEW_ENTRY_CANDIDATE",
-      "allowed": false,
-      "legacyUnchanged": true
-    },
-    {
-      "symbol": "ETHUSDT",
-      "status": "NO_NEW_ENTRY_CANDIDATE",
-      "allowed": false,
-      "legacyUnchanged": true
-    },
-    {
-      "symbol": "SOLUSDT",
-      "status": "NO_NEW_ENTRY_CANDIDATE",
-      "allowed": false,
-      "legacyUnchanged": true
-    }
-  ],
+  "newEntryAdmissionReadiness": false,
+  "latestShadowEntryDecisions": [],
   "limitsCannotGuaranteeExecutionOrStopFill": true,
   "fundingVariableSlippageAndLiquidationNotFullyModeled": true
 }
