@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-26T02:00:00Z",
+      "lastCloseTimeUTC": "2026-12-26T03:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -323,14 +323,6 @@
           "high": 48983.2,
           "state": "open",
           "fullyFilledAt": null
-        },
-        {
-          "side": "bullish",
-          "formedAt": 1798236000,
-          "low": 49474.1,
-          "high": 49663.2,
-          "state": "open",
-          "fullyFilledAt": null
         }
       ],
       "liquidity": [
@@ -344,7 +336,7 @@
       ],
       "counts": {
         "activeCandidateOB": 5,
-        "openFVG": 7,
+        "openFVG": 6,
         "structureEventsInLookback": 20
       }
     },
@@ -352,16 +344,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-26T02:00:00Z",
+      "lastCloseTimeUTC": "2026-12-26T03:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bullish",
-          "at": 1797606000,
-          "brokenSwingAt": 1797573600,
-          "brokenLevel": 55.89
-        },
         {
           "event": "CHoCH",
           "direction": "bearish",
@@ -438,6 +423,13 @@
           "at": 1798192800,
           "brokenSwingAt": 1798124400,
           "brokenLevel": 62.26
+        },
+        {
+          "event": "CHoCH",
+          "direction": "bearish",
+          "at": 1798250400,
+          "brokenSwingAt": 1798210800,
+          "brokenLevel": 60.56
         }
       ],
       "candidateOrderBlocks": [
@@ -527,6 +519,28 @@
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "retested",
           "retests": 1,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "CHoCH",
+          "originAt": 1798246800,
+          "confirmedAt": 1798254000,
+          "breakAt": 1798250400,
+          "brokenLevel": 60.56,
+          "body": {
+            "low": 61.21,
+            "high": 61.28
+          },
+          "wick": {
+            "low": 61.12,
+            "high": 61.52
+          },
+          "volumeRatio": 1.241,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
           "invalidatedAt": null
         }
       ],
@@ -638,14 +652,6 @@
           "high": 62.12,
           "state": "open",
           "fullyFilledAt": null
-        },
-        {
-          "side": "bullish",
-          "formedAt": 1798236000,
-          "low": 61.0,
-          "high": 61.08,
-          "state": "open",
-          "fullyFilledAt": null
         }
       ],
       "liquidity": [
@@ -665,9 +671,23 @@
         },
         {
           "kind": "equal_lows",
+          "level": 56.85,
+          "firstPivotAt": 1797213600,
+          "secondPivotAt": 1797249600,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
           "level": 54.725,
           "firstPivotAt": 1797346800,
           "secondPivotAt": 1797379200,
+          "note": "Potential chart liquidity; not live order-book data"
+        },
+        {
+          "kind": "equal_lows",
+          "level": 54.66,
+          "firstPivotAt": 1797379200,
+          "secondPivotAt": 1797411600,
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
@@ -679,9 +699,9 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 4,
-        "openFVG": 6,
-        "structureEventsInLookback": 19
+        "activeCandidateOB": 5,
+        "openFVG": 5,
+        "structureEventsInLookback": 20
       }
     },
     {
