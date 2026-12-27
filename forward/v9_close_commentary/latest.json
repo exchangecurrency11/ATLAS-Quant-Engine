@@ -1,49 +1,49 @@
 {
   "status": "V9_VERIFIED_DAILY_4H_INTERPRETATIONS_ONLY",
-  "asOf4HCloseUTC": "2026-12-27T04:00:00Z",
-  "asOf4HCloseTSI": "2026-12-27 07:00 TSİ",
+  "asOf4HCloseUTC": "2026-12-27T08:00:00Z",
+  "asOf4HCloseTSI": "2026-12-27 11:00 TSİ",
   "asOfDailyCloseUTC": "2026-12-27T00:00:00Z",
   "asOfDailyCloseTSI": "2026-12-27 03:00 TSİ",
   "assets": {
     "BTC": {
       "timeframes": {
         "1hour": {
-          "closeUTC": "2026-12-27T06:00:00Z",
+          "closeUTC": "2026-12-27T08:00:00Z",
           "OHLCV": {
-            "open": 49175,
-            "high": 49287.6,
-            "low": 49159,
-            "close": 49227.4,
-            "volume": 1816.1539999999795,
-            "volumeChangePct": -42.7483
+            "open": 49307.8,
+            "high": 49666,
+            "low": 49307.7,
+            "close": 49580.8,
+            "volume": 8251.46200000007,
+            "volumeChangePct": 346.3881
           },
-          "RSI14": 47.6219,
-          "EMA20": 49290.0539,
-          "EMA50": 49184.5574,
-          "EMA200": 47858.8139,
-          "MACDHistogram": -11.7052
+          "RSI14": 58.0632,
+          "EMA20": 49319.2732,
+          "EMA50": 49204.7392,
+          "EMA200": 47875.2307,
+          "MACDHistogram": 17.8644
         },
         "4hour": {
-          "closeUTC": "2026-12-27T04:00:00Z",
+          "closeUTC": "2026-12-27T08:00:00Z",
           "OHLCV": {
-            "open": 49324.5,
-            "high": 49450.5,
-            "low": 49113.8,
-            "close": 49274.1,
-            "volume": 12945.236000000768,
-            "volumeChangePct": -22.0037
+            "open": 49274,
+            "high": 49666,
+            "low": 49157.1,
+            "close": 49580.8,
+            "volume": 15088.338000000313,
+            "volumeChangePct": 16.5551
           },
-          "RSI14": 57.3214,
-          "EMA20": 48848.7839,
-          "EMA50": 47844.052,
-          "EMA200": 51456.8442,
-          "MACDHistogram": -104.5836,
-          "candleBody": "RED",
+          "RSI14": 59.7413,
+          "EMA20": 48918.4997,
+          "EMA50": 47912.1584,
+          "EMA200": 51427.2549,
+          "MACDHistogram": -97.8407,
+          "candleBody": "GREEN",
           "emaContext": "BULLISH_CONTEXT",
           "oscillatorRisk": "RSI_NOT_EXTREME",
           "MACDHistogramSign": "NEGATIVE",
-          "volumeChangePct": -22.0037,
-          "volumeStatement": "LOWER_THAN_PREVIOUS"
+          "volumeChangePct": 16.5551,
+          "volumeStatement": "HIGHER_THAN_PREVIOUS"
         },
         "daily": {
           "closeUTC": "2026-12-27T00:00:00Z",
@@ -68,7 +68,7 @@
           "volumeStatement": "LOWER_THAN_PREVIOUS"
         }
       },
-      "source4HCloseUTC": "2026-12-27T04:00:00Z",
+      "source4HCloseUTC": "2026-12-27T08:00:00Z",
       "lastDailyCloseUTC": "2026-12-27T00:00:00Z",
       "combinedInterpretation": {
         "contextAgreement": false,
@@ -81,15 +81,31 @@
         "available": true,
         "byTimeframe": {
           "1hour": {
-            "closeUTC": "2026-12-27T06:00:00Z",
+            "closeUTC": "2026-12-27T08:00:00Z",
             "latestBOSorCHoCH": {
-              "event": "CHoCH",
+              "event": "BOS",
               "direction": "bullish",
-              "at": 1798308000,
-              "brokenSwingAt": 1798293600,
-              "brokenLevel": 49550.0
+              "at": 1798354800,
+              "brokenSwingAt": 1798329600,
+              "brokenLevel": 49450.5
             },
             "candidateOB": [
+              {
+                "side": "bullish",
+                "body": {
+                  "low": 49175.0,
+                  "high": 49274.0
+                },
+                "wick": {
+                  "low": 49157.1,
+                  "high": 49404.0
+                },
+                "confirmedAt": 1798358400,
+                "state": "fresh",
+                "retests": 0,
+                "fvgConfluence": false,
+                "institutionalOrderProven": false
+              },
               {
                 "side": "bearish",
                 "body": {
@@ -137,37 +153,21 @@
                 "retests": 0,
                 "fvgConfluence": true,
                 "institutionalOrderProven": false
-              },
-              {
-                "side": "bullish",
-                "body": {
-                  "low": 44080.2,
-                  "high": 44304.6
-                },
-                "wick": {
-                  "low": 43780.0,
-                  "high": 44338.0
-                },
-                "confirmedAt": 1797609600,
-                "state": "fresh",
-                "retests": 0,
-                "fvgConfluence": true,
-                "institutionalOrderProven": false
               }
             ],
             "openFVG": [
-              {
-                "side": "bullish",
-                "low": 48587.6,
-                "high": 48983.2,
-                "formedAt": 1798153200,
-                "state": "open"
-              },
               {
                 "side": "bearish",
                 "low": 49599.1,
                 "high": 49768.3,
                 "formedAt": 1798254000,
+                "state": "open"
+              },
+              {
+                "side": "bullish",
+                "low": 48587.6,
+                "high": 48983.2,
+                "formedAt": 1798153200,
                 "state": "open"
               },
               {
@@ -194,7 +194,7 @@
             ]
           },
           "4hour": {
-            "closeUTC": "2026-12-27T04:00:00Z",
+            "closeUTC": "2026-12-27T08:00:00Z",
             "latestBOSorCHoCH": {
               "event": "BOS",
               "direction": "bullish",
@@ -302,11 +302,6 @@
               {
                 "kind": "equal_highs",
                 "level": 47460.3,
-                "realRestingStopOrdersProven": false
-              },
-              {
-                "kind": "equal_lows",
-                "level": 58825.15,
                 "realRestingStopOrdersProven": false
               }
             ]
@@ -502,11 +497,6 @@
             "kind": "equal_highs",
             "level": 47460.3,
             "realRestingStopOrdersProven": false
-          },
-          {
-            "kind": "equal_lows",
-            "level": 58825.15,
-            "realRestingStopOrdersProven": false
           }
         ],
         "dataAreChartStructureHeuristicsNotVerifiedOrderflow": true
@@ -515,42 +505,42 @@
     "ETH": {
       "timeframes": {
         "1hour": {
-          "closeUTC": "2026-12-27T04:00:00Z",
+          "closeUTC": "2026-12-27T08:00:00Z",
           "OHLCV": {
-            "open": 1575.69,
-            "high": 1580.25,
-            "low": 1573.1,
-            "close": 1578.83,
-            "volume": 47064.29399999987,
-            "volumeChangePct": -30.7701646044381
+            "open": 1581.52,
+            "high": 1599.99,
+            "low": 1581.52,
+            "close": 1590.35,
+            "volume": 217779.28100000095,
+            "volumeChangePct": 394.57736977445484
           },
-          "RSI14": 53.2817,
-          "EMA20": 1576.2386,
-          "EMA50": 1571.4483,
-          "EMA200": 1534.9285,
-          "MACDHistogram": 0.172149
+          "RSI14": 63.0933,
+          "EMA20": 1578.1976,
+          "EMA50": 1572.9846,
+          "EMA200": 1536.7281,
+          "MACDHistogram": 0.909237
         },
         "4hour": {
-          "closeUTC": "2026-12-27T04:00:00Z",
+          "closeUTC": "2026-12-27T08:00:00Z",
           "OHLCV": {
-            "open": 1578.53,
-            "high": 1584.18,
-            "low": 1573.1,
-            "close": 1578.83,
-            "volume": 213709.4779999986,
-            "volumeChangePct": -24.654939687596887
+            "open": 1578.82,
+            "high": 1599.99,
+            "low": 1575.77,
+            "close": 1590.35,
+            "volume": 333334.24500000186,
+            "volumeChangePct": 55.97541490415507
           },
-          "RSI14": 56.4983,
-          "EMA20": 1563.6309,
-          "EMA50": 1534.9639,
-          "EMA200": 1580.5329,
-          "MACDHistogram": -1.456669,
+          "RSI14": 59.1656,
+          "EMA20": 1566.1756,
+          "EMA50": 1537.1358,
+          "EMA200": 1580.2277,
+          "MACDHistogram": -0.928588,
           "candleBody": "GREEN",
           "emaContext": "BULLISH_CONTEXT",
           "oscillatorRisk": "RSI_NOT_EXTREME",
           "MACDHistogramSign": "NEGATIVE",
-          "volumeChangePct": -24.654939687596887,
-          "volumeStatement": "LOWER_THAN_PREVIOUS"
+          "volumeChangePct": 55.97541490415507,
+          "volumeStatement": "HIGHER_THAN_PREVIOUS"
         },
         "daily": {
           "closeUTC": "2026-12-27T00:00:00Z",
@@ -575,7 +565,7 @@
           "volumeStatement": "LOWER_THAN_PREVIOUS"
         }
       },
-      "source4HCloseUTC": "2026-12-27T04:00:00Z",
+      "source4HCloseUTC": "2026-12-27T08:00:00Z",
       "lastDailyCloseUTC": "2026-12-27T00:00:00Z",
       "combinedInterpretation": {
         "contextAgreement": false,
@@ -588,14 +578,14 @@
         "available": true,
         "byTimeframe": {
           "1hour": {
-            "closeUTC": "2026-12-27T04:00:00Z",
+            "closeUTC": "2026-12-27T08:00:00Z",
             "latestBOSorCHoCH": {
-              "event": "CHoCH",
+              "event": "BOS",
               "direction": "bullish",
-              "at": 1798308000,
-              "confirmedAt": 1798311600,
-              "brokenSwingAt": 1798293600,
-              "brokenLevel": 1581.93
+              "at": 1798354800,
+              "confirmedAt": 1798358400,
+              "brokenSwingAt": 1798336800,
+              "brokenLevel": 1584.18
             },
             "candidateOB": [
               {
@@ -610,7 +600,23 @@
                 },
                 "confirmedAt": 1798261200,
                 "state": "retested",
-                "retests": 1,
+                "retests": 2,
+                "fvgConfluence": true,
+                "institutionalOrderProven": false
+              },
+              {
+                "side": "bullish",
+                "body": {
+                  "low": 1576.88,
+                  "high": 1578.82
+                },
+                "wick": {
+                  "low": 1575.77,
+                  "high": 1581.68
+                },
+                "confirmedAt": 1798358400,
+                "state": "fresh",
+                "retests": 0,
                 "fvgConfluence": true,
                 "institutionalOrderProven": false
               },
@@ -657,6 +663,13 @@
               },
               {
                 "side": "bullish",
+                "low": 1579.75,
+                "high": 1581.52,
+                "formedAt": 1798354800,
+                "state": "open"
+              },
+              {
+                "side": "bullish",
                 "low": 1549.59,
                 "high": 1555.36,
                 "formedAt": 1798153200,
@@ -673,7 +686,7 @@
             "chartLiquidity": []
           },
           "4hour": {
-            "closeUTC": "2026-12-27T04:00:00Z",
+            "closeUTC": "2026-12-27T08:00:00Z",
             "latestBOSorCHoCH": {
               "event": "BOS",
               "direction": "bullish",
@@ -732,18 +745,18 @@
                 "institutionalOrderProven": false
               },
               {
-                "side": "bullish",
+                "side": "bearish",
                 "body": {
-                  "low": 1427.83,
-                  "high": 1437.01
+                  "low": 1728.0,
+                  "high": 1734.46
                 },
                 "wick": {
-                  "low": 1414.28,
-                  "high": 1458.95
+                  "low": 1725.01,
+                  "high": 1754.74
                 },
-                "confirmedAt": 1797638400,
+                "confirmedAt": 1795824000,
                 "state": "retested",
-                "retests": 3,
+                "retests": 1,
                 "fvgConfluence": true,
                 "institutionalOrderProven": false
               }
@@ -973,41 +986,41 @@
     "SOL": {
       "timeframes": {
         "1hour": {
-          "closeUTC": "2026-12-27T06:00:00Z",
+          "closeUTC": "2026-12-27T08:00:00Z",
           "OHLCV": {
-            "open": 59.89,
-            "high": 60.04,
-            "low": 59.81,
-            "close": 59.93,
-            "volume": 177499.44999999987,
-            "volumeChangePct": -43.8294
+            "open": 60.04,
+            "high": 60.42,
+            "low": 60.04,
+            "close": 60.24,
+            "volume": 666727.3800000005,
+            "volumeChangePct": 179.7397
           },
-          "RSI14": 45.8482,
-          "EMA20": 60.0123,
-          "EMA50": 60.2399,
-          "EMA200": 59.4348,
-          "MACDHistogram": 0.0156
+          "RSI14": 53.1551,
+          "EMA20": 60.0372,
+          "EMA50": 60.2327,
+          "EMA200": 59.442,
+          "MACDHistogram": 0.055
         },
         "4hour": {
-          "closeUTC": "2026-12-27T04:00:00Z",
+          "closeUTC": "2026-12-27T08:00:00Z",
           "OHLCV": {
-            "open": 59.94,
-            "high": 60.07,
-            "low": 59.38,
-            "close": 59.8,
-            "volume": 1301803.7699999975,
-            "volumeChangePct": 0.103
+            "open": 59.8,
+            "high": 60.42,
+            "low": 59.76,
+            "close": 60.24,
+            "volume": 1398565.7599999998,
+            "volumeChangePct": 7.4329
           },
-          "RSI14": 48.6348,
-          "EMA20": 60.1546,
-          "EMA50": 59.5021,
-          "EMA200": 63.1632,
-          "MACDHistogram": -0.206,
-          "candleBody": "RED",
-          "emaContext": "MIXED_CONTEXT",
+          "RSI14": 51.722,
+          "EMA20": 60.1627,
+          "EMA50": 59.531,
+          "EMA200": 63.113,
+          "MACDHistogram": -0.1784,
+          "candleBody": "GREEN",
+          "emaContext": "BULLISH_CONTEXT",
           "oscillatorRisk": "RSI_NOT_EXTREME",
           "MACDHistogramSign": "NEGATIVE",
-          "volumeChangePct": 0.103,
+          "volumeChangePct": 7.4329,
           "volumeStatement": "HIGHER_THAN_PREVIOUS"
         },
         "daily": {
@@ -1033,12 +1046,12 @@
           "volumeStatement": "LOWER_THAN_PREVIOUS"
         }
       },
-      "source4HCloseUTC": "2026-12-27T04:00:00Z",
+      "source4HCloseUTC": "2026-12-27T08:00:00Z",
       "lastDailyCloseUTC": "2026-12-27T00:00:00Z",
       "combinedInterpretation": {
         "contextAgreement": false,
         "dailyContext": "BEARISH_CONTEXT",
-        "fourHourContext": "MIXED_CONTEXT",
+        "fourHourContext": "BULLISH_CONTEXT",
         "caution": "No RSI extreme",
         "notPredictiveEvidenceForNextCandle": true
       },
@@ -1046,7 +1059,7 @@
         "available": true,
         "byTimeframe": {
           "1hour": {
-            "closeUTC": "2026-12-27T06:00:00Z",
+            "closeUTC": "2026-12-27T08:00:00Z",
             "latestBOSorCHoCH": {
               "event": "CHoCH",
               "direction": "bearish",
@@ -1055,22 +1068,6 @@
               "brokenLevel": 59.89
             },
             "candidateOB": [
-              {
-                "side": "bearish",
-                "body": {
-                  "low": 59.93,
-                  "high": 59.95
-                },
-                "wick": {
-                  "low": 59.66,
-                  "high": 60.11
-                },
-                "confirmedAt": 1798333200,
-                "state": "retested",
-                "retests": 1,
-                "fvgConfluence": false,
-                "institutionalOrderProven": false
-              },
               {
                 "side": "bullish",
                 "body": {
@@ -1118,21 +1115,37 @@
                 "retests": 2,
                 "fvgConfluence": true,
                 "institutionalOrderProven": false
+              },
+              {
+                "side": "bullish",
+                "body": {
+                  "low": 56.99,
+                  "high": 57.42
+                },
+                "wick": {
+                  "low": 56.78,
+                  "high": 57.44
+                },
+                "confirmedAt": 1797973200,
+                "state": "fresh",
+                "retests": 0,
+                "fvgConfluence": true,
+                "institutionalOrderProven": false
               }
             ],
             "openFVG": [
-              {
-                "side": "bullish",
-                "low": 59.21,
-                "high": 59.35,
-                "formedAt": 1798092000,
-                "state": "open"
-              },
               {
                 "side": "bearish",
                 "low": 60.65,
                 "high": 61.12,
                 "formedAt": 1798254000,
+                "state": "open"
+              },
+              {
+                "side": "bullish",
+                "low": 59.21,
+                "high": 59.35,
+                "formedAt": 1798092000,
                 "state": "open"
               },
               {
@@ -1152,6 +1165,11 @@
             ],
             "chartLiquidity": [
               {
+                "kind": "equal_highs",
+                "level": 60.655,
+                "realRestingStopOrdersProven": false
+              },
+              {
                 "kind": "equal_lows",
                 "level": 59.56,
                 "realRestingStopOrdersProven": false
@@ -1162,11 +1180,6 @@
                 "realRestingStopOrdersProven": false
               },
               {
-                "kind": "equal_highs",
-                "level": 60.655,
-                "realRestingStopOrdersProven": false
-              },
-              {
                 "kind": "equal_lows",
                 "level": 57.915,
                 "realRestingStopOrdersProven": false
@@ -1174,7 +1187,7 @@
             ]
           },
           "4hour": {
-            "closeUTC": "2026-12-27T04:00:00Z",
+            "closeUTC": "2026-12-27T08:00:00Z",
             "latestBOSorCHoCH": {
               "event": "BOS",
               "direction": "bullish",
@@ -1250,17 +1263,17 @@
             ],
             "openFVG": [
               {
-                "side": "bullish",
-                "low": 59.34,
-                "high": 59.72,
-                "formedAt": 1798099200,
-                "state": "open"
-              },
-              {
                 "side": "bearish",
                 "low": 59.95,
                 "high": 60.71,
                 "formedAt": 1798257600,
+                "state": "open"
+              },
+              {
+                "side": "bullish",
+                "low": 59.34,
+                "high": 59.72,
+                "formedAt": 1798099200,
                 "state": "open"
               },
               {
@@ -1285,13 +1298,13 @@
                 "realRestingStopOrdersProven": false
               },
               {
-                "kind": "equal_lows",
-                "level": 56.79,
+                "kind": "equal_highs",
+                "level": 62.95,
                 "realRestingStopOrdersProven": false
               },
               {
-                "kind": "equal_highs",
-                "level": 62.95,
+                "kind": "equal_lows",
+                "level": 56.79,
                 "realRestingStopOrdersProven": false
               },
               {
@@ -1441,17 +1454,17 @@
         ],
         "nearestOpenFVG": [
           {
-            "side": "bullish",
-            "low": 59.34,
-            "high": 59.72,
-            "formedAt": 1798099200,
-            "state": "open"
-          },
-          {
             "side": "bearish",
             "low": 59.95,
             "high": 60.71,
             "formedAt": 1798257600,
+            "state": "open"
+          },
+          {
+            "side": "bullish",
+            "low": 59.34,
+            "high": 59.72,
+            "formedAt": 1798099200,
             "state": "open"
           }
         ],
@@ -1462,13 +1475,13 @@
             "realRestingStopOrdersProven": false
           },
           {
-            "kind": "equal_lows",
-            "level": 56.79,
+            "kind": "equal_highs",
+            "level": 62.95,
             "realRestingStopOrdersProven": false
           },
           {
-            "kind": "equal_highs",
-            "level": 62.95,
+            "kind": "equal_lows",
+            "level": 56.79,
             "realRestingStopOrdersProven": false
           }
         ],
@@ -1477,9 +1490,9 @@
     }
   },
   "sourceSHA256": {
-    "BTC_SOL_main": "562807ea19cecc241f7de203df05b9f455b20b0cadf7bb4aad5145c934ca74c3",
-    "ETH_independent": "adfed262df68d064451989899bbcb2305f3e3dfba9ae90e48ec39e3929b772c1",
-    "BTC_SOL_structure": "826ed3ebdc5194bbf60f2baf89bbec4f1e8a1736c0ae690f35a22e672345d76e"
+    "BTC_SOL_main": "113e5279e56ce93aafb2b2a162f0d4ecc98f0deed543c996236584a6d3491ddc",
+    "ETH_independent": "3885893594549f36550c3b39020c13be928a2c4ceefe57a9bd0e2833f8fc16f5",
+    "BTC_SOL_structure": "49ad2edf57afd7648e95cecf42b45b298978f83ecf0846840fb34622a7b8eb2e"
   },
   "preservePreviousFrozen4HPreStartPredictions": true,
   "commentaryNotAnEntrySignal": true,
