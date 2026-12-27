@@ -1,5 +1,5 @@
 {
-  "status": "V92_STABLE_SHADOW_AUDIT_FAIL_CLOSED",
+  "status": "V92_STABLE_SHADOW_AUDIT_READY_FOR_NEW_ADMISSION_REVIEW",
   "mode": "V92_STABLE_SHADOW_HARDENING_ONLY",
   "sharedVirtualInitialUSDT": 1000,
   "policy": {
@@ -134,7 +134,7 @@
     },
     "ETH": {
       "expected": 1092,
-      "saved": 917,
+      "saved": 918,
       "missingHoursUTC": [
         "2026-11-12T13:00:00Z",
         "2026-11-12T14:00:00Z",
@@ -309,16 +309,15 @@
         "2026-12-22T08:00:00Z",
         "2026-12-22T15:00:00Z",
         "2026-12-23T21:00:00Z",
-        "2026-12-26T03:00:00Z",
-        "2026-12-27T23:00:00Z"
+        "2026-12-26T03:00:00Z"
       ],
-      "latestUTC": "2026-12-27T22:00:00Z",
-      "consecutiveRecentHours": 0
+      "latestUTC": "2026-12-27T23:00:00Z",
+      "consecutiveRecentHours": 44
     }
   },
-  "latestCommonHourUTC": null,
-  "matchedVerifiedHours": 897,
-  "matchedAssetChecks": 2691,
+  "latestCommonHourUTC": "2026-12-27T23:00:00Z",
+  "matchedVerifiedHours": 898,
+  "matchedAssetChecks": 2694,
   "actualObservedOpenPositionSnapshots": 14,
   "actualObservedRetestPendingSnapshots": 3,
   "actualObservedExitEvents": 3,
@@ -332,8 +331,27 @@
   "crossAssetLastClosed1H4HDailyAlignmentChecked": true,
   "missingHourNotBackfilled": true,
   "parityErrors": [],
-  "newEntryAdmissionReadiness": false,
-  "latestShadowEntryDecisions": [],
+  "newEntryAdmissionReadiness": true,
+  "latestShadowEntryDecisions": [
+    {
+      "symbol": "BTCUSDT",
+      "status": "NO_NEW_ENTRY_CANDIDATE",
+      "allowed": false,
+      "legacyUnchanged": true
+    },
+    {
+      "symbol": "ETHUSDT",
+      "status": "NO_NEW_ENTRY_CANDIDATE",
+      "allowed": false,
+      "legacyUnchanged": true
+    },
+    {
+      "symbol": "SOLUSDT",
+      "status": "NO_NEW_ENTRY_CANDIDATE",
+      "allowed": false,
+      "legacyUnchanged": true
+    }
+  ],
   "limitsCannotGuaranteeExecutionOrStopFill": true,
   "fundingVariableSlippageAndLiquidationNotFullyModeled": true
 }
