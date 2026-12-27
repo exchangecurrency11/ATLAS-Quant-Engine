@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-27T00:00:00Z",
+      "lastCloseTimeUTC": "2026-12-27T01:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -352,16 +352,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-27T00:00:00Z",
+      "lastCloseTimeUTC": "2026-12-27T01:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bullish",
-          "at": 1797771600,
-          "brokenSwingAt": 1797714000,
-          "brokenLevel": 60.48
-        },
         {
           "event": "CHoCH",
           "direction": "bearish",
@@ -438,6 +431,13 @@
           "at": 1798308000,
           "brokenSwingAt": 1798282800,
           "brokenLevel": 60.34
+        },
+        {
+          "event": "CHoCH",
+          "direction": "bearish",
+          "at": 1798329600,
+          "brokenSwingAt": 1798300800,
+          "brokenLevel": 59.89
         }
       ],
       "candidateOrderBlocks": [
@@ -526,7 +526,7 @@
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "retested",
-          "retests": 3,
+          "retests": 4,
           "invalidatedAt": null
         },
         {
@@ -545,6 +545,28 @@
             "high": 61.52
           },
           "volumeRatio": 1.241,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "CHoCH",
+          "originAt": 1798322400,
+          "confirmedAt": 1798333200,
+          "breakAt": 1798329600,
+          "brokenLevel": 59.89,
+          "body": {
+            "low": 59.93,
+            "high": 59.95
+          },
+          "wick": {
+            "low": 59.66,
+            "high": 60.11
+          },
+          "volumeRatio": 0.548,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
@@ -692,9 +714,9 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 5,
+        "activeCandidateOB": 6,
         "openFVG": 4,
-        "structureEventsInLookback": 19
+        "structureEventsInLookback": 20
       }
     },
     {
