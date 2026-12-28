@@ -7,7 +7,7 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-28T22:00:00Z",
+      "lastCloseTimeUTC": "2026-12-28T23:00:00Z",
       "closedCandles": 300,
       "structure": [
         {
@@ -292,16 +292,9 @@
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2026-12-28T22:00:00Z",
+      "lastCloseTimeUTC": "2026-12-28T23:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "BOS",
-          "direction": "bearish",
-          "at": 1797915600,
-          "brokenSwingAt": 1797901200,
-          "brokenLevel": 57.36
-        },
         {
           "event": "BOS",
           "direction": "bearish",
@@ -378,6 +371,13 @@
           "at": 1798419600,
           "brokenSwingAt": 1798376400,
           "brokenLevel": 59.63
+        },
+        {
+          "event": "CHoCH",
+          "direction": "bullish",
+          "at": 1798495200,
+          "brokenSwingAt": 1798462800,
+          "brokenLevel": 59.41
         }
       ],
       "candidateOrderBlocks": [
@@ -486,6 +486,28 @@
           },
           "volumeRatio": 1.294,
           "fvgConfluence": true,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bullish",
+          "event": "CHoCH",
+          "originAt": 1798491600,
+          "confirmedAt": 1798498800,
+          "breakAt": 1798495200,
+          "brokenLevel": 59.41,
+          "body": {
+            "low": 59.19,
+            "high": 59.23
+          },
+          "wick": {
+            "low": 59.15,
+            "high": 59.7
+          },
+          "volumeRatio": 0.504,
+          "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
           "retests": 0,
@@ -617,7 +639,7 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 5,
+        "activeCandidateOB": 6,
         "openFVG": 3,
         "structureEventsInLookback": 20
       }
