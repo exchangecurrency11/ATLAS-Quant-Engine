@@ -12,31 +12,31 @@
   "firstEligibleBTCandSOLUTC": "2026-11-12T11:00:00Z",
   "firstEligibleETHUTC": "2026-11-12T12:00:00Z",
   "sourceBTCandSOLVerifiedClosedHours": 1019,
-  "sourceETHVerifiedClosedHours": 950,
+  "sourceETHVerifiedClosedHours": 951,
   "sourceCoverageAudit": {
     "BTC_SOL": {
       "firstExpectedHourUTC": "2026-11-12T11:00:00Z",
-      "expectedThroughUTC": "2026-12-29T07:00:00Z",
-      "expectedHours": 1125,
+      "expectedThroughUTC": "2026-12-29T08:00:00Z",
+      "expectedHours": 1126,
       "savedVerifiedHours": 1019,
-      "missingHourCount": 106,
+      "missingHourCount": 107,
       "lastVerifiedHourUTC": "2026-12-29T07:00:00Z",
-      "lagHours": 0,
+      "lagHours": 1,
       "noBackfill": true
     },
     "ETH": {
       "firstExpectedHourUTC": "2026-11-12T12:00:00Z",
-      "expectedThroughUTC": "2026-12-29T07:00:00Z",
-      "expectedHours": 1124,
-      "savedVerifiedHours": 950,
+      "expectedThroughUTC": "2026-12-29T08:00:00Z",
+      "expectedHours": 1125,
+      "savedVerifiedHours": 951,
       "missingHourCount": 174,
-      "lastVerifiedHourUTC": "2026-12-29T07:00:00Z",
+      "lastVerifiedHourUTC": "2026-12-29T08:00:00Z",
       "lagHours": 0,
       "noBackfill": true
     }
   },
   "lastCapturedBTCandSOLHourUTC": "2026-12-29T07:00:00Z",
-  "lastCapturedETHHourUTC": "2026-12-29T07:00:00Z",
+  "lastCapturedETHHourUTC": "2026-12-29T08:00:00Z",
   "sharedSingleVirtualPortfolioNotThreeTimes1000": true,
   "virtualPaperEquityUSDT": 1414.64477,
   "virtualPaperPnLUSDT": 414.64477,
@@ -113,19 +113,46 @@
     },
     "ETHUSDT": {
       "state": "FLAT",
-      "lastClosedUTC": "2026-12-29T07:00:00Z",
+      "lastClosedUTC": "2026-12-29T08:00:00Z",
       "retestPending": false,
       "openPaperPosition": false,
       "newBOSWatches": 0,
       "patternWarnings": {
         "1H": {
-          "lastCompletedCandleCloseUTC": "2026-12-29T07:00:00Z",
+          "lastCompletedCandleCloseUTC": "2026-12-29T08:00:00Z",
           "confirmedReversalPatterns": [],
           "ethObservationalOnlyNoAutoVeto": true
         },
         "4H": {
-          "lastCompletedCandleCloseUTC": "2026-12-29T04:00:00Z",
-          "confirmedReversalPatterns": [],
+          "lastCompletedCandleCloseUTC": "2026-12-29T08:00:00Z",
+          "confirmedReversalPatterns": [
+            {
+              "family": "STAR",
+              "name": "EVENING_STAR",
+              "direction": "bearish",
+              "firstUTC": "2026-12-28T20:00:00Z",
+              "confirmedUTC": "2026-12-29T08:00:00Z",
+              "prior20LiquiditySweepAndReentry": false,
+              "internalHikkakeFalseBreakConfirmed": false,
+              "crypto24hNoGapRequirement": true,
+              "signalIsNotStandaloneTrade": true,
+              "onlyClosedCandlesUsed": true,
+              "tf": "4H"
+            },
+            {
+              "family": "ENGULFING",
+              "name": "BEARISH_ENGULFING",
+              "direction": "bearish",
+              "firstUTC": "2026-12-29T00:00:00Z",
+              "confirmedUTC": "2026-12-29T08:00:00Z",
+              "prior20LiquiditySweepAndReentry": false,
+              "internalHikkakeFalseBreakConfirmed": false,
+              "crypto24hNoGapRequirement": true,
+              "signalIsNotStandaloneTrade": true,
+              "onlyClosedCandlesUsed": true,
+              "tf": "4H"
+            }
+          ],
           "ethObservationalOnlyNoAutoVeto": true
         }
       }
