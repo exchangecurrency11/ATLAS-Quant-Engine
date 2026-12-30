@@ -1,8 +1,8 @@
 {
   "mode": "V7_RETROSPECTIVE_REJECTED_BOS_PAPER_STUDY_NO_ORDERS",
-  "asOfClosed1HUTC": "2026-12-29T08:00:00Z",
-  "forwardSnapshotsVerified": 1250,
-  "historicalRawCandlesSourceSHA256": "b29569f4096b5a4dae34165f656e67459142d63cb2821d449f19b823b5f2c04e",
+  "asOfClosed1HUTC": "2026-12-30T08:00:00Z",
+  "forwardSnapshotsVerified": 1274,
+  "historicalRawCandlesSourceSHA256": "ae61e3dc8b537eeb5f931843c6048a958a3f141558034dd8e4108156be7aeeb8",
   "historicalRawSourceNote": "Current Coinalyze historical 1H feed, checked against original BOS OHLC values",
   "method": "Frozen forward-observed BOS and filters at original close; later fully closed 1H candles for 1..6h retest, next-open simulated entry, 24h maximum hold, stop-first collision, TP1/TP2/TP3 thirds, 6bps fees + 3bps slippage per side. Diagnostic independent counterfactuals (not mutually exclusive positions).",
   "limitations": [
@@ -23,14 +23,14 @@
     "incrementalV7VetoOfV4AcceptedBOS": 10,
     "incrementalV7AvoidedNegativePaper": 0,
     "incrementalV7MissedPositivePaper": 0,
-    "rejectedWithClosedCounterfactualPaperTrade": 4,
-    "avoidedNegativeOrFlatPaper": 4,
+    "rejectedWithClosedCounterfactualPaperTrade": 3,
+    "avoidedNegativeOrFlatPaper": 3,
     "potentiallyMissedPositivePaper": 0,
-    "rejectedWithoutCompletedActionableCounterfactual": 70,
+    "rejectedWithoutCompletedActionableCounterfactual": 71,
     "rejectedCounterfactualStatuses": {
-      "HISTORY_COVERAGE_MISSING_BOS": 62,
-      "INSUFFICIENT_ATR_LOOKBACK": 2,
-      "CLOSED_COUNTERFACTUAL_PAPER": 4,
+      "HISTORY_COVERAGE_MISSING_BOS": 64,
+      "INSUFFICIENT_ATR_LOOKBACK": 1,
+      "CLOSED_COUNTERFACTUAL_PAPER": 3,
       "EXPIRED_WITHOUT_V4_RETEST": 6
     },
     "overlappingRejectionFactors": {
@@ -50,10 +50,10 @@
         "observedBOS": 45,
         "acceptedByV7": 3,
         "rejectedBOS": 42,
-        "rejectedWithClosedCounterfactualPaperTrade": 3,
-        "avoidedNegativeOrFlatPaper": 3,
+        "rejectedWithClosedCounterfactualPaperTrade": 2,
+        "avoidedNegativeOrFlatPaper": 2,
         "potentiallyMissedPositivePaper": 0,
-        "notActionableOrUnresolved": 39
+        "notActionableOrUnresolved": 40
       },
       "SOLUSDT_PERP.A": {
         "observedBOS": 37,
@@ -65,7 +65,7 @@
         "notActionableOrUnresolved": 31
       }
     },
-    "sumNetROfRejectedIndependentSetupsNotPortfolio": -3.469576
+    "sumNetROfRejectedIndependentSetupsNotPortfolio": -2.322909
   },
   "candidates": [
     {
@@ -2946,7 +2946,7 @@
       },
       "sourceSnapshot": "2026-12-17T11-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -2989,7 +2989,7 @@
       },
       "sourceSnapshot": "2026-12-17T15-00Z.json",
       "counterfactual": {
-        "status": "INSUFFICIENT_ATR_LOOKBACK"
+        "status": "HISTORY_COVERAGE_MISSING_BOS"
       },
       "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
@@ -3033,26 +3033,9 @@
       },
       "sourceSnapshot": "2026-12-18T13-00Z.json",
       "counterfactual": {
-        "status": "CLOSED_COUNTERFACTUAL_PAPER",
-        "retestClosedUTC": "2026-12-18T14:00:00Z",
-        "entryOpenUTC": "2026-12-18T14:00:00Z",
-        "entry": 44080.1,
-        "stop": 44621.08071429,
-        "targets": [
-          43539.11928571,
-          42998.13857143,
-          42457.15785714
-        ],
-        "exitClosedUTC": "2026-12-18T15:00:00Z",
-        "exitReason": "STOP_FIRST_OR_AFTER_TP",
-        "targetCount": 0,
-        "grossR": -1.0,
-        "assumedNetR": -1.146667,
-        "perSideCostBps": 9,
-        "outcome": "PAPER_NEGATIVE_OR_FLAT",
-        "notExecuted": true
+        "status": "INSUFFICIENT_ATR_LOOKBACK"
       },
-      "classification": "AVOIDED_NEGATIVE_OR_FLAT_PAPER"
+      "classification": "UNRESOLVED_OR_NO_ACTIONABLE_ENTRY"
     },
     {
       "pair": "BTCUSDT_PERP.A",
