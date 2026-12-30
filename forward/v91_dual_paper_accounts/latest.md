@@ -13,15 +13,15 @@ Başlangıç UTC: 2026-11-12T08:44:55Z
 
 - V7_ORIGINAL BTCUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T21:00:00Z.
 - V7_ORIGINAL SOLUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T21:00:00Z.
-- V7_ORIGINAL ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T21:00:00Z.
+- V7_ORIGINAL ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T22:00:00Z.
 - V91_RETEST_MAX4H BTCUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T21:00:00Z.
 - V91_RETEST_MAX4H SOLUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T21:00:00Z.
-- V91_RETEST_MAX4H ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T21:00:00Z.
+- V91_RETEST_MAX4H ETHUSDT: FLAT_NO_CONFIRMED_TRADE — en son doğrulanmış 1H 2026-12-30T22:00:00Z.
 
 **Kaynak saat kapsama denetimi (eksikler doldurulmaz):**
 
-- BTC_SOL: 1072/1165 saat; eksik 93; son kayıt 2026-12-30T21:00:00Z; gecikme 0 saat.
-- ETH: 994/1165 saat; eksik 171; son kayıt 2026-12-30T21:00:00Z; gecikme 0 saat.
+- BTC_SOL: 1072/1166 saat; eksik 94; son kayıt 2026-12-30T21:00:00Z; gecikme 1 saat.
+- ETH: 995/1166 saat; eksik 171; son kayıt 2026-12-30T22:00:00Z; gecikme 0 saat.
 
 V9 önceden dondurulan 4H renk tahminleri ayrıca değerlendirilir, V9.1 işleme giriş sinyali sayılmaz.
 Önceki geceye sonradan emir yazılmaz; 1H eksikleri kapatılmaz.
