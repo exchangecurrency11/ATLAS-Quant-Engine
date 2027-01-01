@@ -1,22 +1,22 @@
 # V7 — Engellenen BOS sinyalleri karşıolgusal inceleme
 
-**Analiz kapanış sınırı:** 2026-12-31T08:00:00Z (UTC)
+**Analiz kapanış sınırı:** 2027-01-01T08:00:00Z (UTC)
 **Sistem:** PAPER ONLY; canlı emir ve gerçek getiri yok
-**Orijinal doğrulanmış V7 gözlemi:** 1298
+**Orijinal doğrulanmış V7 gözlemi:** 1322
 
 | Ölçüm | Sonuç |
 |---|---:|
-| Gerçek zamanında kaydedilmiş BOS | 84 |
+| Gerçek zamanında kaydedilmiş BOS | 85 |
 | Eski V4 tarafından kabul edilen BOS | 17 |
 | V7 tarafından kabul edilen BOS | 8 |
-| V7 tarafından engellenen BOS | 76 |
+| V7 tarafından engellenen BOS | 77 |
 | **Yalnız yeni V7 filtrelerinin ek reddi** | **10** |
 | Yalnız yeni V7 filtreleri sayesinde kaçınılan zarar | 0 |
 | Yalnız yeni V7 filtreleri nedeniyle kaçırılan kârlı paper | 0 |
 | Engellenip karşıolgusal işlem kapanan | 3 |
 | Bunlardan maliyet sonrası zarar/sıfır | 3 |
 | Bunlardan maliyet sonrası kâr | 0 |
-| Henüz kesin karşıolgusal işlem sonucu yok | 73 |
+| Henüz kesin karşıolgusal işlem sonucu yok | 74 |
 
 **Atıf uyarısı:** Engellenen BOS'lardan kaçınılan zarar, otomatik olarak yeni V7 filtrelerine atfedilemez. V4 de reddediyorsa bu eski filtrelerin etkisidir.
 
@@ -25,11 +25,11 @@
 | Parite | BOS | V7 kabul | V7 red | Red → kapanmış işlem | Zarar/0 kaçınıldı | Olası kârlı fırsat kaçtı |
 |---|---:|---:|---:|---:|---:|---:|
 | BTCUSDT_PERP.A | 47 | 3 | 44 | 2 | 2 | 0 |
-| SOLUSDT_PERP.A | 37 | 5 | 32 | 1 | 1 | 0 |
+| SOLUSDT_PERP.A | 38 | 5 | 33 | 1 | 1 | 0 |
 
 ## Filtre gerekçeleri (bir BOS için birden fazla gerekçe olabilir)
 
-- 4H_DAILY_ALIGNMENT_VETO: 63
+- 4H_DAILY_ALIGNMENT_VETO: 64
 - V7_QUALITY_LOW_RELATIVE_VOLUME: 25
 - V7_QUALITY_WEAK_BREAK_ATR: 25
 - V7_QUALITY_EMA20_OVEREXTENDED: 14
@@ -123,6 +123,7 @@
 - **2026-12-27T08:00:00Z BTCUSDT_PERP.A bullish**, seviye 49450.5; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-12-30T15:00:00Z BTCUSDT_PERP.A bullish**, seviye 48978.0; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 - **2026-12-30T23:00:00Z BTCUSDT_PERP.A bullish**, seviye 49226.5; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
+- **2026-12-31T13:00:00Z SOLUSDT_PERP.A bullish**, seviye 62.14; V7 RED; neden: 4H_DAILY_ALIGNMENT_VETO; sonuç: EXPIRED_WITHOUT_V4_RETEST; sınıf: UNRESOLVED_OR_NO_ACTIONABLE_ENTRY
 
 ## Yorum ve sınırlamalar
 
