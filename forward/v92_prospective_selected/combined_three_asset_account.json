@@ -12,31 +12,31 @@
   "firstEligibleBTCandSOLUTC": "2026-11-12T11:00:00Z",
   "firstEligibleETHUTC": "2026-11-12T12:00:00Z",
   "sourceBTCandSOLVerifiedClosedHours": 1098,
-  "sourceETHVerifiedClosedHours": 1029,
+  "sourceETHVerifiedClosedHours": 1030,
   "sourceCoverageAudit": {
     "BTC_SOL": {
       "firstExpectedHourUTC": "2026-11-12T11:00:00Z",
-      "expectedThroughUTC": "2027-01-01T14:00:00Z",
-      "expectedHours": 1204,
+      "expectedThroughUTC": "2027-01-01T15:00:00Z",
+      "expectedHours": 1205,
       "savedVerifiedHours": 1098,
-      "missingHourCount": 106,
+      "missingHourCount": 107,
       "lastVerifiedHourUTC": "2027-01-01T14:00:00Z",
-      "lagHours": 0,
+      "lagHours": 1,
       "noBackfill": true
     },
     "ETH": {
       "firstExpectedHourUTC": "2026-11-12T12:00:00Z",
-      "expectedThroughUTC": "2027-01-01T14:00:00Z",
-      "expectedHours": 1203,
-      "savedVerifiedHours": 1029,
+      "expectedThroughUTC": "2027-01-01T15:00:00Z",
+      "expectedHours": 1204,
+      "savedVerifiedHours": 1030,
       "missingHourCount": 174,
-      "lastVerifiedHourUTC": "2027-01-01T14:00:00Z",
+      "lastVerifiedHourUTC": "2027-01-01T15:00:00Z",
       "lagHours": 0,
       "noBackfill": true
     }
   },
   "lastCapturedBTCandSOLHourUTC": "2027-01-01T14:00:00Z",
-  "lastCapturedETHHourUTC": "2027-01-01T14:00:00Z",
+  "lastCapturedETHHourUTC": "2027-01-01T15:00:00Z",
   "sharedSingleVirtualPortfolioNotThreeTimes1000": true,
   "virtualPaperEquityUSDT": 1414.64477,
   "virtualPaperPnLUSDT": 414.64477,
@@ -113,14 +113,28 @@
     },
     "ETHUSDT": {
       "state": "FLAT",
-      "lastClosedUTC": "2027-01-01T14:00:00Z",
+      "lastClosedUTC": "2027-01-01T15:00:00Z",
       "retestPending": false,
       "openPaperPosition": false,
       "newBOSWatches": 0,
       "patternWarnings": {
         "1H": {
-          "lastCompletedCandleCloseUTC": "2027-01-01T14:00:00Z",
-          "confirmedReversalPatterns": [],
+          "lastCompletedCandleCloseUTC": "2027-01-01T15:00:00Z",
+          "confirmedReversalPatterns": [
+            {
+              "family": "ENGULFING",
+              "name": "BEARISH_ENGULFING",
+              "direction": "bearish",
+              "firstUTC": "2027-01-01T13:00:00Z",
+              "confirmedUTC": "2027-01-01T15:00:00Z",
+              "prior20LiquiditySweepAndReentry": true,
+              "internalHikkakeFalseBreakConfirmed": false,
+              "crypto24hNoGapRequirement": true,
+              "signalIsNotStandaloneTrade": true,
+              "onlyClosedCandlesUsed": true,
+              "tf": "1H"
+            }
+          ],
           "ethObservationalOnlyNoAutoVeto": true
         },
         "4H": {
