@@ -7,16 +7,9 @@
       "symbol": "BTCUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2027-01-02T14:00:00Z",
+      "lastCloseTimeUTC": "2027-01-02T15:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bearish",
-          "at": 1798254000,
-          "brokenSwingAt": 1798228800,
-          "brokenLevel": 49240.8
-        },
         {
           "event": "CHoCH",
           "direction": "bullish",
@@ -93,6 +86,13 @@
           "at": 1798837200,
           "brokenSwingAt": 1798812000,
           "brokenLevel": 48522.0
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1798898400,
+          "brokenSwingAt": 1798873200,
+          "brokenLevel": 46678.5
         }
       ],
       "candidateOrderBlocks": [
@@ -179,6 +179,28 @@
           },
           "volumeRatio": 6.806,
           "fvgConfluence": true,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1798887600,
+          "confirmedAt": 1798902000,
+          "breakAt": 1798898400,
+          "brokenLevel": 46678.5,
+          "body": {
+            "low": 47153.6,
+            "high": 47157.2
+          },
+          "wick": {
+            "low": 47109.7,
+            "high": 47248.0
+          },
+          "volumeRatio": 1.516,
+          "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
           "retests": 0,
@@ -296,25 +318,18 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 4,
+        "activeCandidateOB": 5,
         "openFVG": 3,
-        "structureEventsInLookback": 18
+        "structureEventsInLookback": 19
       }
     },
     {
       "symbol": "SOLUSDT_PERP.A",
       "interval": "1hour",
       "status": "READY",
-      "lastCloseTimeUTC": "2027-01-02T14:00:00Z",
+      "lastCloseTimeUTC": "2027-01-02T15:00:00Z",
       "closedCandles": 300,
       "structure": [
-        {
-          "event": "CHoCH",
-          "direction": "bearish",
-          "at": 1798329600,
-          "brokenSwingAt": 1798300800,
-          "brokenLevel": 59.89
-        },
         {
           "event": "CHoCH",
           "direction": "bullish",
@@ -391,6 +406,13 @@
           "at": 1798837200,
           "brokenSwingAt": 1798812000,
           "brokenLevel": 60.0
+        },
+        {
+          "event": "BOS",
+          "direction": "bearish",
+          "at": 1798898400,
+          "brokenSwingAt": 1798848000,
+          "brokenLevel": 57.16
         }
       ],
       "candidateOrderBlocks": [
@@ -454,6 +476,28 @@
             "high": 60.93
           },
           "volumeRatio": 5.144,
+          "fvgConfluence": false,
+          "note": "Candidate OHLCV order block; not verified institutional orders",
+          "state": "fresh",
+          "retests": 0,
+          "invalidatedAt": null
+        },
+        {
+          "side": "bearish",
+          "event": "BOS",
+          "originAt": 1798887600,
+          "confirmedAt": 1798902000,
+          "breakAt": 1798898400,
+          "brokenLevel": 57.16,
+          "body": {
+            "low": 57.62,
+            "high": 57.64
+          },
+          "wick": {
+            "low": 57.56,
+            "high": 57.79
+          },
+          "volumeRatio": 2.431,
           "fvgConfluence": false,
           "note": "Candidate OHLCV order block; not verified institutional orders",
           "state": "fresh",
@@ -571,13 +615,6 @@
           "note": "Potential chart liquidity; not live order-book data"
         },
         {
-          "kind": "equal_highs",
-          "level": 61.24,
-          "firstPivotAt": 1798808400,
-          "secondPivotAt": 1798822800,
-          "note": "Potential chart liquidity; not live order-book data"
-        },
-        {
           "kind": "equal_lows",
           "level": 57.915,
           "firstPivotAt": 1797991200,
@@ -593,7 +630,7 @@
         }
       ],
       "counts": {
-        "activeCandidateOB": 3,
+        "activeCandidateOB": 4,
         "openFVG": 3,
         "structureEventsInLookback": 20
       }
