@@ -1,6 +1,6 @@
 # BTC → ETH → SOL — Verified Daily + 4H close interpretation
 
-4H closed: **2027-01-01 23:00 TSİ**. Daily closed: **2027-01-01 03:00 TSİ**.
+4H closed: **2027-01-02 03:00 TSİ**. Daily closed: **2027-01-02 03:00 TSİ**.
 
 ![ATLAS three-asset dashboard](visuals/dashboard.svg)
 
@@ -11,32 +11,32 @@
 
 ![BTC Smart Money map](visuals/btc_smc_map.svg)
 
-**Daily:** RED | O 49,979.70 H 51,740.00 L 48,743.50 C 49,360.30 | RSI14 48.48 | MACD hist +901.8602 | EMA20/50 48,883.64/54,319.15 | MIXED_CONTEXT | RSI_NOT_EXTREME
-**4H:** RED | O 49,075.10 H 49,380.00 L 48,926.00 C 49,069.50 | RSI14 48.46 | MACD hist -88.4527 | EMA20/50 49,305.56/48,853.75 | MIXED_CONTEXT | RSI_NOT_EXTREME
-**Daily+4H interpretation:** trend agreement=True; Daily=MIXED_CONTEXT; 4H=MIXED_CONTEXT; risk=No RSI extreme.
-**1H structure:** BOS bearish at 49,045.40
+**Daily:** RED | O 49,360.30 H 49,639.30 L 47,000.60 C 47,354.00 | RSI14 42.93 | MACD hist +703.7810 | EMA20/50 48,737.96/54,045.96 | BEARISH_CONTEXT | RSI_NOT_EXTREME
+**4H:** RED | O 49,069.40 H 49,124.90 L 47,000.60 C 47,354.00 | RSI14 35.62 | MACD hist -207.8798 | EMA20/50 49,119.69/48,794.93 | MIXED_CONTEXT | RSI_NOT_EXTREME
+**Daily+4H interpretation:** trend agreement=False; Daily=BEARISH_CONTEXT; 4H=MIXED_CONTEXT; risk=No RSI extreme.
+**1H structure:** BOS bearish at 48,522.00
+- 1H candidate bullish OB 47,147.50–47,150.00; retested, retests=1, FVG confluence=False.
+- 1H candidate bearish OB 48,988.30–49,069.50; fresh, retests=0, FVG confluence=True.
 - 1H candidate bearish OB 49,361.80–49,511.70; retested, retests=1, FVG confluence=False.
-- 1H candidate bullish OB 48,261.50–48,393.20; fresh, retests=0, FVG confluence=True.
-- 1H candidate bullish OB 47,872.90–48,211.30; retested, retests=1, FVG confluence=False.
-- 1H open bullish FVG 48,458.50–48,783.70.
-- 1H open bullish FVG 48,087.20–48,511.50.
+- 1H open bearish FVG 47,952.60–48,666.60.
+- 1H open bearish FVG 48,834.50–48,926.00.
 - 1H open bearish FVG 49,762.60–50,417.70.
-- 1H chart equal_highs near 49,675.90; resting orders unverified.
 - 1H chart equal_lows near 47,683.65; resting orders unverified.
-**4H structure:** CHoCH bullish at 49,299.90
-- 4H candidate bullish OB 48,393.20–48,862.20; retested, retests=2, FVG confluence=False.
-- 4H candidate bearish OB 51,332.10–52,825.00; retested, retests=2, FVG confluence=False.
+- 1H chart equal_highs near 49,675.90; resting orders unverified.
+**4H structure:** CHoCH bearish at 48,743.50
 - 4H candidate bullish OB 45,424.90–45,545.10; fresh, retests=0, FVG confluence=False.
-- 4H open bearish FVG 49,762.60–50,627.40.
-- 4H open bullish FVG 47,260.40–47,785.60.
+- 4H candidate bearish OB 49,391.70–49,447.20; fresh, retests=0, FVG confluence=False.
+- 4H candidate bearish OB 51,332.10–52,825.00; retested, retests=2, FVG confluence=False.
 - 4H open bullish FVG 45,649.20–46,645.10.
-- 4H chart equal_lows near 47,641.10; resting orders unverified.
+- 4H open bearish FVG 49,762.60–50,627.40.
+- 4H open bearish FVG 54,762.00–55,832.00.
 - 4H chart equal_highs near 47,460.30; resting orders unverified.
+- 4H chart equal_lows near 47,641.10; resting orders unverified.
 - 4H chart equal_lows near 58,825.15; resting orders unverified.
-**Daily structure:** BOS bearish at 57,256.50
+**Daily structure:** BOS bearish at 47,616.20
+- Daily candidate bearish OB 48,052.40–49,979.70; fresh, retests=0, FVG confluence=False.
 - Daily candidate bearish OB 59,586.80–59,668.00; fresh, retests=0, FVG confluence=False.
 - Daily candidate bearish OB 64,856.00–64,921.00; retested, retests=1, FVG confluence=False.
-- Daily candidate bearish OB 77,441.60–80,466.50; retested, retests=1, FVG confluence=False.
 - Daily open bearish FVG 53,615.30–58,758.00.
 - Daily open bearish FVG 66,093.20–67,449.00.
 - Daily open bearish FVG 68,419.70–71,082.00.
@@ -49,26 +49,28 @@ These are OHLCV-derived chart-structure candidates, not confirmed institutional 
 
 ![ETH Smart Money map](visuals/eth_smc_map.svg)
 
-**Daily:** GREEN | O 1,595.48 H 1,659.84 L 1,575.86 C 1,599.00 | RSI14 54.21 | MACD hist +20.8198 | EMA20/50 1,549.23/1,661.61 | MIXED_CONTEXT | RSI_NOT_EXTREME
-**4H:** RED | O 1,616.17 H 1,629.90 L 1,608.30 C 1,610.42 | RSI14 56.05 | MACD hist +0.4463 | EMA20/50 1,595.78/1,573.87 | BULLISH_CONTEXT | RSI_NOT_EXTREME
-**Daily+4H interpretation:** trend agreement=False; Daily=MIXED_CONTEXT; 4H=BULLISH_CONTEXT; risk=No RSI extreme.
-**1H structure:** CHoCH bullish at 1,610.49
-- 1H candidate bullish OB 1,599.38–1,602.02; retested, retests=1, FVG confluence=False.
-- 1H candidate bearish OB 1,638.74–1,640.47; fresh, retests=0, FVG confluence=False.
-- 1H candidate bullish OB 1,557.67–1,560.13; fresh, retests=0, FVG confluence=True.
-- 1H open bullish FVG 1,545.71–1,569.07.
-**4H structure:** CHoCH bullish at 1,587.14
-- 4H candidate bullish OB 1,560.12–1,576.97; retested, retests=1, FVG confluence=False.
-- 4H candidate bearish OB 1,666.98–1,677.17; retested, retests=2, FVG confluence=False.
-- 4H candidate bearish OB 1,728.00–1,734.46; retested, retests=1, FVG confluence=True.
+**Daily:** RED | O 1,599.00 H 1,629.90 L 1,541.85 C 1,549.37 | RSI14 48.73 | MACD hist +16.2523 | EMA20/50 1,549.25/1,657.21 | MIXED_CONTEXT | RSI_NOT_EXTREME
+**4H:** RED | O 1,610.42 H 1,612.89 L 1,541.85 C 1,549.37 | RSI14 41.12 | MACD hist -3.8419 | EMA20/50 1,591.36/1,572.91 | MIXED_CONTEXT | RSI_NOT_EXTREME
+**Daily+4H interpretation:** trend agreement=True; Daily=MIXED_CONTEXT; 4H=MIXED_CONTEXT; risk=No RSI extreme.
+**1H structure:** CHoCH bearish at 1,595.37
+- 1H candidate bullish OB 1,538.36–1,544.69; retested, retests=2, FVG confluence=False.
+- 1H candidate bullish OB 1,529.37–1,534.42; retested, retests=7, FVG confluence=False.
+- 1H candidate bearish OB 1,615.72–1,619.45; fresh, retests=0, FVG confluence=True.
+- 1H open bearish FVG 1,577.70–1,598.67.
+- 1H open bearish FVG 1,604.91–1,608.30.
+**4H structure:** CHoCH bearish at 1,575.86
+- 4H candidate bullish OB 1,560.12–1,576.97; retested, retests=2, FVG confluence=False.
+- 4H candidate bearish OB 1,613.50–1,616.17; fresh, retests=0, FVG confluence=False.
+- 4H candidate bullish OB 1,451.99–1,507.44; retested, retests=2, FVG confluence=False.
 - 4H open bullish FVG 1,409.94–1,432.45.
 - 4H open bullish FVG 1,361.67–1,392.62.
-- 4H chart equal_lows near 1,633.13; resting orders unverified.
 - 4H chart equal_lows near 1,521.18; resting orders unverified.
+- 4H chart equal_highs near 1,586.72; resting orders unverified.
+- 4H chart equal_lows near 1,633.13; resting orders unverified.
 **Daily structure:** CHoCH bullish at 1,542.13
 - Daily candidate bearish OB 1,655.55–1,664.87; retested, retests=3, FVG confluence=False.
-- Daily candidate bearish OB 1,819.63–1,824.32; retested, retests=2, FVG confluence=False.
 - Daily candidate bullish OB 1,359.84–1,380.61; fresh, retests=0, FVG confluence=False.
+- Daily candidate bearish OB 1,819.63–1,824.32; retested, retests=2, FVG confluence=False.
 - Daily open bearish FVG 1,844.18–1,893.39.
 - Daily open bearish FVG 1,938.00–1,982.60.
 - Daily open bearish FVG 2,020.49–2,034.55.
@@ -81,37 +83,38 @@ These are OHLCV-derived chart-structure candidates, not confirmed institutional 
 
 ![SOL Smart Money map](visuals/sol_smc_map.svg)
 
-**Daily:** RED | O 60.39 H 63.13 L 59.01 C 59.79 | RSI14 45.57 | MACD hist +0.7827 | EMA20/50 60.21/66.81 | BEARISH_CONTEXT | RSI_NOT_EXTREME
-**4H:** GREEN | O 60.55 H 61.29 L 60.49 C 60.74 | RSI14 55.00 | MACD hist +0.0564 | EMA20/50 60.18/59.89 | BULLISH_CONTEXT | RSI_NOT_EXTREME
-**Daily+4H interpretation:** trend agreement=False; Daily=BEARISH_CONTEXT; 4H=BULLISH_CONTEXT; risk=No RSI extreme.
-**1H structure:** CHoCH bullish at 60.48
-- 1H candidate bullish OB 60.16–60.19; retested, retests=1, FVG confluence=False.
-- 1H candidate bearish OB 62.52–62.72; fresh, retests=0, FVG confluence=True.
-- 1H candidate bullish OB 58.73–58.79; retested, retests=2, FVG confluence=True.
+**Daily:** RED | O 59.78 H 61.29 L 58.31 C 58.60 | RSI14 42.62 | MACD hist +0.6330 | EMA20/50 60.05/66.49 | BEARISH_CONTEXT | RSI_NOT_EXTREME
+**4H:** RED | O 60.75 H 60.82 L 58.31 C 58.60 | RSI14 41.16 | MACD hist -0.0742 | EMA20/50 60.03/59.84 | MIXED_CONTEXT | RSI_NOT_EXTREME
+**Daily+4H interpretation:** trend agreement=False; Daily=BEARISH_CONTEXT; 4H=MIXED_CONTEXT; risk=No RSI extreme.
+**1H structure:** CHoCH bearish at 60.00
+- 1H candidate bullish OB 58.47–58.50; retested, retests=8, FVG confluence=True.
+- 1H candidate bullish OB 56.99–57.42; fresh, retests=0, FVG confluence=True.
+- 1H candidate bearish OB 60.64–60.74; fresh, retests=0, FVG confluence=False.
+- 1H open bearish FVG 59.59–60.23.
 - 1H open bearish FVG 59.94–61.36.
 - 1H open bearish FVG 61.59–62.26.
-- 1H chart equal_highs near 60.92; resting orders unverified.
-- 1H chart equal_lows near 59.56; resting orders unverified.
+- 1H chart equal_lows near 57.91; resting orders unverified.
 - 1H chart equal_highs near 59.37; resting orders unverified.
-**4H structure:** CHoCH bullish at 60.96
-- 4H candidate bullish OB 58.79–59.96; retested, retests=1, FVG confluence=True.
+- 1H chart equal_lows near 59.56; resting orders unverified.
+**4H structure:** CHoCH bearish at 59.01
+- 4H candidate bullish OB 58.79–59.96; retested, retests=2, FVG confluence=True.
 - 4H candidate bullish OB 56.97–58.13; retested, retests=3, FVG confluence=False.
-- 4H candidate bullish OB 55.28–55.62; fresh, retests=0, FVG confluence=True.
-- 4H open bearish FVG 62.51–64.03.
-- 4H open bearish FVG 64.81–66.08.
+- 4H candidate bearish OB 60.55–60.74; fresh, retests=0, FVG confluence=False.
 - 4H open bullish FVG 55.68–55.92.
-- 4H chart equal_lows near 59.53; resting orders unverified.
-- 4H chart equal_lows near 59.45; resting orders unverified.
+- 4H open bullish FVG 54.60–55.35.
+- 4H open bearish FVG 62.51–64.03.
 - 4H chart equal_lows near 58.53; resting orders unverified.
+- 4H chart equal_lows near 59.45; resting orders unverified.
+- 4H chart equal_lows near 59.53; resting orders unverified.
 **Daily structure:** BOS bearish at 69.04
 - Daily candidate bearish OB 101.29–102.38; fresh, retests=0, FVG confluence=False.
 - Daily candidate bearish OB 119.54–121.54; fresh, retests=0, FVG confluence=False.
 - Daily open bearish FVG 78.46–80.42.
 - Daily open bearish FVG 98.54–100.40.
 - Daily open bearish FVG 112.05–115.21.
-- Daily chart equal_highs near 62.95; resting orders unverified.
 - Daily chart equal_lows near 73.34; resting orders unverified.
 - Daily chart equal_highs near 74.06; resting orders unverified.
+- Daily chart equal_highs near 78.94; resting orders unverified.
 These are OHLCV-derived chart-structure candidates, not confirmed institutional order flow.
 User 87.50–95.00 USD broad zone is manual context; no automatic retest is inferred.
 
